@@ -6039,7 +6039,7 @@ let _ataView='2d',a3Hazir=false;
 function setAtaView(v){
   _ataView=v;document.getElementById('ataPlan').style.display=v==='2d'?'block':'none';document.getElementById('ata3D').style.display=v==='3d'?'block':'none';
   [['btnAta2D','2d','var(--acc)','#0d1410'],['btnAta3D','3d','var(--warn)','#1a1000']].forEach(([i,k,b,c])=>{const x=document.getElementById(i),o=v===k;x.style.background=o?b:'';x.style.color=o?c:'';x.style.fontWeight=o?'700':'';x.setAttribute('aria-pressed',o);});
-  if(v==='3d'){const k=document.getElementById('a3Kap');if(!k.firstChild){const f=document.createElement('iframe');f.src='./ata3d/';f.title='Ata Bostanı 3D gezinti';f.allow='fullscreen';k.appendChild(f);}a3Guncelle();}
+  if(v==='3d'){const k=document.getElementById('a3Kap');if(!k.firstChild){const f=document.createElement('iframe');f.src='./ata3d/?v=2';f.title='Ata Bostanı 3D gezinti';f.allow='fullscreen';k.appendChild(f);}a3Guncelle();}
 }
 function a3Gonder(m){const f=document.querySelector('#a3Kap iframe');if(f&&a3Hazir)f.contentWindow.postMessage(m,location.origin);}
 function a3Liste(){
