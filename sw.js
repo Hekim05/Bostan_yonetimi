@@ -1,4 +1,7 @@
-const CACHE_NAME = 'kbys-v13';
+const CACHE_NAME = 'kbys-v14';
+// Ata 3D modeli: dosya adı değişmedikçe yeniden inmez
+const MODEL = 'kbys3d-ata-1';
+const modelMi = u => /\/ata3d\/ata-\d+\.(glb|json)$/.test(u) || u.startsWith('https://cdn.jsdelivr.net/npm/three@0.180.0/');
 const STATIC_ASSETS = [
   'index.html',
   'manifest.json',
@@ -22,7 +25,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k.startsWith('kbys') && k !== CACHE_NAME && k !== MODEL).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -40,6 +43,14 @@ self.addEventListener('fetch', event => {
     url.includes('gstatic')
   ) {
     return; // Tarayıcı normal şekilde işlesin
+  }
+
+  if (event.request.method === 'GET' && modelMi(url)) {
+    event.respondWith(caches.open(MODEL).then(c => c.match(event.request, { ignoreVary: true }).then(h => h || fetch(event.request).then(r => {
+      if (r.ok && r.type !== 'opaque') { const k = r.clone(); event.waitUntil(c.put(event.request, k)); }
+      return r;
+    }))));
+    return;
   }
 
   event.respondWith(

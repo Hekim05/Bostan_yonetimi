@@ -224,8 +224,8 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 @media(max-width:900px){.mh-iki{grid-template-columns:minmax(0,1fr)}.mh-kal{grid-template-columns:minmax(0,1fr) 96px}.mh-gec{grid-template-columns:84px minmax(0,1fr) auto}}
 .m3-ust{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:9px}.m3-ust select{flex:1 1 200px;max-width:340px;min-height:42px;padding:6px 10px;background:var(--bg2);color:var(--txt);border:1px solid var(--brdl);border-radius:var(--r);font:inherit}.m3-ust .btn{min-height:42px}
 .m3-yon{font-size:12px;color:var(--txtm)}.m3-yon summary{cursor:pointer;min-height:32px;line-height:32px}.m3-yon div{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
-#m3Kap{height:72vh;min-height:430px;border:1px solid var(--brd);border-radius:var(--rl);overflow:hidden;background:#17382a}#m3Kap iframe{width:100%;height:100%;border:0;display:block}
-#mut3D.tam{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex!important;flex-direction:column;padding:8px}#mut3D.tam #m3Kap{flex:1;height:auto;min-height:0}#mut3D.tam>p,#mut3D.tam .m3-yon{display:none}
+#m3Kap,#a3Kap{height:72vh;min-height:430px;border:1px solid var(--brd);border-radius:var(--rl);overflow:hidden;background:#17382a}#m3Kap iframe,#a3Kap iframe{width:100%;height:100%;border:0;display:block}
+#mut3D.tam,#ata3D.tam{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex!important;flex-direction:column;padding:8px}#mut3D.tam #m3Kap,#ata3D.tam #a3Kap{flex:1;height:auto;min-height:0}#mut3D.tam>p,#mut3D.tam .m3-yon,#ata3D.tam>p,#ata3D.tam .m3-yon{display:none}
 @media print{
   .watermark-wrap::before{opacity:.08!important;}
   body{background:white;color:black}
@@ -895,7 +895,20 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       </div>
       <span style="font-size:12px;color:var(--txtm)" id="ataDoluSay">0 / 8 dolu</span>
     </div>
+    <div style="display:flex;gap:6px;margin-bottom:12px">
+      <button class="btn" id="btnAta2D" onclick="setAtaView('2d')" aria-pressed="true" style="min-height:42px;background:var(--acc);color:#0d1410;font-weight:700">▦ Plan</button>
+      <button class="btn" id="btnAta3D" onclick="setAtaView('3d')" aria-pressed="false" style="min-height:42px">◈ Ata 3D</button>
+    </div>
     <div id="ataPlan" style="overflow:auto"></div>
+    <div id="ata3D" style="display:none">
+      <div class="m3-ust">
+        <select id="a3Git" aria-label="Ata parseline git" onchange="if(this.value)a3Gonder({t:'git',no:this.value});this.value=''"><option value="">Parsele git…</option></select>
+        <button class="btn" onclick="a3Buyut()" id="a3Buy">⛶ Tam ekran</button>
+        <details class="m3-yon"><summary>Parsel numaraları ters mi?</summary><div><button class="btn btns" onclick="a3Yon()">⇄ P1–P8 sırasını çevir</button></div></details>
+      </div>
+      <div id="a3Kap"></div>
+      <p class="pdesc" style="margin-top:8px">İsimler "Parsel Verilenler" listesinden gelir, liste değişince burada da değişir. Etikete dokununca parsel penceresi açılır.</p>
+    </div>
   </div>
 
   <div id="ppanel_alc" style="display:none">
@@ -6019,6 +6032,37 @@ window.addEventListener('message',ev=>{
   if(ev.data.t==='parsel'){const m=/^(\d+)([AB])$/.exec(ev.data.no);if(m)openParselEdit('mut',+m[1],m[2]==='A'?'kuzey':'guney');}
 });
 
+// ── Ata 3D gezintisi: ata3d/ sayfası gömülü açılır; isimler ona yalnız burada gönderilir ──
+let _ataView='2d',a3Hazir=false;
+function setAtaView(v){
+  _ataView=v;document.getElementById('ataPlan').style.display=v==='2d'?'block':'none';document.getElementById('ata3D').style.display=v==='3d'?'block':'none';
+  [['btnAta2D','2d','var(--acc)','#0d1410'],['btnAta3D','3d','var(--warn)','#1a1000']].forEach(([i,k,b,c])=>{const x=document.getElementById(i),o=v===k;x.style.background=o?b:'';x.style.color=o?c:'';x.style.fontWeight=o?'700':'';x.setAttribute('aria-pressed',o);});
+  if(v==='3d'){const k=document.getElementById('a3Kap');if(!k.firstChild){const f=document.createElement('iframe');f.src='./ata3d/';f.title='Ata Bostanı 3D gezinti';f.allow='fullscreen';k.appendChild(f);}a3Guncelle();}
+}
+function a3Gonder(m){const f=document.querySelector('#a3Kap iframe');if(f&&a3Hazir)f.contentWindow.postMessage(m,location.origin);}
+function a3Liste(){
+  const q=(document.getElementById('parselArama')?.value||'').toLocaleLowerCase('tr').trim(),m=new Map(),no=r=>{const x=/^P?\s*([1-8])$/.exec((r.parselNo||'').trim().toUpperCase());return x?'P'+x[1]:'';};
+  recs.filter(r=>r&&r.onceki&&r.bostan==='Ata'&&!isBostanRec(r)&&no(r)).forEach(r=>{const n=no(r);if(!m.has(n))m.set(n,{no:n,ad:[],vur:false});const o=m.get(n);o.ad.push(m3Ad(r));if(q&&(n.toLocaleLowerCase('tr')===q||ad(r).toLocaleLowerCase('tr').includes(q)))o.vur=true;});
+  m.forEach(o=>o.ad.sort((a,b)=>a.localeCompare(b,'tr')));
+  recs.filter(r=>isBostanRec(r)&&/^P[1-8]$/i.test((r.parselNo||'').trim())).forEach(r=>{const n=no(r);if(!m.has(n))m.set(n,{no:n,ad:['Bostan Yönetimi'],birim:true,vur:!!q&&n.toLocaleLowerCase('tr')===q});});
+  return[...m.values()];
+}
+function a3Guncelle(){
+  if(!document.querySelector('#a3Kap iframe'))return;
+  const l=a3Liste();
+  document.getElementById('a3Git').innerHTML='<option value="">Parsele git…</option>'+l.flatMap(o=>o.ad.map(a=>[a,o.no])).sort((a,b)=>a[0].localeCompare(b[0],'tr')||a[1].localeCompare(b[1],'tr',{numeric:true})).map(([a,n])=>`<option value="${e(n)}">${e(a)} — ${e(n)}</option>`).join('');
+  const im=JSON.stringify(l)+(cfg.ata3dYon||0);if(!a3Hazir||im===a3Guncelle.im)return;a3Guncelle.im=im;
+  a3Gonder({t:'parseller',liste:l,yon:cfg.ata3dYon||0});
+  const v=l.filter(o=>o.vur);if(v.length===1&&v[0].no!==a3Guncelle.son)a3Gonder({t:'git',no:v[0].no});a3Guncelle.son=v.length===1?v[0].no:'';
+}
+function a3Yon(){cfg.ata3dYon=(cfg.ata3dYon||0)^1;localStorage.setItem(SET_K,JSON.stringify(cfg));fbKaydet();a3Guncelle();toast('P1–P8 sırası çevrildi; bütün cihazlarda geçerli.');}
+function a3Buyut(){const t=document.getElementById('ata3D').classList.toggle('tam');document.body.style.overflow=t?'hidden':'';document.getElementById('a3Buy').textContent=t?'✕ Küçült':'⛶ Tam ekran';}
+window.addEventListener('message',ev=>{
+  const f=document.querySelector('#a3Kap iframe');if(!f||ev.source!==f.contentWindow||ev.origin!==location.origin||!ev.data)return;
+  if(ev.data.t==='hazir'){a3Hazir=true;a3Guncelle.im='';a3Guncelle();}
+  if(ev.data.t==='parsel'){const m=/^P([1-8])$/.exec(ev.data.no);if(m)openParselEdit('ata',+m[1],null);}
+});
+
 //═══════════════════════════════════════════════
 // DÖNEM YÖNETİMİ
 //═══════════════════════════════════════════════
@@ -6379,7 +6423,7 @@ switchPTab=function(tab){
 const _origRenderParseller=renderParseller;
 renderParseller=function(){
   if(_prsTab==='mut'){renderMutPlan();m3Guncelle();}
-  else if(_prsTab==='ata')renderAtaPlan();
+  else if(_prsTab==='ata'){renderAtaPlan();a3Guncelle();}
   else if(_prsTab==='alc')renderGenericPlan('alc','Alacaatli',prsData.alacaatli?prsData.alacaatli.parseller.length:8,'#e65100');
   else if(_prsTab==='cig')renderGenericPlan('cig','Cigdem',prsData.cigdem?prsData.cigdem.parseller.length:8,'#9c27b0');
   else{
@@ -7104,7 +7148,7 @@ function renderAll(){
   try{renderTakvim();}catch(e){}
   try{renderDegerTablo();}catch(e){}
   try{dzCiz();}catch(e){console.error('dzCiz:',e);}
-  try{m3Guncelle();}catch(e){console.error('m3:',e);}
+  try{m3Guncelle();a3Guncelle();}catch(e){console.error('m3:',e);}
   try{if(document.getElementById('panel-harita').classList.contains('active'))renderHarita();}catch(e){}
 }
 
