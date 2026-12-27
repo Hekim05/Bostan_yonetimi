@@ -237,6 +237,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   .badge{border:1px solid #999;color:black!important;background:white!important}
 }
 @media(max-width:1100px){.fbar{flex-direction:column}.fgrid{grid-template-columns:1fr 1fr}.hstats{display:none}}@media(max-width:800px){#tParcelMut+div,#tParcelAta{margin-top:12px}}
+@media(max-width:900px){.hdr-in{flex-wrap:wrap;padding:10px 14px;gap:8px 12px}.hdr-r{flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}}
 @media(max-width:700px){.fgrid{grid-template-columns:1fr}
   #panel-dash .as>div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
 }
@@ -1754,8 +1755,9 @@ function fbSyncDurumGoster(){
 }
 
 // Firebase'den ilk yükleme
+// true: yüklendi · false: bulut gerçekten boş · null: okunamadı (bu durumda buluta ASLA yazılmaz)
 function fbYukle(){
-  if(!fbBagli||!fbDb) return Promise.resolve(false);
+  if(!fbBagli||!fbDb) return Promise.resolve(null);
   return fbRef.once('value').then(snap=>{
     const d=snap.val();
     if(!d) return false;
@@ -1771,7 +1773,7 @@ function fbYukle(){
     if(d.customBostanlar&&Array.isArray(d.customBostanlar)){ customBostanlar=d.customBostanlar; localStorage.setItem('kbys_custom_bostanlar',JSON.stringify(customBostanlar)); }
     fbYuklendi=true;
     return true;
-  }).catch(e=>{ console.warn('fbYukle hata:',e); return false; });
+  }).catch(e=>{ console.warn('fbYukle hata:',e); return null; });
 }
 
 // Üst bar bağlantı göstergesi
@@ -7195,6 +7197,9 @@ function safeInit(){
         try{renderKaraListe();}catch(e){}
         gyAl('Günlük bulut kopyası',true);
         toast('☁ Bulut verisi yüklendi','success');
+      } else if(basarili===null){
+        fbDurumGoster('hata');
+        toast('⚠ Bulut okunamadı; cihazdaki kopya gösteriliyor, buluta bir şey yazılmadı.','error');
       } else {
         fbDurumGoster('bos');
         // Bulutta veri yok — mevcut veriyi buluta ilk kez yükle

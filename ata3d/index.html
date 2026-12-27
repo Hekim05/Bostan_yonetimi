@@ -53,9 +53,9 @@ function fix(m){for(const k of['map','normalMap'])if(m[k])m[k].anisotropy=touch?
  if(m.name==='fence'){m.transparent=true;m.depthWrite=false;m.side=T.DoubleSide}
  if(m.name==='a_golge'){m.transparent=true;m.depthWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-2}}
 try{
- const buf=await get('./ata-1.glb',8009764,f=>{$('bar').firstChild.style.width=Math.min(100,f*100)+'%';$('msg').textContent='%'+Math.min(100,Math.round(f*100))});
+ const buf=await get('./ata-2.glb',8006252,f=>{$('bar').firstChild.style.width=Math.min(100,f*100)+'%';$('msg').textContent='%'+Math.min(100,Math.round(f*100))});
  $('msg').textContent='Sahne kuruluyor';const cib=window.createImageBitmap;window.createImageBitmap=undefined;/* dokular <img> ile acilsin */
- const D=await(await fetch('./ata-1.json')).json(),g=await new GLTFLoader().parseAsync(buf,'');window.createImageBitmap=cib;
+ const D=await(await fetch('./ata-2.json')).json(),g=await new GLTFLoader().parseAsync(buf,'');window.createImageBitmap=cib;
  const seen=new Set();g.scene.traverse(o=>{if(o.isMesh&&!seen.has(o.material)){seen.add(o.material);fix(o.material)}});
  const main=g.scene.getObjectByName('Ata');main.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=!/fence|grass|gravel|dry|asphalt/.test(o.material.name)}});sc.add(main);
  const M=new T.Matrix4(),Q=new T.Quaternion(),Y=new T.Vector3(0,1,0),C=new T.Color();
