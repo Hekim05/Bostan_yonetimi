@@ -182,7 +182,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .hrt-kisi{color:var(--info);background:none;border:none;font:inherit;font-size:12px;cursor:pointer;padding:5px 8px 5px 0;text-align:left}
 .hrt-kisi:hover{text-decoration:underline}
 @media(max-width:1100px){#hrtFiltre{align-items:stretch}#hrtFiltre .fld{width:100%}}
-@media(max-width:900px){.hrt-lej{bottom:42px!important}.hrt-grid{grid-template-columns:minmax(0,1fr)}#hrtMap{height:58vh}.hrt-yan{max-height:none}.hrt-es{grid-template-columns:minmax(0,1fr) auto}.hrt-es>div:first-child{grid-column:1/-1}}
+@media(max-width:900px){.hrt-lej{position:static;border-radius:0;display:flex;flex-wrap:wrap;gap:3px 12px}.hrt-lej br{display:none}.hrt-lej b{width:100%}.hrt-grid{grid-template-columns:minmax(0,1fr)}#hrtMap{height:58vh}.hrt-yan{max-height:none}.hrt-es{grid-template-columns:minmax(0,1fr) auto}.hrt-es>div:first-child{grid-column:1/-1}}
 .mh-tab{display:flex;gap:2px;border-bottom:1px solid var(--brd);margin-bottom:16px;overflow-x:auto}
 .mh-tab .btn{border:none;border-bottom:2px solid transparent;border-radius:0;min-height:44px;white-space:nowrap;background:none}
 .mh-iki{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start}
@@ -209,6 +209,12 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .mh-kal{display:grid;grid-template-columns:minmax(0,1fr) 100px auto auto;gap:6px;padding:7px 0;border-bottom:1px solid var(--brd)}.mh-kal.ip input,.mh-kal.ip select{opacity:.45}
 .mh-kal input,.mh-kal select{min-height:40px;min-width:0;padding:6px 9px;background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);font:inherit}
 .mh-sat button:hover,.mh-gec button:hover,.mh-kal button:hover,.mh-cip:hover{border-color:var(--acc)}
+#hrtGor{position:absolute;top:10px;right:10px;z-index:900;display:flex;border-radius:7px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+#hrtGor button{min-height:40px;padding:0 13px;border:none;background:#fff;color:#1d2a20;font:600 12.5px Inter,sans-serif;cursor:pointer}#hrtGor button.sec{background:#1f6b34;color:#fff}
+.hrt-kol{pointer-events:none!important}.hrt-kol svg *,.hrt-et{pointer-events:auto;cursor:pointer}.hrt-kol svg{display:block;overflow:visible}
+.hrt-et{position:absolute;top:0;height:18px;line-height:17px;text-align:center;border-radius:9px;background:#fff;border:1.5px solid #1f6b34;color:#12331a;font:700 11.5px/15px Inter,sans-serif;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.hrt-buyu .hrt-gov{animation:hrtBuyu .6s ease-out}@keyframes hrtBuyu{from{transform:scaleY(.02)}}
+@media(prefers-reduced-motion:reduce){.hrt-buyu .hrt-gov{animation:none}}
 .hrt-ilce{display:flex;gap:6px;align-items:center;justify-content:center;background:#fff4dc;color:#5b3200;border:2px dashed #b45309;border-radius:7px;font:700 11.5px Inter,sans-serif;white-space:nowrap;height:26px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 @media(max-width:900px){.mh-iki{grid-template-columns:minmax(0,1fr)}.mh-kal{grid-template-columns:minmax(0,1fr) 96px}.mh-gec{grid-template-columns:84px minmax(0,1fr) auto}}
 @media print{
@@ -573,11 +579,11 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 
 <!-- HARİTA -->
 <section class="panel" id="panel-harita">
-  <div class="ph"><div><h1 class="ptitle">Kursiyer Haritası</h1><p class="pdesc">Kursiyerler hangi mahalleden geliyor? Koyu renk daha çok kursiyer demektir. Mahalleye dokununca kişiler açılır.</p></div></div>
+  <div class="ph"><div><h1 class="ptitle">Kursiyer Haritası</h1><p class="pdesc">Kursiyerler hangi mahalleden geliyor? Yüksek sütun ve koyu renk daha çok kursiyer demektir. Mahalleye dokununca kişiler açılır.</p></div></div>
   <div class="fbar" id="hrtFiltre"></div>
   <div class="hrt-ozet" id="hrtOzet"></div>
   <div class="hrt-grid">
-    <div class="hrt-kutu"><div id="hrtMap"></div><div class="hrt-lej" id="hrtLej" style="display:none"></div></div>
+    <div class="hrt-kutu"><div id="hrtMap"></div><div id="hrtGor" role="group" aria-label="Harita görünümü"><button type="button" data-gor="3d" onclick="hrtGorunum(true)">3D sütun</button><button type="button" data-gor="sayi" onclick="hrtGorunum(false)">Düz</button></div><div class="hrt-lej" id="hrtLej" style="display:none"></div></div>
     <div class="hrt-yan" id="hrtYan"></div>
   </div>
   <div class="hrt-alt" id="hrtAlt" style="display:none"></div>
@@ -6633,14 +6639,48 @@ function hrtHesapla(){
   });
   return{top:arr.length,es,ies,bos,gi:[...gi.values()].sort((a,b)=>b.r.length-a.r.length),g:[...g.values()].sort((a,b)=>b.r.length-a.r.length||a.m.ad.localeCompare(b.m.ad,'tr')),kontrol:[...kontrol.values()].sort((a,b)=>b.r.length-a.r.length)};
 }
+// ── 3D sütunlar: yükseklik kursiyer sayısıyla doğru orantılı ──
+let hrt3d=true;try{hrt3d=localStorage.getItem('kbys_harita_gorunum')!=='sayi';}catch(ex){}
+const hrtBoy=()=>Math.round(Math.min(150,hrtMap.getSize().y*.27)); // en yüksek sütun (px)
+const hrtTon=(c,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*(k<1?k:1)+(k>1?(255-parseInt(c.slice(i,i+2),16))*(k-1):0)))).toString(16).padStart(2,'0')).join('');
+function hrtSutun(x,n,mx,c,tik){
+  const g=hrtMap.getSize().x<600?17:22,ry=g*.21,H=Math.max(5,Math.round(n/mx*hrtBoy())),et=String(n).length*8+12,W=Math.max(g+16,et),T=20,cx=W/2,x0=cx-g/2,x1=cx+g/2,yb=T+H+ry+1,yt=T+ry+1,B=yb+ry+3,id='hs'+x.m.i;
+  const svg=`<svg width="${W}" height="${B}" viewBox="0 0 ${W} ${B}" aria-hidden="true"><defs><linearGradient id="${id}"><stop offset="0" stop-color="${hrtTon(c,1.35)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${hrtTon(c,.55)}"/></linearGradient></defs>
+    <ellipse cx="${cx+5}" cy="${yb+1}" rx="${g/2+3}" ry="${ry+1}" fill="rgba(0,0,0,.3)"/>
+    <g class="hrt-gov" style="transform-origin:${cx}px ${yb}px"><path d="M${x0} ${yt}V${yb}A${g/2} ${ry} 0 0 0 ${x1} ${yb}V${yt}Z" fill="url(#${id})" stroke="${hrtTon(c,.42)}"/><ellipse cx="${cx}" cy="${yt}" rx="${g/2}" ry="${ry}" fill="${hrtTon(c,1.5)}" stroke="${hrtTon(c,.42)}"/></g></svg><span class="hrt-et" data-n="${n}" style="width:${et}px;left:${(W-et)/2}px">${n}</span>`;
+  L.marker(x.m.c,{icon:L.divIcon({className:'hrt-kol',html:svg,iconSize:[W,B],iconAnchor:[cx,yb]}),title:`${x.m.et}: ${n} kursiyer`,alt:`${x.m.et}: ${n} kursiyer`}).on('click',tik).addTo(hrtKat);
+}
+// Üst üste binen sayılardan büyük olan kalır; yakınlaştıkça gizlenenler açılır
+function hrtEtiketAyikla(){
+  if(!hrt3d||!hrtMap)return;const kon=[];
+  [...hrtMap.getContainer().querySelectorAll('.hrt-et')].sort((a,b)=>b.dataset.n-a.dataset.n).forEach(s=>{
+    const k=L.DomUtil.getPosition(s.parentNode),i=s.parentNode,x=k.x+parseFloat(i.style.marginLeft)+parseFloat(s.style.left),y=k.y+parseFloat(i.style.marginTop),w=parseFloat(s.style.width);
+    const cak=kon.some(o=>x<o.x+o.w-1&&x+w-1>o.x&&y<o.y+17&&y+17>o.y);s.style.visibility=cak?'hidden':'';if(!cak)kon.push({x,y,w});
+  });
+}
+// İlçe etiketini, kendi ilçesi içinde sütun ve sayıların üstüne gelmeyen en yakın yere koy
+function hrtIlceYer(){
+  const S=hrtSonuc;if(!S)return;const P=c=>hrtMap.latLngToContainerPoint(c),sz=hrtMap.getSize(),mx=S.g.length?S.g[0].r.length:1;
+  const dolu=S.g.map(x=>{const p=P(x.m.c),H=hrt3d?x.r.length/mx*hrtBoy()+38:18;return[p.x-16,p.y-H,p.x+15,p.y+(hrt3d?8:18)];});
+  dolu.push([0,sz.y-(sz.x<600?36:18),sz.x,sz.y],[0,0,50,84],[sz.x-150,0,sz.x,56]);if(sz.x>=600)dolu.push([0,sz.y-190,120,sz.y]);
+  const ust=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  S.gi.forEach(x=>{
+    if(!x.mk)return;const o=P(hrtV.ic[x.ic].c),ad=[hrtV.ic[x.ic].c,...hrtV.m.filter(m=>m.ilce===x.ic).map(m=>m.c)];let en=null;
+    ad.forEach(c=>{const p=P(c),k=[p.x-x.w/2-3,p.y+11,p.x+x.w/2+3,p.y+43];
+      const dis=k[0]<0||k[1]<0||k[2]>sz.x||k[3]>sz.y,puan=dolu.reduce((t,d)=>t+ust(k,d),0)*50+(dis?4000:0)+Math.hypot(p.x-o.x,p.y-o.y);
+      if(!en||puan<en.puan)en={puan,c,k};});
+    x.mk.setLatLng(en.c);dolu.push(en.k);
+  });
+}
+function hrtGorunum(v){hrt3d=v;try{localStorage.setItem('kbys_harita_gorunum',v?'3d':'sayi');}catch(ex){}hrtSigdir=!hrtSecili;renderHarita();}
 function hrtAc(){
   if(hrtF.donem===null)hrtF.donem=(cfg.aktifDonemFiltre&&cfg.donem)||'';
   if(!hrtV)document.getElementById('hrtOzet').textContent='Harita yükleniyor…';
   hrtYukle().then(()=>{
     if(!hrtMap){
-      hrtMap=L.map('hrtMap',{zoomControl:true,preferCanvas:false}).setView([39.9,32.8],11);
+      hrtMap=L.map('hrtMap',{zoomControl:true,zoomSnap:.5,preferCanvas:false}).setView([39.9,32.8],11);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Sınırlar: ABB Şeffaf Ankara (CC BY 4.0)'}).addTo(hrtMap);
-      hrtKat=L.layerGroup().addTo(hrtMap);
+      hrtKat=L.layerGroup().addTo(hrtMap);hrtMap.on('zoomend',()=>{hrtEtiketAyikla();hrtIlceYer();});
     }
     hrtMap.invalidateSize();renderHarita();
   }).catch(err=>{console.error('harita:',err);document.getElementById('hrtOzet').textContent='Harita yüklenemedi. İnternet bağlantısını kontrol edip sekmeyi yeniden açın.';});
@@ -6680,18 +6720,23 @@ function renderHarita(){
     const I=hrtV.ic[x.ic],ad2=hrtV.ilce[x.ic],n=x.r.length,sec=hrtSecili==='i'+x.ic,tik=()=>hrtIlceSec(x.ic);if(!I)return;
     L.polygon(I.poly,{color:sec?'#d9480f':'#b45309',weight:sec?4:2,dashArray:'7 6',fillColor:'#f0b35a',fillOpacity:sec?.2:.07}).on('click',tik).addTo(hrtKat);
     const w=ad2.length*7.2+44;
-    L.marker(I.c,{icon:L.divIcon({className:'',html:`<div class="hrt-ilce" style="width:${w}px">${e(ad2)} ${n}</div>`,iconSize:[w,26],iconAnchor:[w/2,-14]}),title:`${ad2} ilçesi, mahalle yazılmamış: ${n} kursiyer`,zIndexOffset:2000}).on('click',tik).addTo(hrtKat);
+    if(typeof hrtSecili==='number')return; // tek mahalleye bakılırken ilçe sayısı o mahallenin sanılmasın
+    x.w=w;x.mk=L.marker(I.c,{icon:L.divIcon({className:'',html:`<div class="hrt-ilce" style="width:${w}px">${e(ad2)} ${n}</div>`,iconSize:[w,26],iconAnchor:[w/2,-14]}),title:`${ad2} ilçesi, mahalle yazılmamış: ${n} kursiyer`,zIndexOffset:2000}).on('click',tik).addTo(hrtKat);
   });
   S.g.forEach(x=>{
     const sec=hrtSecili===x.m.i,n=x.r.length,tik=()=>hrtMahalleSec(x.m.i);
-    L.polygon(x.m.poly,{color:sec?'#d9480f':'#1b4d29',weight:sec?4:1.5,fillColor:renk(n),fillOpacity:.68}).bindTooltip(`${e(x.m.et)}: ${n} kursiyer`,{sticky:true}).on('click',tik).addTo(hrtKat);
+    L.polygon(x.m.poly,{color:sec?'#d9480f':'#1b4d29',weight:sec?4:1.5,fillColor:renk(n),fillOpacity:hrt3d?.38:.68}).bindTooltip(`${e(x.m.et)}: ${n} kursiyer`,{sticky:true}).on('click',tik).addTo(hrtKat);
+    if(hrt3d){hrtSutun(x,n,mx,sec?'#e8590c':renk(n),tik);return;}
     const b=Math.min(40,24+Math.round(Math.sqrt(n)*2));
     L.marker(x.m.c,{icon:L.divIcon({className:'',html:`<div class="hrt-say" style="width:${b}px;height:${b}px">${n}</div>`,iconSize:[b,b]}),title:`${x.m.et}: ${n} kursiyer`,zIndexOffset:n}).on('click',tik).addTo(hrtKat);
   });
+  hrtMap.getContainer().classList.toggle('hrt-buyu',hrtSigdir);
+  document.querySelectorAll('#hrtGor button').forEach(b=>{const s=(b.dataset.gor==='3d')===hrt3d;b.classList.toggle('sec',s);b.setAttribute('aria-pressed',s);});
   document.getElementById('hrtLej').style.display=mx||S.gi.length?'':'none';
-  document.getElementById('hrtLej').innerHTML='<b>Kursiyer sayısı</b><br>'+sn.map((u,i)=>{const a=i?sn[i-1]+1:1;return`<i style="background:${renk(u)}"></i>${a===u?u:a+'–'+u}`;}).join('<br>')+(S.gi.length?'<br><i style="border:2px dashed #b45309;background:#fff4dc"></i>Yalnız ilçe':'');
+  document.getElementById('hrtLej').innerHTML='<b>Kursiyer sayısı</b><br>'+sn.map((u,i)=>{const a=i?sn[i-1]+1:1;return`<span><i style="background:${renk(u)}"></i>${a===u?u:a+'–'+u}</span>`;}).join('<br>')+(S.gi.length?'<br><span><i style="border:2px dashed #b45309;background:#fff4dc"></i>Yalnız ilçe</span>':'');
   if(hrtSigdir&&!S.g.length&&S.gi.length){hrtSigdir=false;hrtMap.fitBounds(L.latLngBounds(S.gi.map(x=>hrtV.ic[x.ic].c)).pad(.3),{maxZoom:11,animate:false});}
-  if(hrtSigdir&&S.g.length){hrtSigdir=false;hrtMap.fitBounds(L.latLngBounds([...hrtOdak(S),...S.gi.filter(x=>HRT_MERKEZ.has(hrtV.ilce[x.ic])&&hrtV.ilce[x.ic]!=='Gölbaşı').map(x=>hrtV.ic[x.ic].c)]).pad(.12),{maxZoom:14,animate:false});}
+  if(hrtSigdir&&S.g.length){hrtSigdir=false;hrtMap.fitBounds(L.latLngBounds([...hrtOdak(S),...S.gi.filter(x=>hrtMap.getSize().x>=600&&HRT_MERKEZ.has(hrtV.ilce[x.ic])&&hrtV.ilce[x.ic]!=='Gölbaşı').map(x=>hrtV.ic[x.ic].c)]).pad(.06),{maxZoom:14,animate:false,paddingTopLeft:[24,hrt3d?hrtBoy()+30:20],paddingBottomRight:[24,30]});}
+  hrtEtiketAyikla();hrtIlceYer();
   hrtYanCiz();hrtAltCiz();
 }
 function hrtYanCiz(){
