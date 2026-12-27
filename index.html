@@ -278,6 +278,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       <button class="btn btnp" onclick="switchTab('new')">＋ Yeni Kayıt</button>
     </div>
   </div>
+  <div id="dzBant" style="display:none;margin-bottom:16px;padding:12px 14px;border:1px solid var(--warn);border-radius:var(--rl);background:rgba(212,167,106,.1);font-size:13px"><span></span> <button class="btn btns" style="margin-left:6px;min-height:36px" onclick="switchTab('admin');document.getElementById('dzKart').scrollIntoView({block:'center'})">Düzeltmeye git</button></div>
   <!-- BOSTANLAR DROPDOWN -->
   <div style="margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
     <h2 style="margin:0;font-size:20px;font-weight:700;color:var(--accb);letter-spacing:.5px">🌱 BOSTANLAR</h2>
@@ -1040,6 +1041,24 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   <div class="ph"><div><h1 class="ptitle">Yönetim & Ayarlar</h1><p class="pdesc">Yedekleme, içe aktarma, ayarlar.</p></div></div>
 
   <!-- KARA LİSTE BÖLÜMÜ -->
+  <!-- DÖNEM DÜZELTME -->
+  <div class="as" id="dzKart" style="display:none;border-color:var(--warn)">
+    <h3 style="color:var(--warn)">🛠 2026 kayıtlarını düzelt</h3>
+    <p class="dsc">18 Aralık'ta "Yeni Dönem Başlat" işlemi eski kayıtları 2027B yaptı, ders sayılarını ve parsel isteklerini sildi. Aşağıdaki dağılım doğruysa Düzelt'e basın.</p>
+    <div id="dzAlan" class="fgrid" style="background:transparent;border:none;padding:0;margin-bottom:12px">
+      <div class="fld"><label>Bahar dönemi adı</label><input type="text" id="dzAd1" value="2026" oninput="dzCiz()"></div>
+      <div class="fld"><label>Güz dönemi adı</label><input type="text" id="dzAd2" value="2026g" oninput="dzCiz()"></div>
+      <div class="fld"><label>Güz kayıtlarının başladığı gün</label><input type="date" id="dzKes" value="2026-08-01" onchange="dzCiz()"></div>
+    </div>
+    <div id="dzOzet" style="background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);padding:12px;margin-bottom:12px;font-size:13px;line-height:1.7"></div>
+    <div class="row">
+      <button class="btn btnp" id="dzBtn" onclick="dzUygula()">✓ Düzelt</button>
+      <button class="btn" onclick="document.getElementById('dzFile').click()">📁 Eski JSON yedeği seç</button>
+      <button class="btn" id="dzGeri" onclick="dzGeriAl()">↶ Düzeltmeyi geri al</button>
+      <input type="file" id="dzFile" accept="application/json,.json" style="display:none" onchange="dzDosyaSec(event)">
+    </div>
+  </div>
+
   <div class="as" style="border-color:rgba(229,57,53,.4);background:linear-gradient(135deg,rgba(229,57,53,.04),transparent)">
     <h3 style="color:#e53935">🚫 Kara Liste</h3>
     <p class="dsc">Kara listedeki kişiler yeni kayıt formunda otomatik uyarı verir ve parsel isteği engellenir.</p>
@@ -1207,14 +1226,13 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       <div class="fld">
         <label>Kursiyerleri ne yapayım?</label>
         <select id="yeniDonemMod">
-          <option value="sifirla">Ders sayılarını sıfırla (aynı kişiler, yeni dönem)</option>
-          <option value="tasi">Aktif kursiyerleri yeni döneme taşı (parsel adayları hariç)</option>
-          <option value="temiz">Temiz başlat (sadece dönem adını değiştir)</option>
+          <option value="temiz">Temiz başlat (yalnız yeni kayıtlar bu döneme girer)</option>
+          <option value="tasi">Aktif kursiyerleri yeni döneme kopyala (önceki parsel sahipleri hariç)</option>
         </select>
       </div>
     </div>
     <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);padding:12px;margin-bottom:14px;font-size:12px;color:var(--txtm)" id="yeniDonemAciklama">
-      Mod seçin — açıklama burada görünecek.
+      Sadece aktif dönem adını değiştirir. Eski kayıtlar kendi döneminde kalır.
     </div>
     <div class="row">
       <button class="btn" style="border-color:rgba(122,163,197,.4);color:var(--info)" onclick="previewYeniDonem()">👁 Önizle</button>
@@ -1490,7 +1508,7 @@ function fbDinle(){
     if(_fbSelfWrite){ _fbSelfWrite=false; return; }
     // Başka kullanıcıdan gelen güncelleme — yerel veriyi yenile
     try{
-      if(d.recs)      { recs=d.recs;           localStorage.setItem(SK, JSON.stringify(recs)); }
+      if(d.recs)      { dyAl('bulut-oncesi'); recs=d.recs;           localStorage.setItem(SK, JSON.stringify(recs)); }
       if(d.cfg)       { cfg={...cfg,...d.cfg};  localStorage.setItem(SET_K, JSON.stringify(cfg)); }
       if(d.malz)      { malz=d.malz;            localStorage.setItem(MZ_K, JSON.stringify(malz)); }
       if(d.prsData)   { prsData=d.prsData;      localStorage.setItem(PRS_KEY, JSON.stringify(prsData)); }
@@ -1589,7 +1607,7 @@ function fbAcilCek(){
   fbRef.once('value').then(snap=>{
     const d=snap.val();
     if(!d){if(el)el.innerHTML='<span style="color:#e53935">❌ Bulutta veri yok.</span>';return;}
-    if(d.recs){recs=d.recs;localStorage.setItem(SK,JSON.stringify(recs));}
+    if(d.recs){dyAl('bulut-oncesi');recs=d.recs;localStorage.setItem(SK,JSON.stringify(recs));}
     if(d.cfg){cfg={...cfg,...d.cfg};localStorage.setItem(SET_K,JSON.stringify(cfg));}
     if(d.malz){malz=d.malz;localStorage.setItem(MZ_K,JSON.stringify(malz));}
     if(d.prsData){prsData=d.prsData;localStorage.setItem(PRS_KEY,JSON.stringify(prsData));}
@@ -2957,6 +2975,7 @@ function importJSON(ev){
       const arr=d.recs||d.records;
       if(!arr||!Array.isArray(arr)){toast('Geçersiz yedek.','error');return;}
       if(!confirm(`${arr.length} kayıt yüklenecek. Mevcut veriler silinecek. Devam?`))return;
+      dyAl('dosya-yukleme-oncesi');
       recs=arr;if(d.cfg)cfg={...cfg,...d.cfg};else if(d.settings)cfg={...cfg,...d.settings};if(d.malz)malz=d.malz;if(d.prsData)prsData=d.prsData;if(d.degerData){const n=degerYedektenDoldur(d.degerData);if(n)toast(n+' puan yedekten eklendi.','info');}
       saveData();
       // Firebase'e de hemen gönder
@@ -2985,7 +3004,7 @@ function importMerge(){
   };
   inp.click();
 }
-function bulkReset(){if(!confirm('Tüm ders sayıları sıfırlansın mı?'))return;recs.forEach(r=>r.ders=0);saveData();toast('Sıfırlandı.');}
+function bulkReset(){if(!confirm('Tüm ders sayıları sıfırlansın mı? Bütün dönemleri etkiler.'))return;dyAl('ders-sifirlama-oncesi');recs.forEach(r=>r.ders=0);saveData();toast('Sıfırlandı.');}
 function bulkMark(){
   const c=recs.filter(r=>r.parsel&&!r.onceki&&(r.ders||0)>=cfg.thr);
   if(!c.length){toast('Uygun aday yok.','warning');return;}
@@ -6086,8 +6105,7 @@ function draw3D(){
 //═══════════════════════════════════════════════
 function toggleDonemFiltre(){
   cfg.aktifDonemFiltre=!cfg.aktifDonemFiltre;
-  if(cfg.aktifDonemFiltre&&cfg.donem){['all','mut','ata'].forEach(sc=>F[sc].donem=cfg.donem);}
-  else{['all','mut','ata'].forEach(sc=>F[sc].donem='');}
+  donemFiltreUygula();
   localStorage.setItem(SET_K,JSON.stringify(cfg));
   updateDonemToggleUI();renderAll();
 }
@@ -6103,9 +6121,8 @@ function updateDonemToggleUI(){
   if(pill)pill.style.borderColor=aktif?'var(--accd)':'rgba(122,163,197,.4)';
 }
 const DONEM_ACIKLAMA={
-  sifirla:'Tüm mevcut kayıtlar korunur. Dönem adı güncellenir, ders sayıları sıfırlanır.',
-  tasi:'Parsel almamış aktif kursiyerleri yeni döneme kopyalar. Ders sayıları sıfırlanır.',
-  temiz:'Sadece aktif dönem adını değiştirir. Mevcut veriler dokunulmadan kalır.'
+  tasi:'Parsel almamış kursiyerlerin yeni döneme birer kopyasını açar. Eski kayıtlar kendi döneminde, ders sayılarıyla kalır.',
+  temiz:'Sadece aktif dönem adını değiştirir. Eski kayıtlar kendi döneminde kalır.'
 };
 document.addEventListener('change',ev=>{if(ev.target.id==='yeniDonemMod'){const el=document.getElementById('yeniDonemAciklama');if(el)el.textContent=DONEM_ACIKLAMA[ev.target.value]||'';}});
 function previewYeniDonem(){
@@ -6113,11 +6130,9 @@ function previewYeniDonem(){
   const mod=document.getElementById('yeniDonemMod').value;
   const el=document.getElementById('yeniDonemPreview');
   if(!ad){el.innerHTML='<p style="color:var(--err);font-size:13px">⚠ Yeni dönem adı girin.</p>';return;}
-  const parseller=recs.filter(r=>r.onceki);
-  const aktif=recs.filter(r=>!r.onceki);
+  const aktif=recs.filter(r=>!r.onceki&&!isBostanRec(r)&&hrtDonemUy(r,cfg.donem));
   let html=`<div style="background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);padding:14px;font-size:13px"><strong>Önizleme: "${ad}"</strong><br><br>`;
-  if(mod==='sifirla')html+=`• <strong>${recs.length}</strong> kayıt korunur, dönem adı güncellenir<br>• Ders sayıları → 0`;
-  else if(mod==='tasi')html+=`• <strong>${aktif.length}</strong> aktif kursiyer yeni döneme taşınır<br>• <strong>${parseller.length}</strong> parsel sahibi arşivde kalır`;
+  if(mod==='tasi')html+=`• <strong>${aktif.length}</strong> kursiyerin yeni döneme kopyası açılır<br>• Eski kayıtların hepsi kendi döneminde kalır`;
   else html+=`• Dönem adı değişir, veri dokunulmaz`;
   el.innerHTML=html+'</div>';
 }
@@ -6126,9 +6141,17 @@ function baslatYeniDonem(){
   const mod=document.getElementById('yeniDonemMod').value;
   if(!ad){toast('Yeni dönem adı girin.','error');return;}
   if(!confirm('"'+ad+'" dönemini başlatmak istiyor musun?'))return;
-  if(mod==='sifirla'){recs.forEach(r=>{r.donem=ad;r.ders=0;r.parsel=false;/* r.tarih dokunulmuyor */});cfg.donem=ad;cfg.aktifDonemFiltre=true;['all','mut','ata'].forEach(sc=>F[sc].donem=ad);saveData();localStorage.setItem(SET_K,JSON.stringify(cfg));updateDonemToggleUI();toast(recs.length+' kayıt yeni döneme alındı.');}
-  else if(mod==='tasi'){const aktif=recs.filter(r=>!r.onceki);const yeni=aktif.map(r=>({...r,id:uid(),donem:ad,ders:0,parsel:false,parselNo:'',durum:'',aciklama:'',ts:new Date().toISOString()}));recs=recs.concat(yeni);cfg.donem=ad;cfg.aktifDonemFiltre=true;['all','mut','ata'].forEach(sc=>F[sc].donem=ad);saveData();localStorage.setItem(SET_K,JSON.stringify(cfg));updateDonemToggleUI();toast(yeni.length+' kursiyer taşındı.');}
-  else{cfg.donem=ad;cfg.aktifDonemFiltre=true;['all','mut','ata'].forEach(sc=>F[sc].donem=ad);localStorage.setItem(SET_K,JSON.stringify(cfg));updateDonemToggleUI();renderAll();toast('Dönem adı güncellendi.');}
+  if(ad===cfg.donem){toast('Bu dönem zaten aktif.','warning');return;}
+  dyAl('yeni-donem-oncesi');
+  let n=0;
+  if(mod==='tasi'){ // yalnız biten dönemin kursiyerleri kopyalanır; eski kayıtlara dokunulmaz
+    const yeni=recs.filter(r=>!r.onceki&&!isBostanRec(r)&&hrtDonemUy(r,cfg.donem)).map(r=>{const y={...r,id:uid(),donem:ad,ders:0,parsel:false,parselNo:'',durum:'',aciklama:'',ts:new Date().toISOString()};delete y.dz;return y;});
+    n=yeni.length;recs=recs.concat(yeni);
+  }
+  cfg.donem=ad;cfg.aktifDonemFiltre=true;
+  localStorage.setItem(SET_K,JSON.stringify(cfg));
+  donemFiltreUygula();updateDonemToggleUI();saveData();
+  toast(mod==='tasi'?n+' kursiyer yeni döneme kopyalandı.':'Aktif dönem: '+ad);
   document.getElementById('defDonem').value=ad;
   document.getElementById('yeniDonemAd').value='';
   document.getElementById('yeniDonemPreview').innerHTML='';
@@ -6748,6 +6771,103 @@ document.getElementById('panel-harita').addEventListener('click',ev=>{
 });
 
 //═══════════════════════════════════════════════
+// DÖNEM YEDEĞİ + 18 ARALIK 2026 DÜZELTMESİ
+// 18.12.2026'da "ders sayılarını sıfırla" seçeneği bütün kayıtların dönemini 2027B yaptı, ders ve parsel isteğini sildi.
+//═══════════════════════════════════════════════
+const DY_KEY='cankaya_donem_yedek_v1', DZ_YANLIS='2027B', DZ_AN='2026-12-18T09:01:00.000Z';
+let dzDosya=null;
+const dyToplam=y=>y.k.reduce((t,k)=>t+(k[2]||0),0);
+function dyOku(){try{return JSON.parse(localStorage.getItem(DY_KEY)||'[]');}catch(ex){return[];}}
+const dyPaket=arr=>arr.filter(r=>r&&r.id).map(r=>[r.id,r.donem||'',r.ders||0,r.parsel?1:0]);
+// Kayıtların dönem/ders/parsel bilgisini bu cihazda sakla (son 10 farklı hâl; en dolu olan hiç silinmez)
+function dyAl(neden,arr){
+  try{
+    const k=dyPaket(arr||recs);if(!k.length)return;
+    let y=dyOku();const son=y[y.length-1];
+    if(son&&JSON.stringify(son.k)===JSON.stringify(k)){if(neden!=='acilis'){son.n=neden;localStorage.setItem(DY_KEY,JSON.stringify(y));}return;}
+    y.push({t:new Date().toISOString(),n:neden,k});
+    while(y.length>10){const dolu=y.reduce((a,b)=>dyToplam(b)>dyToplam(a)?b:a);y.splice(y[0]===dolu?1:0,1);}
+    localStorage.setItem(DY_KEY,JSON.stringify(y));
+  }catch(ex){console.warn('dönem yedeği:',ex);}
+}
+function donemFiltreUygula(){
+  const v=cfg.aktifDonemFiltre&&cfg.donem?cfg.donem:'';
+  ['all','mut','ata','alc','cig',...customBostanlar.map(b=>b.tabId)].forEach(sc=>{if(F[sc])F[sc].donem=v;});
+}
+function dzZaman(r){ // kaydın girildiği an
+  if(r.ts&&!isNaN(new Date(r.ts)))return new Date(r.ts).toISOString();
+  const m=/^k_([a-z0-9]{8})_/.exec(r.id||'');return m?new Date(parseInt(m[1],36)).toISOString():'';
+}
+function dzHesapla(){
+  const kes=(document.getElementById('dzKes')||{}).value||'2026-08-01',a1=((document.getElementById('dzAd1')||{}).value||'2026').trim(),a2=((document.getElementById('dzAd2')||{}).value||'2026g').trim();
+  // Bu cihazda ya da seçilen dosyada, hatadan önceki en dolu hâl
+  const eski=[...dyOku(),...(dzDosya?[dzDosya]:[])].filter(y=>y.n!=='geri-alindi'&&y.k.filter(k=>k[1]&&!k[1].startsWith('2027')).length>y.k.length/2).sort((a,b)=>dyToplam(b)-dyToplam(a))[0]||null;
+  const em=new Map(eski?eski.k.map(k=>[k[0],k]):[]);
+  const l=[];
+  recs.forEach(r=>{
+    if(!r||!r.id)return;
+    const yanlis=r.donem===DZ_YANLIS;if(!yanlis&&!r.dz)return;
+    const z=dzZaman(r);
+    if(yanlis&&(z>DZ_AN||String(r.tarih||'')>='2027'))return; // hatadan sonra girilen gerçek 2027 kaydı
+    if(isBostanRec(r)){if(yanlis)l.push({r,d:'',tip:'birim'});return;}
+    const y=em.get(r.id);
+    if(y&&y[1]&&y[1]!==DZ_YANLIS){l.push({r,d:y[1],tip:'yedek',ders:y[2],parsel:!!y[3]});return;}
+    if(!yanlis)return; // tarihe göre zaten düzeltilmiş
+    const t=/^\d{4}-\d{2}-\d{2}/.test(r.tarih||'')?r.tarih:'';
+    const s=t||z.slice(0,10);
+    l.push({r,d:s&&s>=kes?a2:a1,tip:t?'tarih':'tarihsiz',ay:t.slice(0,7)});
+  });
+  return{l,eski,a1,a2};
+}
+function dzUygula(){
+  const H=dzHesapla();if(!H.l.length){toast('Düzeltilecek kayıt yok.','info');return;}
+  if(!H.a1||!H.a2){toast('Dönem adlarını yazın.','error');return;}
+  if(!confirm(`${H.l.length} kaydın dönemi düzeltilecek ve buluta yazılacak. Devam?`))return;
+  dyAl('duzeltme-oncesi');
+  H.l.forEach(({r,d,tip,ders,parsel})=>{
+    r.donem=d;
+    if(tip==='yedek'){if(!r.ders)r.ders=ders;if(parsel)r.parsel=true;delete r.dz;}
+    else if(tip!=='birim')r.dz=1; // ders/parsel bilgisi hâlâ eksik; yedek bulunursa tamamlanır
+  });
+  if(!cfg.donem||cfg.donem===DZ_YANLIS)cfg.donem=H.a1;
+  localStorage.setItem(SET_K,JSON.stringify(cfg));
+  donemFiltreUygula();const dd=document.getElementById('defDonem');if(dd)dd.value=cfg.donem;
+  updateDonemToggleUI();saveData();dzCiz();toast(`${H.l.length} kayıt düzeltildi.`);
+}
+function dzGeriAl(){
+  const y=dyOku().filter(x=>x.n==='duzeltme-oncesi').pop();if(!y)return;
+  if(!confirm('Son düzeltme geri alınsın mı?'))return;
+  const m=new Map(y.k.map(k=>[k[0],k]));
+  recs.forEach(r=>{const k=m.get(r.id);if(k){r.donem=k[1];r.ders=k[2];r.parsel=!!k[3];if(k[1]===DZ_YANLIS||isBostanRec(r))delete r.dz;else r.dz=1;}});
+  localStorage.setItem(DY_KEY,JSON.stringify(dyOku().map(x=>x.n==='duzeltme-oncesi'?{...x,n:'geri-alindi'}:x)));
+  saveData();dzCiz();toast('Düzeltme geri alındı.');
+}
+function dzDosyaSec(ev){
+  const f=ev.target.files[0];ev.target.value='';if(!f)return;
+  f.text().then(t=>{const d=JSON.parse(t),a=Array.isArray(d)?d:(d.recs||d.records);if(!Array.isArray(a))throw 0;dzDosya={t:d.exportedAt||'',n:'dosya',k:dyPaket(a)};dzCiz();
+    const H=dzHesapla();toast(H.eski===dzDosya?'Yedek okundu.':'Bu yedekte hatadan önceki bilgi yok.',H.eski===dzDosya?'success':'warning');}).catch(()=>toast('Geçersiz yedek dosyası.','error'));
+}
+function dzCiz(){
+  const kart=document.getElementById('dzKart'),ban=document.getElementById('dzBant');if(!kart)return;
+  const H=dzHesapla(),say=t=>H.l.filter(x=>x.tip===t).length,geri=dyOku().some(x=>x.n==='duzeltme-oncesi'),eksik=recs.filter(r=>r&&r.dz).length;
+  kart.style.display=H.l.length||geri||eksik?'':'none';ban.style.display=H.l.length?'':'none';
+  if(H.l.length)ban.querySelector('span').textContent=say('yedek')?`Bu cihazda 18 Aralık öncesinin bilgileri bulundu: ${say('yedek')} kaydın dönemi, ders sayısı ve parsel isteği geri yüklenebilir.`:`${H.l.length} kayıt yanlışlıkla ${DZ_YANLIS} dönemine geçmiş.`;
+  const don={};H.l.filter(x=>x.tip!=='birim').forEach(x=>{don[x.d]=(don[x.d]||0)+1;});
+  const ay={};H.l.forEach(x=>{if(x.ay)ay[x.ay]=(ay[x.ay]||0)+1;});
+  const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  document.getElementById('dzOzet').innerHTML=H.l.length?`
+    <div style="font-size:15px;margin-bottom:6px">${Object.entries(don).sort().map(([k,n])=>`<strong style="color:var(--accb)">${e(k)}</strong>: ${n} kayıt`).join(' &nbsp;·&nbsp; ')}</div>
+    ${say('yedek')?`<div>✓ ${say('yedek')} kayıt yedekten: dönem, ders sayısı ve parsel isteği birlikte döner.</div>`:''}
+    ${say('tarih')?`<div>${say('tarih')} kayıt, kayıt tarihine göre. Aylar: ${Object.entries(ay).sort().map(([k,n])=>AY[+k.slice(5)-1]+' '+k.slice(0,4)+' ('+n+')').join(', ')}</div>`:''}
+    ${say('tarihsiz')?`<div style="color:var(--warn)">${say('tarihsiz')} kaydın tarihi boş; sisteme girildiği güne göre ayrılır.</div>`:''}
+    ${say('yedek')<H.l.length-say('birim')?'<div style="color:var(--warn)">Yedeği olmayan kayıtlarda ders sayısı ve parsel isteği geri gelmez.</div>':''}`
+    :eksik?`Dönemler düzeltildi. ${eksik} kaydın ders sayısı ve parsel isteği hâlâ eksik; bir yedek bulursanız aşağıdan yükleyin.`:'Dönemler düzeltildi.';
+  document.getElementById('dzAlan').style.display=H.l.some(x=>x.tip==='tarih'||x.tip==='tarihsiz')?'':'none';
+  document.getElementById('dzBtn').style.display=H.l.length?'':'none';
+  document.getElementById('dzGeri').style.display=geri?'':'none';
+}
+
+//═══════════════════════════════════════════════
 // ANA RENDER
 //═══════════════════════════════════════════════
 function renderAll(){
@@ -6761,6 +6881,7 @@ function renderAll(){
   try{updateDonemToggleUI();}catch(e){}
   try{renderTakvim();}catch(e){}
   try{renderDegerTablo();}catch(e){}
+  try{dzCiz();}catch(e){console.error('dzCiz:',e);}
   try{if(document.getElementById('panel-harita').classList.contains('active'))renderHarita();}catch(e){}
 }
 
@@ -6769,6 +6890,7 @@ function renderAll(){
 function safeInit(){
   // 1. Önce localStorage'dan hızlıca yükle (anında göster)
   try{loadData();}catch(e){console.error('loadData:',e);}
+  dyAl('acilis'); // bulut verisi yereli ezmeden önce
   try{loadMalz();}catch(e){console.error('loadMalz:',e);}
   try{loadParseller();}catch(e){console.error('loadParseller:',e);}
   try{initAllCustomBostanlar();}catch(e){console.error('initAllCustomBostanlar:',e);}
