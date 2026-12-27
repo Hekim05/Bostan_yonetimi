@@ -1,7 +1,10 @@
-const CACHE_NAME = 'kbys-v6';
+const CACHE_NAME = 'kbys-v7';
 const STATIC_ASSETS = [
   'index.html',
-  'manifest.json'
+  'manifest.json',
+  'leaflet.js',
+  'leaflet.css',
+  'mahalleler.json'
 ];
 
 // Kurulum: statik dosyaları önbellekle
@@ -32,6 +35,7 @@ self.addEventListener('fetch', event => {
     url.includes('firebase') ||
     url.includes('googleapis') ||
     url.includes('open-meteo') ||
+    url.includes('openstreetmap') ||
     url.includes('gstatic')
   ) {
     return; // Tarayıcı normal şekilde işlesin

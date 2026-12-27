@@ -160,6 +160,29 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .cinst code{background:var(--surf2);padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accb)}
 .cinst a{color:var(--accb);text-decoration:none;border-bottom:1px dashed var(--accd)}
 /* print */
+.hrt-grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px;align-items:start}
+.hrt-kutu{position:relative;isolation:isolate;border:1px solid var(--brd);border-radius:var(--rl);overflow:hidden}
+#hrtMap{height:68vh;min-height:380px;background:#dfe5df}
+.hrt-yan{background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:12px;max-height:68vh;overflow:auto}
+.hrt-yan h3,.hrt-alt h3{font-size:15px;margin-bottom:8px}
+.hrt-sat{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;min-height:44px;align-items:center;text-align:left;background:none;border:none;border-bottom:1px solid var(--brd);color:var(--txt);font:inherit;padding:7px 4px;cursor:pointer}
+.hrt-sat:hover{background:var(--surf2)}
+.hrt-sat small{color:var(--txtm);font-size:11px}
+.hrt-sat b{font-size:15px;color:var(--accb)}
+.hrt-bar{grid-column:1/-1;height:5px;border-radius:3px;background:var(--accd)}
+.hrt-ozet{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0;font-size:13px;color:var(--txtm)}
+.hrt-ozet b{color:var(--accb);font-size:16px;margin-right:3px}
+.hrt-lej{position:absolute;left:10px;bottom:26px;z-index:900;background:rgba(255,255,255,.93);color:#1d2a20;border-radius:6px;padding:7px 9px;font-size:11px;line-height:1.6;pointer-events:none}
+.hrt-lej i{display:inline-block;width:13px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+.hrt-say{display:grid;place-items:center;background:#fff;color:#12331a;border:2px solid #1f6b34;border-radius:50%;font:700 12px Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.hrt-alt{margin-top:14px;background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:14px}
+.hrt-es{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--brd)}
+.hrt-es input{width:100%;min-height:40px;padding:6px 10px;background:var(--bg2);color:var(--txt);border:1px solid var(--brdl);border-radius:var(--r);font:inherit}
+.hrt-es .btn{min-height:40px}
+.hrt-kisi{color:var(--info);background:none;border:none;font:inherit;font-size:12px;cursor:pointer;padding:5px 8px 5px 0;text-align:left}
+.hrt-kisi:hover{text-decoration:underline}
+@media(max-width:1100px){#hrtFiltre{align-items:stretch}#hrtFiltre .fld{width:100%}}
+@media(max-width:900px){.hrt-lej{bottom:42px!important}.hrt-grid{grid-template-columns:minmax(0,1fr)}#hrtMap{height:58vh}.hrt-yan{max-height:none}.hrt-es{grid-template-columns:minmax(0,1fr) auto}.hrt-es>div:first-child{grid-column:1/-1}}
 @media print{
   .watermark-wrap::before{opacity:.08!important;}
   body{background:white;color:black}
@@ -238,6 +261,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
     <button class="tab" data-tab="all">Tüm Kayıtlar <span class="tbadge" id="bAll">0</span></button>
     <button class="tab" data-tab="parcel">Parsel Adayları <span class="tbadge" id="bParcel">0</span></button>
     <button class="tab" data-tab="parseller">Parseller <span class="tbadge" id="bParseller" style="background:rgba(212,167,106,.15);color:var(--warn)">0</span></button>
+    <button class="tab" data-tab="harita">🗺 Harita</button>
     <button class="tab" data-tab="malzeme">Malzeme <span class="tbadge" id="bMalz">0</span></button>
     <button class="tab" data-tab="admin">Yönetim</button>
   </div>
@@ -517,6 +541,19 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 </section>
 
 <!-- PARSEL -->
+
+<!-- HARİTA -->
+<section class="panel" id="panel-harita">
+  <div class="ph"><div><h1 class="ptitle">Kursiyer Haritası</h1><p class="pdesc">Kursiyerler hangi mahalleden geliyor? Koyu renk daha çok kursiyer demektir. Mahalleye dokununca kişiler açılır.</p></div></div>
+  <div class="fbar" id="hrtFiltre"></div>
+  <div class="hrt-ozet" id="hrtOzet"></div>
+  <div class="hrt-grid">
+    <div class="hrt-kutu"><div id="hrtMap"></div><div class="hrt-lej" id="hrtLej" style="display:none"></div></div>
+    <div class="hrt-yan" id="hrtYan"></div>
+  </div>
+  <div class="hrt-alt" id="hrtAlt" style="display:none"></div>
+  <datalist id="hrtMahalleler"></datalist>
+</section>
 
 <!-- ALACAATLI -->
 <section class="panel" id="panel-alc">
@@ -1783,6 +1820,7 @@ function switchTab(n){
     setMutView('2d');
     try{renderPuantorler();renderDegerTablo();}catch(e){}
   }
+  if(n==='harita') hrtAc();
   if(n==='admin') { try{renderKaraListe();}catch(e){} try{fbSyncDurumGoster();}catch(e){} }
   if(n==='new'){
     const uw=document.getElementById('karaUyari'); if(uw) uw.style.display='none';
@@ -6506,6 +6544,210 @@ updateParselBadge=function(){
 };
 
 //═══════════════════════════════════════════════
+// KURSİYER HARİTASI
+// Mahalle sınırları: ABB Şeffaf Ankara, MAKS mahalle katmanı (CC BY 4.0), sadeleştirilmiş → mahalleler.json
+// Eşleştirme tamamen cihazda yapılır; isim ve adres hiçbir harita servisine gönderilmez.
+//═══════════════════════════════════════════════
+let hrtV=null,hrtMap=null,hrtKat=null,hrtSecili=null,hrtSonuc=null,hrtYukleniyor=null,hrtSigdir=true;
+const hrtF={bostan:'',donem:null,parsel:''};
+const HRT_RENK=['#c7e5bd','#8fca88','#4fa55c','#237a3d','#0b4a22'];
+const HRT_BOSTAN={Mutlukent:'Mutlukent',Ata:'Ata',Alacaatli:'Alacaatlı',Cigdem:'Çiğdem'};
+const hrtNorm=s=>String(s||'').toLocaleLowerCase('tr').replace(/[âîû]/g,c=>({'â':'a','î':'i','û':'u'}[c]))
+  .replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'}[c])).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const HRT_MAH=new Set(['mahallesi','mahalle','mahallasi','mah','mh','mahal']);
+const HRT_YOL=new Set(['cad','cadde','caddesi','cd','sok','sokak','sokagi','sk','bulvari','bulvar','blv','bul','apt','apartmani','sitesi','site','parki','no','bostani']);
+// Halk arasında kullanılan ad → resmî mahalle adı (yalnız tek karşılığı olanlar)
+const HRT_TAKMA={gop:'gaziosmanpasa',umitkoy:'umit',ahmettanerkislali:'profdrahmettanerkislali',atakislali:'profdrahmettanerkislali',sokullu:'sokullumehmetpasa',yuzuncuyil:'100yil',mkemal:'mustafakemal'};
+
+function hrtScript(){
+  if(window.L)return Promise.resolve();
+  return new Promise((ok,hata)=>{
+    const c=document.createElement('link');c.rel='stylesheet';c.href='leaflet.css';c.onload=()=>{
+      const s=document.createElement('script');s.src='leaflet.js';s.onload=ok;s.onerror=hata;document.head.appendChild(s);};
+    c.onerror=hata;document.head.appendChild(c);
+  });
+}
+function hrtYukle(){
+  if(hrtV)return Promise.resolve();
+  if(!hrtYukleniyor)hrtYukleniyor=Promise.all([hrtScript(),fetch('mahalleler.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})])
+    .then(([,d])=>{
+      const V={ilce:d.ilce,m:[],ad:new Map(),et:new Map(),ilceN:new Map(d.ilce.map((x,i)=>[hrtNorm(x).replace(/ /g,''),i]))};
+      d.m.forEach((x,i)=>{
+        const poly=x[4].map(p=>p.map(f=>{let a=0,b=0;const o=[];for(let k=0;k<f.length;k+=2){a+=f[k];b+=f[k+1];o.push([b/1e4,a/1e4]);}return o;}));
+        const m={i,ilce:x[0],ad:x[1],c:[x[3]/1e4,x[2]/1e4],poly};V.m.push(m);
+        const k=hrtNorm(x[1]).replace(/ /g,'');if(!V.ad.has(k))V.ad.set(k,[]);V.ad.get(k).push(m);
+        m.et=x[1]+' ('+d.ilce[x[0]]+')';V.et.set(m.et,m);
+      });
+      hrtV=V;
+      document.getElementById('hrtMahalleler').innerHTML=[...V.et.keys()].sort((a,b)=>a.localeCompare(b,'tr')).map(t=>`<option value="${e(t)}">`).join('');
+    }).catch(err=>{hrtYukleniyor=null;throw err;});
+  return hrtYukleniyor;
+}
+function hrtMesafe(a,b,s){ // sınırlı Levenshtein
+  if(Math.abs(a.length-b.length)>s)return 99;
+  let p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q;}
+  return p[b.length];
+}
+// Aynı ad birden çok ilçede varsa: yazılan ilçe → Çankaya → merkez ilçeler.
+// Yalnız uzak ilçede bulunan ad, ilçe yazılmadıysa yerleştirilmez (ör. "Dikmen" semti Beypazarı'ndaki Dikmen'e gitmesin).
+const HRT_MERKEZ=new Set(['Altındağ','Çankaya','Etimesgut','Gölbaşı','Keçiören','Mamak','Pursaklar','Sincan','Yenimahalle']);
+function hrtSec(k,ilceler){
+  const l=hrtV.ad.get(HRT_TAKMA[k]||k);if(!l)return null;
+  const a=l.find(m=>ilceler.has(m.ilce));if(a)return{m:a,t:false};
+  const mr=l.filter(m=>HRT_MERKEZ.has(hrtV.ilce[m.ilce])),c=mr.find(m=>hrtV.ilce[m.ilce]==='Çankaya')||mr[0];
+  if(!c)return null;
+  return{m:c,t:ilceler.size>0||(mr.length>1&&hrtV.ilce[c.ilce]!=='Çankaya')};
+}
+function hrtIlceler(t){const s=new Set();t.forEach((w,i)=>{if(hrtV.ilceN.has(w)&&!HRT_MAH.has(t[i+1]))s.add(hrtV.ilceN.get(w));});return s;}
+// Metinde mahalle ara. sıkı=true: yalnız "… Mah." kalıbı kabul edilir (adres alanı)
+function hrtMetin(t,ilceler,siki){
+  let en=null;
+  for(let i=0;i<t.length;i++)for(let n=Math.min(6,t.length-i);n>0;n--){
+    const son=t[i+n],mah=HRT_MAH.has(son);
+    if(siki&&!mah)continue;
+    if(HRT_YOL.has(son))continue;
+    if(n===1&&!mah&&hrtV.ilceN.has(t[i]))continue; // yalnız ilçe adı mahalle sayılmaz
+    const s=hrtSec(t.slice(i,i+n).join(''),ilceler);if(!s)continue;
+    const puan=(mah?100:0)+n;if(!en||puan>en.puan)en={...s,puan};
+  }
+  return en;
+}
+function hrtYakin(t,ilceler){
+  const k=t.filter(w=>!HRT_MAH.has(w)&&!hrtV.ilceN.has(w)&&w!=='ankara').join('');if(k.length<5)return null;
+  const s=k.length>=9?2:1;let en=null,d0=s+1,ad=0;
+  for(const a of hrtV.ad.keys()){if(a.length<5)continue;const d=hrtMesafe(k,a,s);if(d<d0){d0=d;en=a;ad=1;}else if(d===d0&&d<=s)ad++;}
+  if(!en||ad>1)return null;
+  const r=hrtSec(en,ilceler);return r&&{m:r.m,t:true};
+}
+const hrtAnahtar=r=>hrtNorm(r.mahalle||r.adres).slice(0,200);
+function hrtBul(r){
+  const k=hrtAnahtar(r);if(!k)return{d:'bos'};
+  const el=(cfg.haritaEsleme||{})[k];if(el&&hrtV.et.has(el))return{m:hrtV.et.get(el),d:'elle'};
+  const tm=hrtNorm(r.mahalle).split(' ').filter(Boolean),ta=hrtNorm(r.adres).split(' ').filter(Boolean);
+  let il=hrtIlceler(tm);if(!il.size)il=hrtIlceler(ta);
+  const s=hrtMetin(tm,il,false)||hrtMetin(ta,il,true)||hrtYakin(tm,il);
+  if(s)return{m:s.m,d:s.t?'tahmin':'tam'};
+  return{d:tm.length&&tm.every(w=>hrtV.ilceN.has(w)||w==='ankara'||w==='merkez')?'ilce':'yok'};
+}
+function hrtDonemUy(r,dn){
+  if(!dn)return true;const fd=dn.toLocaleLowerCase('tr'),rd=(r.donem||'').toLocaleLowerCase('tr');
+  if(rd)return rd.includes(fd);
+  return !!(r.tarih&&fd.includes(String(new Date(r.tarih).getFullYear())));
+}
+function hrtHesapla(){
+  const arr=recs.filter(r=>r&&!isBostanRec(r)&&(!hrtF.bostan||r.bostan===hrtF.bostan)&&hrtDonemUy(r,hrtF.donem)&&(!hrtF.parsel||(hrtF.parsel==='yes'?r.parsel:(r.parselNo||'').trim())));
+  const g=new Map(),kontrol=new Map();let bos=0,es=0;
+  arr.forEach(r=>{
+    const b=hrtBul(r);
+    if(b.m){es++;if(!g.has(b.m.i))g.set(b.m.i,{m:b.m,r:[]});g.get(b.m.i).r.push(r);}
+    if(b.d==='bos'){bos++;return;}
+    if(b.d!=='tam'){const k=hrtAnahtar(r);if(!kontrol.has(k))kontrol.set(k,{k,d:b.d,m:b.m,yazi:r.mahalle||r.adres,r:[]});kontrol.get(k).r.push(r);}
+  });
+  return{top:arr.length,es,bos,g:[...g.values()].sort((a,b)=>b.r.length-a.r.length||a.m.ad.localeCompare(b.m.ad,'tr')),kontrol:[...kontrol.values()].sort((a,b)=>b.r.length-a.r.length)};
+}
+function hrtAc(){
+  if(hrtF.donem===null)hrtF.donem=(cfg.aktifDonemFiltre&&cfg.donem)||'';
+  if(!hrtV)document.getElementById('hrtOzet').textContent='Harita yükleniyor…';
+  hrtYukle().then(()=>{
+    if(!hrtMap){
+      hrtMap=L.map('hrtMap',{zoomControl:true,preferCanvas:false}).setView([39.9,32.8],11);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Sınırlar: ABB Şeffaf Ankara (CC BY 4.0)'}).addTo(hrtMap);
+      hrtKat=L.layerGroup().addTo(hrtMap);
+    }
+    hrtMap.invalidateSize();renderHarita();
+  }).catch(err=>{console.error('harita:',err);document.getElementById('hrtOzet').textContent='Harita yüklenemedi. İnternet bağlantısını kontrol edip sekmeyi yeniden açın.';});
+}
+function hrtFiltre(k,v){hrtF[k]=v;hrtSecili=null;hrtSigdir=true;renderHarita();}
+// Açılış görünümü: kursiyerlerin ortasına en yakın %90'ı; tek tük uzak mahalle haritayı küçültmesin
+function hrtOdak(S){
+  const orta=j=>{const a=S.g.flatMap(x=>x.r.map(()=>x.m.c[j])).sort((p,q)=>p-q);return a[a.length>>1];},o=[orta(0),orta(1)];
+  const l=S.g.map(x=>({x,d:Math.hypot(x.m.c[0]-o[0],(x.m.c[1]-o[1])*.77)})).sort((a,b)=>a.d-b.d),c=[];let t=0;
+  for(const {x} of l){if(c.length&&t>=S.es*.9)break;c.push(x.m.c);t+=x.r.length;}
+  return c;
+}
+function hrtSiniflar(mx){ // sayıya göre en çok 5 renk aralığı
+  const n=Math.min(5,mx),u=[];for(let i=1;i<=n;i++)u.push(Math.max(i,Math.round(mx*Math.pow(i/n,1.6))));return u;
+}
+function renderHarita(){
+  if(!hrtV||!hrtMap)return;
+  // Elle eşleme yazılırken başka cihazdan gelen güncelleme kutuyu silmesin
+  const odak=document.activeElement;if(odak&&odak.closest&&odak.closest('.hrt-es')&&odak.value&&!renderHarita.zorla)return;
+  renderHarita.zorla=false;
+  const S=hrtSonuc=hrtHesapla();
+  const dn=[...new Set([cfg.donem,...recs.filter(r=>r&&!isBostanRec(r)).map(r=>(r.donem||'').trim())].filter(Boolean))].sort((a,b)=>b.localeCompare(a,'tr'));
+  const op=(v,t,s)=>`<option value="${e(v)}" ${v===s?'selected':''}>${e(t)}</option>`;
+  const bl=[...Object.entries(HRT_BOSTAN),...customBostanlar.map(b=>[b.bostanKod,b.ad])];
+  document.getElementById('hrtFiltre').innerHTML=
+    `<div class="fld"><label>Bostan</label><select onchange="hrtFiltre('bostan',this.value)">${op('','Tümü',hrtF.bostan)}${bl.map(([k,t])=>op(k,t,hrtF.bostan)).join('')}</select></div>
+     <div class="fld"><label>Dönem</label><select onchange="hrtFiltre('donem',this.value)">${op('','Tüm dönemler',hrtF.donem)}${dn.map(d=>op(d,d,hrtF.donem)).join('')}</select></div>
+     <div class="fld"><label>Parsel</label><select onchange="hrtFiltre('parsel',this.value)">${op('','Tüm kursiyerler',hrtF.parsel)}${op('yes','Parsel isteyenler',hrtF.parsel)}${op('var','Parsel verilenler',hrtF.parsel)}</select></div>`;
+  const ils=new Set(S.g.map(x=>x.m.ilce));
+  document.getElementById('hrtOzet').innerHTML=`<span><b>${S.es}</b>/ ${S.top} kursiyer haritada</span><span><b>${S.g.length}</b>mahalle</span><span><b>${ils.size}</b>ilçe</span>${S.bos?`<span><b style="color:var(--warn)">${S.bos}</b>kayıtta mahalle ve adres boş</span>`:''}`;
+  // Harita katmanı
+  hrtKat.clearLayers();
+  const mx=S.g.length?S.g[0].r.length:0,sn=hrtSiniflar(mx),kay=5-sn.length;
+  const renk=n=>HRT_RENK[(sn.length===1?2:kay+sn.findIndex(u=>n<=u))];
+  S.g.forEach(x=>{
+    const sec=hrtSecili===x.m.i,n=x.r.length,tik=()=>hrtMahalleSec(x.m.i);
+    L.polygon(x.m.poly,{color:sec?'#d9480f':'#1b4d29',weight:sec?4:1.5,fillColor:renk(n),fillOpacity:.68}).bindTooltip(`${e(x.m.et)}: ${n} kursiyer`,{sticky:true}).on('click',tik).addTo(hrtKat);
+    const b=Math.min(40,24+Math.round(Math.sqrt(n)*2));
+    L.marker(x.m.c,{icon:L.divIcon({className:'',html:`<div class="hrt-say" style="width:${b}px;height:${b}px">${n}</div>`,iconSize:[b,b]}),title:`${x.m.et}: ${n} kursiyer`,zIndexOffset:n}).on('click',tik).addTo(hrtKat);
+  });
+  document.getElementById('hrtLej').style.display=mx?'':'none';
+  document.getElementById('hrtLej').innerHTML='<b>Kursiyer sayısı</b><br>'+sn.map((u,i)=>{const a=i?sn[i-1]+1:1;return`<i style="background:${renk(u)}"></i>${a===u?u:a+'–'+u}`;}).join('<br>');
+  if(hrtSigdir&&S.g.length){hrtSigdir=false;hrtMap.fitBounds(L.latLngBounds(hrtOdak(S)).pad(.12),{maxZoom:14,animate:false});}
+  hrtYanCiz();hrtAltCiz();
+}
+function hrtYanCiz(){
+  const S=hrtSonuc,y=document.getElementById('hrtYan'),sec=S.g.find(x=>x.m.i===hrtSecili);
+  const bAd=k=>HRT_BOSTAN[k]||(customBostanlar.find(b=>b.bostanKod===k)||{}).ad||k||'—';
+  const dagil=l=>{const o={};l.forEach(r=>{o[r.bostan]=(o[r.bostan]||0)+1;});return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${e(bAd(k))} ${n}`).join(' · ');};
+  if(sec){
+    y.innerHTML=`<button class="btn btns" data-hrt="geri" style="min-height:40px;margin-bottom:10px">← Tüm mahalleler</button>
+      <h3>${e(sec.m.ad)} <span style="color:var(--txtm);font-size:13px">${e(hrtV.ilce[sec.m.ilce])}</span></h3>
+      <p style="font-size:12px;color:var(--txtm);margin-bottom:8px">${sec.r.length} kursiyer · ${dagil(sec.r)}</p>
+      ${sec.r.slice().sort((a,b)=>ad(a).localeCompare(ad(b),'tr')).map(r=>`<button class="hrt-sat" data-kisi="${e(r.id)}"><span>${e(ad(r))}</span><small>${e(bAd(r.bostan))}</small></button>`).join('')}`;
+    return;
+  }
+  const mx=S.g.length?S.g[0].r.length:1;
+  y.innerHTML='<h3>Mahalleler</h3>'+(S.g.length?S.g.map(x=>`<button class="hrt-sat" data-mah="${x.m.i}"><span>${e(x.m.ad)} <small>${e(hrtV.ilce[x.m.ilce])}</small></span><b>${x.r.length}</b><small style="grid-column:1/-1">${dagil(x.r)}</small><span class="hrt-bar" style="width:${Math.max(3,x.r.length/mx*100)}%"></span></button>`).join(''):'<p class="dim">Bu seçimde haritaya yerleşen kayıt yok.</p>');
+}
+function hrtAltCiz(){
+  const S=hrtSonuc,a=document.getElementById('hrtAlt');
+  const grup=(d,bas,acik)=>{
+    const l=S.kontrol.filter(x=>d.includes(x.d));if(!l.length)return'';
+    const n=l.reduce((t,x)=>t+x.r.length,0);
+    return`<details ${d[0]==='yok'?'open':''} style="margin-bottom:12px"><summary style="cursor:pointer;min-height:36px;font-weight:600">${bas} (${n} kursiyer)</summary><p style="font-size:12px;color:var(--txtm);margin:4px 0">${acik}</p>${l.map(x=>`<div class="hrt-es" data-k="${e(x.k)}"><div><strong>${e(x.yazi)}</strong> <span class="dim">· ${x.r.length} kişi</span>${x.m?`<div style="font-size:12px;color:var(--accb)">→ ${e(x.m.et)}</div>`:''}<div>${x.r.slice(0,6).map(r=>`<button class="hrt-kisi" data-kisi="${e(r.id)}">${e(ad(r))}</button>`).join('')}${x.r.length>6?`<span class="dim" style="font-size:12px">+${x.r.length-6}</span>`:''}</div></div><input type="text" list="hrtMahalleler" placeholder="Mahalle seç…" aria-label="${e(x.yazi)} için mahalle"><button class="btn btns" data-hrt="${x.d==='elle'?'kaldir':'esle'}">${x.d==='elle'?'Kaldır':x.d==='tahmin'?'Onayla':'Eşle'}</button></div>`).join('')}</details>`;
+  };
+  const h=grup(['yok','ilce'],'Haritaya yerleşmeyenler','Yalnız ilçe veya semt adı yazılmış ya da ad tanınmamış. Mahalleyi seçip Eşle\'ye basın; aynı yazılan bütün kayıtlara uygulanır. Kişiye özel düzeltme için adına dokunun.')
+    +grup(['tahmin'],'Tahminle yerleştirilenler','Yazım hatası var ya da aynı adda birden çok mahalle bulunuyor. Doğruysa Onayla\'ya basın, değilse doğru mahalleyi seçin.')
+    +grup(['elle'],'Elle eşlenenler','Eşlemeyi Kaldır ile geri alabilirsiniz.');
+  a.style.display=h?'':'none';a.innerHTML='<h3>Kontrol listesi</h3>'+h;
+}
+function hrtMahalleSec(i){
+  hrtSecili=i;const x=hrtSonuc.g.find(q=>q.m.i===i);renderHarita();
+  if(x)hrtMap.fitBounds(L.latLngBounds(x.m.poly.flat(2)),{maxZoom:15,padding:[30,30],animate:false});
+  document.getElementById('hrtYan').scrollTop=0;
+}
+document.getElementById('panel-harita').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.kisi)return openEdit(b.dataset.kisi);
+  if(b.dataset.mah){hrtMahalleSec(+b.dataset.mah);if(innerWidth<=900)document.getElementById('hrtMap').scrollIntoView({block:'center',behavior:'smooth'});return;}
+  if(b.dataset.hrt==='geri'){hrtSecili=null;hrtSigdir=true;return renderHarita();}
+  if(b.dataset.hrt==='esle'||b.dataset.hrt==='kaldir'){
+    const s=b.closest('.hrt-es'),k=s.dataset.k,v=s.querySelector('input').value.trim(),x=hrtSonuc.kontrol.find(q=>q.k===k);
+    const es={...(cfg.haritaEsleme||{})};
+    if(v){if(!hrtV.et.has(v)){toast('Mahalleyi açılan listeden seçin.','error');return;}es[k]=v;}
+    else if(b.dataset.hrt==='kaldir')delete es[k];
+    else if(x&&x.m)es[k]=x.m.et;
+    else{toast('Önce mahalleyi seçin.','error');return;}
+    cfg.haritaEsleme=es;localStorage.setItem(SET_K,JSON.stringify(cfg));fbKaydet();
+    hrtSigdir=true;renderHarita.zorla=true;renderHarita();toast('Eşleme kaydedildi.');
+  }
+});
+
+//═══════════════════════════════════════════════
 // ANA RENDER
 //═══════════════════════════════════════════════
 function renderAll(){
@@ -6519,6 +6761,7 @@ function renderAll(){
   try{updateDonemToggleUI();}catch(e){}
   try{renderTakvim();}catch(e){}
   try{renderDegerTablo();}catch(e){}
+  try{if(document.getElementById('panel-harita').classList.contains('active'))renderHarita();}catch(e){}
 }
 
 // Init
