@@ -6860,8 +6860,8 @@ function dzZaman(r){ // kaydın girildiği an
 }
 function dzHesapla(){
   const kes=(document.getElementById('dzKes')||{}).value||'2026-08-01',a1=((document.getElementById('dzAd1')||{}).value||'2026').trim(),a2=((document.getElementById('dzAd2')||{}).value||'2026g').trim();
-  // Bu cihazda ya da seçilen dosyada, hatadan önceki en dolu hâl
-  const eski=[...dyOku(),...(dzDosya?[dzDosya]:[])].filter(y=>y.n!=='geri-alindi'&&y.k.filter(k=>k[1]&&!k[1].startsWith('2027')).length>y.k.length/2).sort((a,b)=>dyToplam(b)-dyToplam(a))[0]||null;
+  // Bu cihazda ya da seçilen dosyada, hatadan önceki en dolu hâl (ders sayısı silinmiş kopya eski yedek sayılmaz)
+  const eski=[...dyOku(),...(dzDosya?[dzDosya]:[])].filter(y=>y.n!=='geri-alindi'&&y.k.filter(k=>k[2]>0).length>=y.k.length/4&&y.k.filter(k=>k[1]&&!k[1].startsWith('2027')).length>y.k.length/2).sort((a,b)=>dyToplam(b)-dyToplam(a))[0]||null;
   const em=new Map(eski?eski.k.map(k=>[k[0],k]):[]);
   const l=[];
   recs.forEach(r=>{
