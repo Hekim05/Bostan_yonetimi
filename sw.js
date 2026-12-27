@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kbys-v8';
+const CACHE_NAME = 'kbys-v9';
 const STATIC_ASSETS = [
   'index.html',
   'manifest.json',

@@ -1517,6 +1517,7 @@ function fbDinle(){
       if(d.karaListe) { karaListe=d.karaListe;  localStorage.setItem(KL_KEY, JSON.stringify(karaListe)); }
       if(d.takEtkinlikler) { takEtkinlikler=d.takEtkinlikler; localStorage.setItem(TAK_KEY, JSON.stringify(takEtkinlikler)); }
       if(d.customBostanlar&&Array.isArray(d.customBostanlar)){ customBostanlar=d.customBostanlar; localStorage.setItem('kbys_custom_bostanlar',JSON.stringify(customBostanlar)); try{initAllCustomBostanlar();}catch(ex){} }
+      donemFiltreUygula();updateDonemToggleUI(); // aktif dönem başka cihazda değişmiş olabilir
       degerOdakKoru(renderAll);
       if(Date.now()-_degerSonYazim>2500) toast('☁ Veriler güncellendi (başka kullanıcı)','info');
     } catch(e){ console.warn('fbDinle hata:',e); }
@@ -1615,6 +1616,7 @@ function fbAcilCek(){
     if(d.gundemler){gundemler=d.gundemler;localStorage.setItem(GND_KEY,JSON.stringify(gundemler));}
     if(d.karaListe){karaListe=d.karaListe;localStorage.setItem(KL_KEY,JSON.stringify(karaListe));}
     if(d.takEtkinlikler){takEtkinlikler=d.takEtkinlikler;localStorage.setItem(TAK_KEY,JSON.stringify(takEtkinlikler));}
+    donemFiltreUygula();updateDonemToggleUI();
     renderAll();
     if(el) el.innerHTML=`<span style="color:#4caf50">✅ ${(d.recs||[]).filter(r=>!isBostanRec(r)).length} kayıt buluttan çekildi — ${new Date().toLocaleTimeString('tr-TR')}</span>`;
     toast('✅ Veriler buluttan güncellendi.','success');
