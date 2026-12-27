@@ -172,7 +172,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .hrt-bar{grid-column:1/-1;height:5px;border-radius:3px;background:var(--accd)}
 .hrt-ozet{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0;font-size:13px;color:var(--txtm)}
 .hrt-ozet b{color:var(--accb);font-size:16px;margin-right:3px}
-.hrt-lej{position:absolute;left:10px;bottom:26px;z-index:900;background:rgba(255,255,255,.93);color:#1d2a20;border-radius:6px;padding:7px 9px;font-size:11px;line-height:1.6;pointer-events:none}
+.hrt-lej{position:absolute;left:10px;bottom:26px;z-index:1200;background:rgba(255,255,255,.93);color:#1d2a20;border-radius:6px;padding:7px 9px;font-size:11px;line-height:1.6;pointer-events:none}
 .hrt-lej i{display:inline-block;width:13px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
 .hrt-say{display:grid;place-items:center;background:#fff;color:#12331a;border:2px solid #1f6b34;border-radius:50%;font:700 12px Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .hrt-alt{margin-top:14px;background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:14px}
@@ -182,7 +182,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .hrt-kisi{color:var(--info);background:none;border:none;font:inherit;font-size:12px;cursor:pointer;padding:5px 8px 5px 0;text-align:left}
 .hrt-kisi:hover{text-decoration:underline}
 @media(max-width:1100px){#hrtFiltre{align-items:stretch}#hrtFiltre .fld{width:100%}}
-@media(max-width:900px){.hrt-lej{position:static;border-radius:0;display:flex;flex-wrap:wrap;gap:3px 12px}.hrt-lej br{display:none}.hrt-lej b{width:100%}.hrt-grid{grid-template-columns:minmax(0,1fr)}#hrtMap{height:58vh}.hrt-yan{max-height:none}.hrt-es{grid-template-columns:minmax(0,1fr) auto}.hrt-es>div:first-child{grid-column:1/-1}}
+@media(max-width:900px){.hrt-lej{position:static;border-radius:0;display:flex;flex-wrap:wrap;gap:3px 12px}.hrt-lej br{display:none}.hrt-lej b{width:100%}.hrt-grid{grid-template-columns:minmax(0,1fr)}#hrtMap,#hrtTur{height:58vh}.hrt-yan{max-height:none}.hrt-es{grid-template-columns:minmax(0,1fr) auto}.hrt-es>div:first-child{grid-column:1/-1}}
 .mh-tab{display:flex;gap:2px;border-bottom:1px solid var(--brd);margin-bottom:16px;overflow-x:auto}
 .mh-tab .btn{border:none;border-bottom:2px solid transparent;border-radius:0;min-height:44px;white-space:nowrap;background:none}
 .mh-iki{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start}
@@ -209,7 +209,12 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .mh-kal{display:grid;grid-template-columns:minmax(0,1fr) 100px auto auto;gap:6px;padding:7px 0;border-bottom:1px solid var(--brd)}.mh-kal.ip input,.mh-kal.ip select{opacity:.45}
 .mh-kal input,.mh-kal select{min-height:40px;min-width:0;padding:6px 9px;background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);font:inherit}
 .mh-sat button:hover,.mh-gec button:hover,.mh-kal button:hover,.mh-cip:hover{border-color:var(--acc)}
-#hrtGor{position:absolute;top:10px;right:10px;z-index:900;display:flex;border-radius:7px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+#hrtTur{position:absolute;top:0;left:0;right:0;height:68vh;min-height:380px;z-index:1100;background:#0f1a14;overflow:hidden}
+#hrtSahne{width:100%;height:100%;touch-action:none}
+.hrt-turalt{position:absolute;right:10px;bottom:28px;display:flex;gap:7px}.hrt-turalt button{min-height:40px;padding:0 13px;border:1px solid rgba(255,255,255,.25);border-radius:7px;background:rgba(13,26,19,.82);color:#eef5ea;font:600 12.5px Inter,sans-serif;cursor:pointer}
+#hrtTurNot{position:absolute;left:12px;top:58px;right:12px;color:#b9c8ba;font-size:11px;pointer-events:none}
+.hrt-atif{position:absolute;right:8px;bottom:5px;color:#9fb0a1;font-size:10.5px;background:rgba(13,26,19,.7);padding:1px 6px;border-radius:4px}.hrt-atif a{color:#c4d6c4}
+#hrtGor{position:absolute;top:10px;right:10px;z-index:1200;display:flex;border-radius:7px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.4)}
 #hrtGor button{min-height:40px;padding:0 13px;border:none;background:#fff;color:#1d2a20;font:600 12.5px Inter,sans-serif;cursor:pointer}#hrtGor button.sec{background:#1f6b34;color:#fff}
 .hrt-kol{pointer-events:none!important}.hrt-kol svg *,.hrt-et{pointer-events:auto;cursor:pointer}.hrt-kol svg{display:block;overflow:visible}
 .hrt-et{position:absolute;top:0;height:18px;line-height:17px;text-align:center;border-radius:9px;background:#fff;border:1.5px solid #1f6b34;color:#12331a;font:700 11.5px/15px Inter,sans-serif;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.35)}
@@ -583,7 +588,8 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   <div class="fbar" id="hrtFiltre"></div>
   <div class="hrt-ozet" id="hrtOzet"></div>
   <div class="hrt-grid">
-    <div class="hrt-kutu"><div id="hrtMap"></div><div id="hrtGor" role="group" aria-label="Harita görünümü"><button type="button" data-gor="3d" onclick="hrtGorunum(true)">3D sütun</button><button type="button" data-gor="sayi" onclick="hrtGorunum(false)">Düz</button></div><div class="hrt-lej" id="hrtLej" style="display:none"></div></div>
+    <div class="hrt-kutu"><div id="hrtMap"></div><div id="hrtGor" role="group" aria-label="Harita görünümü"><button type="button" data-gor="tur" onclick="hrtGorunum('tur')">🎥 Dönen</button><button type="button" data-gor="3d" onclick="hrtGorunum('3d')">3D</button><button type="button" data-gor="sayi" onclick="hrtGorunum('sayi')">Düz</button></div>
+      <div id="hrtTur" style="display:none"><div id="hrtSahne"></div><div class="hrt-turalt"><button type="button" id="hrtTurDon" onclick="hrtTurDon()">⏸ Durdur</button><button type="button" onclick="hrtTurMerkez()">◎ Merkeze dön</button></div><small id="hrtTurNot"></small><small class="hrt-atif">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · ABB Şeffaf Ankara</small></div><div class="hrt-lej" id="hrtLej" style="display:none"></div></div>
     <div class="hrt-yan" id="hrtYan"></div>
   </div>
   <div class="hrt-alt" id="hrtAlt" style="display:none"></div>
@@ -6640,7 +6646,8 @@ function hrtHesapla(){
   return{top:arr.length,es,ies,bos,gi:[...gi.values()].sort((a,b)=>b.r.length-a.r.length),g:[...g.values()].sort((a,b)=>b.r.length-a.r.length||a.m.ad.localeCompare(b.m.ad,'tr')),kontrol:[...kontrol.values()].sort((a,b)=>b.r.length-a.r.length)};
 }
 // ── 3D sütunlar: yükseklik kursiyer sayısıyla doğru orantılı ──
-let hrt3d=true;try{hrt3d=localStorage.getItem('kbys_harita_gorunum')!=='sayi';}catch(ex){}
+let hrtMod='tur';try{hrtMod=localStorage.getItem('kbys_harita_gorunum')||'tur';}catch(ex){}
+let hrt3d=hrtMod!=='sayi',hrtTur=null,hrtTurYuk=null;
 const hrtBoy=()=>Math.round(Math.min(150,hrtMap.getSize().y*.27)); // en yüksek sütun (px)
 const hrtTon=(c,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*(k<1?k:1)+(k>1?(255-parseInt(c.slice(i,i+2),16))*(k-1):0)))).toString(16).padStart(2,'0')).join('');
 function hrtSutun(x,n,mx,c,tik){
@@ -6672,7 +6679,33 @@ function hrtIlceYer(){
     x.mk.setLatLng(en.c);dolu.push(en.k);
   });
 }
-function hrtGorunum(v){hrt3d=v;try{localStorage.setItem('kbys_harita_gorunum',v?'3d':'sayi');}catch(ex){}hrtSigdir=!hrtSecili;renderHarita();}
+function hrtGorunum(v){hrtMod=v;hrt3d=v!=='sayi';try{localStorage.setItem('kbys_harita_gorunum',v);}catch(ex){}hrtSigdir=!hrtSecili;renderHarita();}
+// ── Dönen 3D görünüm (harita3d.js, WebGL): yatay harita, ağır dönen kamera ──
+function hrtTurYukle(){
+  if(window.Harita3D)return Promise.resolve();
+  if(!hrtTurYuk)hrtTurYuk=new Promise((ok,hata)=>{const s=document.createElement('script');s.src='harita3d.js';s.onload=ok;s.onerror=()=>{hrtTurYuk=null;hata(new Error('harita3d.js'));};document.head.appendChild(s);});
+  return hrtTurYuk;
+}
+function hrtTurCiz(renk){
+  const kap=document.getElementById('hrtTur');
+  if(hrtMod!=='tur'){kap.style.display='none';if(hrtTur)hrtTur.dur();return;}
+  kap.style.display='block';
+  hrtTurYukle().then(()=>{
+    if(hrtMod!=='tur'||!hrtSonuc)return;
+    if(!hrtTur)hrtTur=new Harita3D(document.getElementById('hrtSahne'),{
+      sec:i=>{hrtMahalleSec(i);},birak:()=>{hrtSecili=null;renderHarita();},
+      gorunur:()=>hrtMod==='tur'&&document.getElementById('panel-harita').classList.contains('active'),
+      hata:()=>hrtTurOlmadi()});
+    const S=hrtSonuc;
+    hrtTur.veri({secili:typeof hrtSecili==='number'?hrtSecili:null,sutunlar:S.g.map(x=>({i:x.m.i,ad:x.m.ad,c:x.m.c,n:x.r.length,poly:x.m.poly,renk:renk(x.r.length)})),ilceler:hrtV.ic.map(x=>x.poly)});
+    hrtTur.basla();hrtTurDugme();
+    const d=hrtTur.disari;document.getElementById('hrtTurNot').textContent=d?`Merkezden uzak ${d} mahalle bu görünümde yok; listede ve Düz görünümde var.`:'';
+  }).catch(ex=>{console.error('3D harita:',ex);hrtTurOlmadi();});
+}
+function hrtTurOlmadi(){if(hrtTur)hrtTur.dur();hrtTur=null;document.getElementById('hrtSahne').innerHTML='';hrtMod='3d';toast('Dönen görünüm bu cihazda açılamadı; sabit 3D gösteriliyor.','warning');renderHarita();}
+function hrtTurDugme(){const b=document.getElementById('hrtTurDon');b.textContent=hrtTur&&hrtTur.donuyor?'⏸ Durdur':'▶ Döndür';}
+function hrtTurDon(){if(!hrtTur)return;hrtTur.donuyor=!hrtTur.donuyor;hrtTurDugme();}
+function hrtTurMerkez(){if(!hrtTur)return;if(hrtSecili!==null){hrtTur.nokta=null;hrtSecili=null;hrtSigdir=true;renderHarita();}else hrtTur.ortala();}
 function hrtAc(){
   if(hrtF.donem===null)hrtF.donem=(cfg.aktifDonemFiltre&&cfg.donem)||'';
   if(!hrtV)document.getElementById('hrtOzet').textContent='Harita yükleniyor…';
@@ -6731,12 +6764,12 @@ function renderHarita(){
     L.marker(x.m.c,{icon:L.divIcon({className:'',html:`<div class="hrt-say" style="width:${b}px;height:${b}px">${n}</div>`,iconSize:[b,b]}),title:`${x.m.et}: ${n} kursiyer`,zIndexOffset:n}).on('click',tik).addTo(hrtKat);
   });
   hrtMap.getContainer().classList.toggle('hrt-buyu',hrtSigdir);
-  document.querySelectorAll('#hrtGor button').forEach(b=>{const s=(b.dataset.gor==='3d')===hrt3d;b.classList.toggle('sec',s);b.setAttribute('aria-pressed',s);});
+  document.querySelectorAll('#hrtGor button').forEach(b=>{const s=b.dataset.gor===hrtMod;b.classList.toggle('sec',s);b.setAttribute('aria-pressed',s);});
   document.getElementById('hrtLej').style.display=mx||S.gi.length?'':'none';
   document.getElementById('hrtLej').innerHTML='<b>Kursiyer sayısı</b><br>'+sn.map((u,i)=>{const a=i?sn[i-1]+1:1;return`<span><i style="background:${renk(u)}"></i>${a===u?u:a+'–'+u}</span>`;}).join('<br>')+(S.gi.length?'<br><span><i style="border:2px dashed #b45309;background:#fff4dc"></i>Yalnız ilçe</span>':'');
   if(hrtSigdir&&!S.g.length&&S.gi.length){hrtSigdir=false;hrtMap.fitBounds(L.latLngBounds(S.gi.map(x=>hrtV.ic[x.ic].c)).pad(.3),{maxZoom:11,animate:false});}
   if(hrtSigdir&&S.g.length){hrtSigdir=false;hrtMap.fitBounds(L.latLngBounds([...hrtOdak(S),...S.gi.filter(x=>hrtMap.getSize().x>=600&&HRT_MERKEZ.has(hrtV.ilce[x.ic])&&hrtV.ilce[x.ic]!=='Gölbaşı').map(x=>hrtV.ic[x.ic].c)]).pad(.06),{maxZoom:14,animate:false,paddingTopLeft:[24,hrt3d?hrtBoy()+30:20],paddingBottomRight:[24,30]});}
-  hrtEtiketAyikla();hrtIlceYer();
+  hrtEtiketAyikla();hrtIlceYer();hrtTurCiz(renk);
   hrtYanCiz();hrtAltCiz();
 }
 function hrtYanCiz(){

@@ -1,10 +1,11 @@
-const CACHE_NAME = 'kbys-v11';
+const CACHE_NAME = 'kbys-v12';
 const STATIC_ASSETS = [
   'index.html',
   'manifest.json',
   'leaflet.js',
   'leaflet.css',
-  'mahalleler.json'
+  'mahalleler.json',
+  'harita3d.js'
 ];
 
 // Kurulum: statik dosyaları önbellekle
