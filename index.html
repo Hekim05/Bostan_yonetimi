@@ -604,7 +604,8 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       <button class="btn btnp" onclick="switchTab('new')">＋ Yeni</button>
     </div>
   </div>
-  <div id="fAll"></div><div id="tAll"></div>
+  <div id="tlBar"></div>
+    <div id="fAll"></div><div id="tAll"></div>
 </section>
 
 <!-- MUTLUKENT -->
@@ -2034,6 +2035,7 @@ function getFiltered(sc){
   if(f.eg)arr=arr.filter(r=>r.egitim===f.eg);
   if(f.d1)arr=arr.filter(r=>r.tarih>=f.d1);
   if(f.d2)arr=arr.filter(r=>r.tarih<=f.d2);
+  if(f.tel)arr=arr.filter(r=>tlNo(r).length);
   const parseDate=d=>{if(!d)return 0;try{return new Date(d).getTime()||0;}catch{return 0;}};
   arr.sort((a,b)=>{
     const k=f.sk;
@@ -2048,7 +2050,7 @@ function getFiltered(sc){
 }
 function upd(sc,k,v){F[sc][k]=v;renderTable(sc);}
 function setSort(sc,k){const f=F[sc];if(f.sk===k)f.sd=f.sd==='asc'?'desc':'asc';else{f.sk=k;f.sd=k==='tarih'?'desc':'asc';}renderTable(sc);}
-function clrF(sc){const b=F[sc].bostan;Object.assign(F[sc],{q:'',donem:'',parsel:'',onceki:'',cin:'',eg:'',d1:'',d2:''});F[sc].bostan=b;renderFilters(sc);renderTable(sc);}
+function clrF(sc){const b=F[sc].bostan;Object.assign(F[sc],{q:'',tel:'',donem:'',parsel:'',onceki:'',cin:'',eg:'',d1:'',d2:''});F[sc].bostan=b;renderFilters(sc);renderTable(sc);}
 
 //═══════════════════════════════════════════════
 // FİLTRE ÇUBUĞU
@@ -2126,7 +2128,7 @@ function renderTable(sc){
   try{
     const arr=getFiltered(sc),f=F[sc];
     let h=`<div class="twrap watermark-wrap"><div class="tmeta"><span><strong>${arr.length}</strong> kayıt listeleniyor</span><span class="mono dim">${recs.filter(r=>!isBostanRec(r)).length+(sc==='all'?arListe().length:0)} toplam</span></div>`;
-    if(sc==='all')h=arDugmeler()+h;
+    if(sc==='all'){h=arDugmeler()+h;const tb=document.getElementById('tlBar');if(tb)tb.innerHTML=tlDugmeler();}
     if(!arr.length){h+=`<div class="empty"><h3>Kayıt bulunamadı</h3><p>Filtreyi değiştir.</p></div>`;}
     else{
       h+=`<div class="tscroll"><table><thead><tr><th style="width:36px">#</th>`;
@@ -7423,6 +7425,44 @@ function arDugmeler(){
   const l=arYillar();if(l.length<2)return'';const b=arBuYil(),es=l.filter(([y])=>y<b),s=String(F.all.yil||'hepsi'),d=[['hepsi','Hepsi',l.reduce((a,x)=>a+x[1],0)],...l.map(([y,n])=>[String(y),y||'Tarihsiz',n]),...(es.length>1?[['eski','Eski yıllar',es.reduce((a,x)=>a+x[1],0)]]:[])],sec=s==='eski'&&es.length===1?String(es[0][0]):s;
   return`<div class="mh-cipler" role="group" aria-label="Yıl" style="margin:0 0 10px">${d.map(([k,a,n])=>`<button type="button" class="mh-cip${k===sec?' sec':''}" aria-pressed="${k===sec}" onclick="F.all.yil='${k}';renderTable('all')">${a} <b>${n}</b></button>`).join('')}</div>`;
 }
+// Telefon listesi: numara 10 haneye indirilir (baştaki 0/90 ve boşluklar atılır); eksik haneli numara sayılmaz
+function tlNo(r){
+  const o=[];String(r.telefon||'').split(/[\/,;\n]|\s-\s/).forEach(x=>{
+    let n=x.replace(/\D/g,'').replace(/^00/,'');
+    if(n.length>12){(n.match(/(?:90|0)?[2-5]\d{9}/g)||[]).forEach(y=>o.push(y.slice(-10)));return;}
+    if(n.length===12&&n.startsWith('90'))n=n.slice(2);else if(n.length===11&&n[0]==='0')n=n.slice(1);
+    if(/^[2-5]\d{9}$/.test(n))o.push(n);
+  });
+  return[...new Set(o)];
+}
+function tlTumu(){const t=F.all.tel;F.all.tel='';try{return getFiltered('all');}finally{F.all.tel=t;}}
+function tlDugmeler(){
+  const n=tlTumu().filter(r=>tlNo(r).length).length,s=!!F.all.tel;
+  return`<div class="mh-cipler" role="group" aria-label="Telefon" style="margin:0 0 10px"><button type="button" class="mh-cip${s?' sec':''}" aria-pressed="${s}" onclick="F.all.tel=F.all.tel?'':'1';renderTable('all')">📞 Telefonu olanlar <b>${n}</b></button><button type="button" class="mh-cip" onclick="tlOnizle()">📄 Telefonları Excel'e aktar</button></div>`;
+}
+let tlTek=true;
+function tlHazirla(){
+  const l=tlTumu(),h=[],bozuk=[];let yok=0;
+  l.forEach(r=>{const n=tlNo(r);if(n.length)h.push(...n);else if(/\d/.test(r.telefon||''))bozuk.push(r);else yok++;});
+  const t=[...new Set(h)];return{no:tlTek?t:h,tekrar:h.length-t.length,bozuk,yok};
+}
+function tlOnizle(){
+  const T=tlHazirla(),y=F.all.yil,b=!y||y==='hepsi'?'Bütün yıllar':y==='eski'?'Eski yıllar':y;
+  mhPencere(`<h2 id="mhDlgB">Telefon listesi</h2><p class="dim" style="font-size:13px">${e(b)} · ekrandaki filtrelere göre · Excel'e yalnız aşağıdaki sütun yazılır.</p>
+  <p style="font-size:18px;margin:10px 0 4px"><strong id="tlSay">${T.no.length}</strong> numara</p>
+  ${T.tekrar?`<label style="display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px"><input type="checkbox" id="tlTek" ${tlTek?'checked':''} onchange="tlTek=this.checked;tlOnizle()" style="width:20px;height:20px">Aynı numarayı bir kez yaz (${T.tekrar} tekrar)</label>`:''}
+  <div id="tlListe" tabindex="0" aria-label="Önizleme" style="max-height:42dvh;overflow:auto;border:1px solid var(--brdl);border-radius:var(--r);margin:6px 0 10px">${T.no.length?`<table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr><th style="width:56px"></th><th style="text-align:left">A</th></tr></thead><tbody>${T.no.map((n,i)=>`<tr><td class="mono dim" style="text-align:right">${i+1}</td><td class="mono">${n}</td></tr>`).join('')}</tbody></table>`:'<p class="dim" style="padding:14px">Bu filtrede telefonu olan kayıt yok.</p>'}</div>
+  ${T.yok?`<p class="dim" style="font-size:13px">${T.yok} kayıtta telefon yok.</p>`:''}
+  ${T.bozuk.length?`<details style="font-size:13px;margin:6px 0"><summary style="min-height:32px;cursor:pointer">${T.bozuk.length} numara eksik ya da hatalı, listeye girmedi</summary>${T.bozuk.map(r=>`<div>${e(ad(r))} (${arYil(r)||'–'}): ${e(r.telefon)}</div>`).join('')}</details>`:''}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btnp" style="min-height:46px;flex:1 1 150px" ${T.no.length?'':'disabled'} onclick="tlIndir()">↓ Excel indir</button><button type="button" class="btn" style="min-height:46px;flex:1 1 120px" ${T.no.length?'':'disabled'} onclick="tlKopya()">Kopyala</button></div>`);
+}
+function tlIndir(){
+  const n=tlHazirla().no,y=F.all.yil,k=`telefonlar_${!y||y==='hepsi'?'tum_yillar':y==='eski'?'eski_yillar':y}`;if(!n.length)return;
+  if(window.XLSX){const w=XLSX.utils.book_new(),s=XLSX.utils.aoa_to_sheet(n.map(x=>[{t:'n',v:+x,z:'0'}]));s['!cols']=[{wch:14}];XLSX.utils.book_append_sheet(w,s,'Telefonlar');XLSX.writeFile(w,k+'.xlsx');toast(n.length+' numara Excel dosyasına yazıldı.');}
+  else{dl(k+'.csv',n.join('\r\n'),'text/csv;charset=utf-8');toast('Excel kütüphanesi yüklenemedi; CSV indirildi.','warning');}
+}
+function tlKopya(){const n=tlHazirla().no;navigator.clipboard.writeText(n.join('\n')).then(()=>toast(n.length+' numara kopyalandı.')).catch(()=>toast('Kopyalanamadı.','error'));}
+
 // Yapıştırarak ekleme: her satır ad|soyad|AAGG|mahalle|yaş|K/E|telefon|V/Y|grup|not|eğitim|denetim (sondaki boş alanlar yazılmayabilir). Denetimi tutmayan satır varsa hiçbiri eklenmez.
 const arDenet=t=>{let h=7;for(const c of t)h=(h*31+c.codePointAt(0))%46656;return h.toString(36).padStart(3,'0');};
 function arOku(){
