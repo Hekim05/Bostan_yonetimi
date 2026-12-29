@@ -7433,7 +7433,7 @@ function tlNo(r){
     if(n.length===12&&n.startsWith('90'))n=n.slice(2);else if(n.length===11&&n[0]==='0')n=n.slice(1);
     if(/^[2-5]\d{9}$/.test(n))o.push(n);
   });
-  return[...new Set(o)];
+  return[...new Set(o)].filter(n=>new Set(n).size>2); // 2022202020, 5555555555 gibi uydurma numaralar elenir
 }
 function tlTumu(){const t=F.all.tel;F.all.tel='';try{return getFiltered('all');}finally{F.all.tel=t;}}
 function tlDugmeler(){
