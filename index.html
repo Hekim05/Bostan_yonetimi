@@ -106,6 +106,7 @@ textarea{min-height:62px;resize:vertical}
 /* table */
 .twrap{background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);overflow:hidden}
 .tmeta{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:var(--bg2);border-bottom:1px solid var(--brd);font-size:12px;color:var(--txtm)}
+.tn{border:1px solid var(--brdl);border-left-width:4px;border-radius:var(--r);padding:12px 14px;font-size:14px;line-height:1.55;background:var(--bg2)}.tn[hidden]{display:none}.tn-b{font-size:15px;display:block}.tn ul{margin:4px 0 6px;padding-left:20px}.tn-k{border-color:#ff6b6b;background:rgba(229,57,53,.13)}.tn-s{border-color:#ffc107;background:rgba(255,193,7,.09)}
 .tscroll{overflow-x:auto}
 /* Bilgisayarda kayıt tablosu ekrana sığsın; sığmazsa İşlem sütunu sağda sabit kalsın */
 @media(min-width:901px) and (max-width:1560px){.kayit-t th{white-space:normal;letter-spacing:0;text-transform:none;font-size:12px;padding:8px 6px;vertical-align:bottom}.kayit-t td{padding:8px 6px}.kayit-t .ra{gap:2px}.kayit-t .mono{letter-spacing:-.02em}}
@@ -556,6 +557,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       <div class="fld"><label>İsim <span class="req">*</span></label><input type="text" name="isim" required autocomplete="off" placeholder="örn. Ayşe" oninput="checkKaraListe()" onblur="checkKaraListe()"></div>
       <div class="fld"><label>Soyisim <span class="req">*</span></label><input type="text" name="soyisim" required autocomplete="off" placeholder="örn. Yılmaz" oninput="checkKaraListe()" onblur="checkKaraListe()"></div>
       <div class="fld"><label>TC Kimlik No</label><input type="text" name="tcNo" maxlength="11" inputmode="numeric" oninput="checkKaraListe()" onblur="checkKaraListe()"></div>
+      <div id="tnKart" class="fld full tn" role="status" aria-live="polite" hidden></div>
       <div class="fld"><label>Cinsiyet</label>
         <select name="cinsiyet">
           <option value="">Belirtilmedi</option><option>Kadın</option><option>Erkek</option><option>Diğer</option>
@@ -568,7 +570,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
         </select>
       </div>
       <div class="fst">İletişim</div>
-      <div class="fld"><label>Telefon <span class="req">*</span></label><input type="tel" name="tel" required placeholder="05XX XXX XX XX"></div>
+      <div class="fld"><label>Telefon <span class="req">*</span></label><input type="tel" name="tel" required placeholder="05XX XXX XX XX"><div id="tnTel" role="status" style="font-size:13px;color:var(--warn);margin-top:4px"></div></div>
       <div class="fld"><label>E-posta</label><input type="email" name="email"></div>
       <div class="fld"><label>Mahalle / İlçe</label><input type="text" name="mahalle"></div>
       <div class="fld full"><label>Adres</label><input type="text" name="adres"></div>
@@ -2038,6 +2040,10 @@ function handleReg(ev){
     notlar:(fd.get('notlar')||'').trim(),ts:new Date().toISOString()
   };
   if(!r.isim||!r.soyisim||!r.bostan||!r.telefon){toast('Zorunlu alanları doldur.','error');return;}
+  // Geçmiş kontrolü: karar kullanıcıda
+  {const Y=arYil(r)||aktifYil(),G=tnBul(r,Y),b=G.buYil[0];
+   if(b&&!confirm(`${ad(r)} ${Y} yılında zaten kayıtlı (${tnBostan(b.bostan)}${b.telefon?', '+b.telefon:''}).\n\nYine de ikinci bir kayıt açılsın mı?`))return;
+   if(r.parsel&&G.olay.length&&!confirm(`${ad(r)} parsel istiyor.${tnUyari(r)}\n\nParsel isteğiyle kaydedilsin mi?`))return;}
   // Kara liste kontrolü: parsel isteği engelle
   const klEslesen=karaListeEsles(r.isim,r.soyisim,r.tcNo);
   if(klEslesen&&r.parsel){
@@ -2234,10 +2240,75 @@ function donemYilGec(){
 }
 setInterval(()=>{try{if(donemYilGec()){updateDonemToggleUI();renderAll();}}catch(ex){}},60000);
 const adNorm=r=>ad(r).toLocaleLowerCase('tr').replace(/\s+/g,' ').trim();
-// Daha önceki yıllarda parsel almış kişiler: ad soyad → yıl
-function eskiParselliler(){
-  const Y=aktifYil(),m=new Map();recs.filter(r=>r.onceki&&!isBostanRec(r)&&arYil(r)<Y).forEach(r=>{const y=arYil(r);const k=adNorm(r);if(k)m.set(k,Math.max(y,m.get(k)||0));});return m;
+/* ── GEÇMİŞ KAYIT TANIMA ──────────────────────────────────────────
+   Ad soyad ya da telefon eşleşirse kişinin eski yılları ve aldığı parsel gösterilir.
+   Yalnız bilgi verir ve sorar; hiçbir kaydı engellemez, işaretlemez, değiştirmez. */
+const tnSade=x=>String(x||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const tnAd=r=>{const a=tnSade(r.isim),b=tnSade(r.soyisim);return a&&b?a+' '+b:'';};
+const tnBostan=b=>({Alacaatli:'Alacaatlı',Cigdem:'Çiğdem'}[b]||b||'bostan yazılmamış');
+let _tnD=null;
+function tnDizin(){
+  if(_tnD&&_tnD.n===recs.length&&Date.now()-_tnD.t<1500)return _tnD;
+  const A=new Map(),T=new Map(),ek=(m,k,r)=>{if(!k)return;const l=m.get(k);if(l)l.push(r);else m.set(k,[r]);};
+  recs.concat(arListe()).forEach(r=>{if(isBostanRec(r))return;ek(A,tnAd(r),r);tlNo(r).forEach(t=>ek(T,t,r));});
+  return _tnD={t:Date.now(),n:recs.length,A,T};
 }
+// Kaydın söylediği parsel: y=yıl (0: yılı bilinmiyor), m=açıklama
+function tnParsel(r){
+  const y=arYil(r),o=[];
+  if(!r.arsiv){if(r.onceki)o.push({y,m:r.parselNo?`${tnBostan(r.bostan)} ${r.parselNo}`:'parsel sahibi işaretli, numarası yok'});return o;}
+  String(r.notlar||'').split(';').map(x=>x.trim()).forEach(n=>{let m;
+    if(m=/^Parsel (\d[\w-]*)$/i.exec(n))o.push({y,m:'parsel '+m[1]});
+    else if(m=/^(20\d\d) parsel sahibi$/i.exec(n))o.push({y:+m[1],m:'parsel sahibi'});
+    else if(/^(Eski|Geçmişte) parsel sahibi$/i.test(n))o.push({y:0,m:y+' listesinde "eski parsel sahibi" yazıyor'});});
+  return o;
+}
+// k: {isim,soyisim,telefon,id}, Y: kaydın yılı
+function tnBul(k,Y){
+  const D=tnDizin(),a=tnAd(k),t=tlNo(k),telAyni=r=>tlNo(r).some(x=>t.includes(x)),bas=r=>r.id!==k.id;
+  const l=(a?D.A.get(a)||[]:[]).filter(bas),tel=[...new Set(t.flatMap(x=>D.T.get(x)||[]))].filter(r=>bas(r)&&tnAd(r)!==a);
+  const olay=[],gor=new Set();l.forEach(r=>tnParsel(r).forEach(o=>{if(o.y>=Y&&!r.arsiv&&arYil(r)>=Y)return;const im=o.y+o.m;if(!gor.has(im)){gor.add(im);olay.push(o);}}));olay.sort((x,y)=>y.y-x.y);
+  return{l:l.slice().sort((x,y)=>arYil(y)-arYil(x)),tel,olay,kesin:l.some(telAyni),telFark:!!t.length&&l.some(r=>tlNo(r).length)&&!l.some(telAyni),buYil:l.filter(r=>!r.arsiv&&arYil(r)===Y),ard:olay.some(o=>o.y===Y-1)};
+}
+const tnOlay=o=>o.y?`${o.y}: ${o.m}`:o.m;
+// Parsel verilirken sorulan ek satır; geçmişi yoksa boş
+function tnUyari(r){
+  const G=tnBul(r,arYil(r)||aktifYil());if(!G.olay.length)return'';
+  return`\n\n⚠ ${G.ard?'GEÇEN YIL PARSEL ALMIŞ (arka arkaya olur)':'GEÇMİŞTE PARSEL ALMIŞ'}\n`+G.olay.map(o=>'• '+tnOlay(o)).join('\n')+(G.kesin?'':'\n(Yalnız ad soyad aynı; başka biri olabilir.)');
+}
+function tnRozet(r){
+  const G=tnBul(r,arYil(r)||aktifYil());if(!G.olay.length)return'';const y=G.olay[0].y;
+  return`<br><span class="badge wr" style="font-size:10px;${G.ard?'color:#ff9d95;border-color:#ff6b6b':''}" title="${e(G.olay.map(tnOlay).join(' · '))}">${y?y+' yılında parsel aldı':'eskiden parsel aldı'}</span>`;
+}
+const tnForm=()=>{const f=document.getElementById('regForm'),v=n=>(f.querySelector(`[name=${n}]`)?.value||'').trim();return{f,v,k:{isim:v('isim'),soyisim:v('soyisim'),telefon:v('tel')},Y:yilOf(v('donem'))||yilOf(v('tarih'))||aktifYil()};};
+let _tnZ=null;
+function tnCiz(){
+  const el=document.getElementById('tnKart'),et=document.getElementById('tnTel');if(!el)return;
+  const{k,Y}=tnForm(),G=tnBul(k,Y);
+  et.innerHTML=G.tel.length?`Bu numara ${[...new Map(G.tel.map(r=>[tnAd(r),e(ad(r))+' ('+(arYil(r)||'—')+')'])).values()].slice(0,3).join(', ')} adına kayıtlı${G.tel.some(r=>tnParsel(r).length)?', <strong>parsel almış</strong>':''}.`:'';
+  if(!G.l.length){el.hidden=true;el.innerHTML='';return;}
+  const yl=[...new Set(G.l.map(arYil).filter(y=>y&&y!==Y))].sort((a,b)=>a-b),by=G.buYil[0],T=G.olay.length?(G.ard?'k':'s'):by?'s':'b';
+  el.className='fld full tn tn-'+T;el.hidden=false;
+  el.innerHTML=`<strong class="tn-b">${G.olay.length?(G.ard?`Geçen yıl parsel almış. ${Y}'de de alırsa arka arkaya olur.`:'Geçmişte parsel almış.'):by?`${Y} yılında zaten kayıtlı.`:'Daha önce katılmış, parsel kaydı görünmüyor.'}</strong>
+  ${G.olay.length?`<ul>${G.olay.map(o=>`<li>${e(tnOlay(o))}</li>`).join('')}</ul>`:''}
+  ${G.olay.length&&by?`<div><strong>${Y} yılında zaten kayıtlı</strong> (${e(tnBostan(by.bostan))}).</div>`:''}
+  ${yl.length?`<div>Katıldığı yıllar: ${yl.join(', ')}</div>`:''}
+  <div class="dim">${G.kesin?'Ad soyad ve telefon aynı.':G.telFark?'Ad soyad aynı, telefon farklı. Başka biri olabilir.':'Yalnız ad soyada bakıldı; telefonu yazınca kesinleşir.'}</div>
+  <button type="button" class="btn" style="min-height:44px;margin-top:8px" onclick="tnGetir()">Bilgilerini getir</button>`;
+}
+// Yalnız boş alanları, kişinin en yeni kayıtlarından doldurur
+function tnGetir(){
+  const{f,k,Y}=tnForm(),G=tnBul(k,Y),t=tlNo(k),l=G.telFark?[]:G.l,dol=[];
+  const kay=l.length?l:G.l;
+  if(G.telFark&&!confirm('Telefon farklı, başka biri olabilir. Yine de bilgileri getirilsin mi?'))return;
+  [['tel','telefon','telefon'],['mahalle','mahalle','mahalle'],['adres','adres','adres'],['email','email','e-posta'],['tcNo','tcNo','TC'],['cinsiyet','cinsiyet','cinsiyet'],['egitim','egitim','eğitim'],['yas','yas','yaş']].forEach(([n,a,ad_])=>{
+    const el=f.querySelector(`[name=${n}]`);if(!el||el.value)return;const r=kay.find(x=>x[a]);if(!r)return;
+    el.value=n==='yas'?(+r.yas+Math.max(0,Y-(arYil(r)||Y))):r[a];if(el.value)dol.push(ad_);});
+  toast(dol.length?'Dolduruldu: '+dol.join(', ')+'. Kontrol edin.':'Eski kayıtta eklenecek başka bilgi yok.',dol.length?'success':'info');
+  checkKaraListe();tnCiz();
+}
+document.addEventListener('input',ev=>{if(ev.target.closest&&ev.target.closest('#regForm')&&['isim','soyisim','tel','donem','tarih'].includes(ev.target.name)){clearTimeout(_tnZ);_tnZ=setTimeout(tnCiz,250);}});
+document.addEventListener('reset',ev=>{if(ev.target.id!=='regForm')return;clearTimeout(_tnZ);_tnZ=setTimeout(()=>{const t=ev.target.querySelector('[name=tarih]'),d=ev.target.querySelector('[name=donem]');if(t&&!t.value)t.value=new Date(Date.now()+108e5).toISOString().slice(0,10);if(d&&!d.value)d.value=aktifYil();tnCiz();},50);});
 // Bir parselde yalnız en yeni yılın sahibi görünür; yeni sahip yazılana kadar eskisi durur
 function parselSonYil(l){
   const no=r=>(r.bostan||'')+'|'+(r.parselNo||'').trim().toUpperCase(),m={};l.forEach(r=>{if(!isBostanRec(r))m[no(r)]=Math.max(m[no(r)]||0,arYil(r));});
@@ -2321,7 +2392,7 @@ function closeAciklama(){document.getElementById('aciklamaModal').classList.remo
 
 function buildParcelTable(arr,bostan){
   const thr=getThr();
-  const color=bostanRenk(bostan),Y=aktifYil(),EP=eskiParselliler();
+  const color=bostanRenk(bostan),Y=aktifYil();
   if(!arr.length) return `<div class="twrap watermark-wrap"><div class="empty"><h3>${Y} için uygun aday yok</h3><p>Yalnız ${Y} kayıtlarına bakılır; en az ${thr} ders gerekir.</p></div></div>`;
   let h=`<div class="twrap watermark-wrap"><div class="tmeta" style="border-left:3px solid ${color}">
     <span><strong>${arr.length}</strong> aday · ${Y} kayıtları · ≥${thr} ders</span>
@@ -2337,7 +2408,7 @@ function buildParcelTable(arr,bostan){
   arr.forEach((r,i)=>{
     const pct=Math.min(100,((r.ders||0)/(r.tDers||8))*100);
     const dc=durumRenk(r.durum||'');
-    const hasNote=r.aciklama&&r.aciklama.trim(),ep=EP.get(adNorm(r));
+    const hasNote=r.aciklama&&r.aciklama.trim();
     h+=`<tr>
       <td class="mono dim">${i+1}</td>
       <td style="text-align:center">
@@ -2345,7 +2416,7 @@ function buildParcelTable(arr,bostan){
           style="width:18px;height:18px;border-radius:50%;border:2px solid ${dc};background:${r.durum?dc:'transparent'};cursor:pointer;padding:0;display:inline-block;transition:all .2s"></button>
       </td>
       <td>${e(r.isim)||'<span class="dim">—</span>'}</td>
-      <td><strong>${e(r.soyisim)||'<span class="dim">—</span>'}</strong>${ep?`<br><span class="badge wr" style="font-size:10px">${ep} yılında parsel aldı</span>`:''}</td>
+      <td><strong>${e(r.soyisim)||'<span class="dim">—</span>'}</strong>${tnRozet(r)}</td>
       <td>${e(r.mahalle)||'<span class="dim">—</span>'}</td>
       <td><span class="mono">${e(r.telefon)}</span></td>
       <td style="text-align:center">${r.parsel?'<span class="badge ok" style="font-size:10px">İstiyor</span>':'<span class="badge off" style="font-size:10px">—</span>'}</td>
@@ -2545,6 +2616,7 @@ function vEkleKaydet(){
   if(!window._vEkleRecId){toast('Önce kursiyer seçin.','error');return;}
   const r=recs.find(x=>x.id===window._vEkleRecId);if(!r)return;
   const pNo=(document.getElementById('vEklePNo')?.value||'').trim().toUpperCase();
+  {const u=r.onceki?'':tnUyari(r);if(u&&!confirm(`${ad(r)} için parsel yazılsın mı?${u}`))return;}
   r.onceki=true;
   r.parsel=false;
   if(pNo) r.parselNo=pNo;
@@ -2918,7 +2990,7 @@ function exportCSVVerilen(){
 
 function markParcel(id){
   const r=recs.find(x=>x.id===id);
-  if(!r||!confirm(`${ad(r)} → "parsel verildi" olarak işaretle?`))return;
+  if(!r||!confirm(`${ad(r)} → "parsel verildi" olarak işaretle?${tnUyari(r)}`))return;
   r.onceki=true;r.parsel=false;saveData();
   toast(`${ad(r)} parsel sahibi işaretlendi.`);
 }
@@ -3221,7 +3293,8 @@ function bulkReset(){const Y=aktifYil(),l=recs.filter(r=>arYil(r)===Y&&(r.ders||
 function bulkMark(){
   const Y=aktifYil(),c=recs.filter(r=>r.parsel&&!r.onceki&&(r.ders||0)>=cfg.thr&&arYil(r)===Y);
   if(!c.length){toast('Uygun aday yok.','warning');return;}
-  if(!confirm(`${Y} yılında parsel isteyen ${c.length} aday "parsel verildi" sayılacak. Devam?`))return;dyAl('toplu-isaret-oncesi');
+  const gc=c.filter(r=>tnBul(r,Y).olay.length);
+  if(!confirm(`${Y} yılında parsel isteyen ${c.length} aday "parsel verildi" sayılacak.${gc.length?'\n\n⚠ Geçmişte parsel almış '+gc.length+' kişi var: '+gc.slice(0,8).map(ad).join(', ')+(gc.length>8?'…':''):''}\n\nDevam?`))return;dyAl('toplu-isaret-oncesi');
   c.forEach(r=>{r.onceki=true;r.parsel=false;});saveData();toast(`${c.length} kayıt işaretlendi.`);
 }
 function showRawPrsData(){
@@ -5981,6 +6054,7 @@ function prsKurArama(pNo){
 
 function kurParselAta(recId, pNo){
   const r=recs.find(x=>x.id===recId);if(!r)return;
+  {const u=r.onceki?'':tnUyari(r);if(u&&!confirm(`${ad(r)} → ${pNo} atansın mı?${u}`))return;}
   r.parselNo=pNo;
   r.onceki=true;
   saveData();
