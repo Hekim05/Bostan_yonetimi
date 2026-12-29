@@ -2038,7 +2038,7 @@ function getFiltered(sc){
   arr.sort((a,b)=>{
     const k=f.sk;
     let av,bv;
-    if(k==='tarih'){av=parseDate(a.tarih);bv=parseDate(b.tarih);}
+    if(k==='tarih'){const g=r=>parseDate(r.tarih||(r.arsiv?arYil(r)+'-01-01':''));av=g(a);bv=g(b);}
     else if(k==='soyisim'){av=ad(a).toLocaleLowerCase('tr');bv=ad(b).toLocaleLowerCase('tr');}
     else if(k==='yas'||k==='ders'){av=a[k]||0;bv=b[k]||0;}
     else{av=String(a[k]||'').toLocaleLowerCase('tr');bv=String(b[k]||'').toLocaleLowerCase('tr');}
@@ -7414,26 +7414,27 @@ function arGonder(){
 function arEkle(l){let n=0;l.forEach(r=>{if(r&&r.id&&!arVeri[r.id]){arVeri[r.id]=r;arBek[r.id]=r;n++;}});arSakla();arGonder();try{arSerit();renderTable('all');}catch(ex){}return n;}
 function arSerit(){
   const el=document.getElementById('arSerit');if(!el)return;const b=arBuYil(),l=arYillar().filter(([y])=>y<b),t=l.reduce((a,x)=>a+x[1],0);
-  el.style.display=t?'':'none';el.innerHTML=`<span>🗂</span><span>Eski yılların kayıtları: <b>${t}</b>${l.length?' · '+l.map(([y,n])=>`${y||'Tarihsiz'}: ${n}`).join(' · '):''}</span><span>›</span>`;
+  el.style.display=t?'':'none';el.innerHTML=`<span>🗂</span><span>Eski yılların kayıtları: <b>${t}</b>${l.length>3?` · ${l[l.length-1][0]||'Tarihsiz'}–${l[0][0]}`:l.length?' · '+l.map(([y,n])=>`${y||'Tarihsiz'}: ${n}`).join(' · '):''}</span><span>›</span>`;
 }
 function arAc(y){F.all.yil=y;clrF('all');switchTab('all');window.scrollTo(0,0);}
 function arDugmeler(){
   const l=arYillar();if(l.length<2)return'';const b=arBuYil(),es=l.filter(([y])=>y<b),s=String(F.all.yil||'hepsi'),d=[['hepsi','Hepsi',l.reduce((a,x)=>a+x[1],0)],...l.map(([y,n])=>[String(y),y||'Tarihsiz',n]),...(es.length>1?[['eski','Eski yıllar',es.reduce((a,x)=>a+x[1],0)]]:[])],sec=s==='eski'&&es.length===1?String(es[0][0]):s;
   return`<div class="mh-cipler" role="group" aria-label="Yıl" style="margin:0 0 10px">${d.map(([k,a,n])=>`<button type="button" class="mh-cip${k===sec?' sec':''}" aria-pressed="${k===sec}" onclick="F.all.yil='${k}';renderTable('all')">${a} <b>${n}</b></button>`).join('')}</div>`;
 }
-// Yapıştırarak ekleme: her satır ad|soyad|AAGG|mahalle|yaş|K/E|telefon|V/Y|grup|not|denetim. Denetimi tutmayan satır varsa hiçbiri eklenmez.
+// Yapıştırarak ekleme: her satır ad|soyad|AAGG|mahalle|yaş|K/E|telefon|V/Y|grup|not|eğitim|denetim (sondaki boş alanlar yazılmayabilir). Denetimi tutmayan satır varsa hiçbiri eklenmez.
 const arDenet=t=>{let h=7;for(const c of t)h=(h*31+c.codePointAt(0))%46656;return h.toString(36).padStart(3,'0');};
 function arOku(){
   const y=document.getElementById('arYilG').value.trim(),o=document.getElementById('arSonuc'),L=document.getElementById('arMetin').value.split('\n').map(x=>x.trim()).filter(Boolean),R=[],H=[];
-  if(!/^20\d\d$/.test(y)){o.textContent='Yılı yazın.';return null;}
-  L.forEach((s,i)=>{const p=s.split('|'),k=p.pop();if(p.length!==10||arDenet(p.join('|'))!==k){H.push(i+1);return;}
-    const r={id:'e'+y+'_'+arDenet(p.join('|'))+arDenet(p[1]+p[0]+p[6]),arsiv:1,donem:y,tarih:`${y}-${p[2].slice(0,2)}-${p[2].slice(2)}`,isim:p[0],soyisim:p[1],mahalle:p[3],yas:p[4]?+p[4]:null,cinsiyet:{K:'Kadın',E:'Erkek'}[p[5]]||'',telefon:p[6],parsel:p[7]==='V',grup:p[8],notlar:p[9],bostan:'',ders:0,onceki:false};
+  if(!/^20\d\dg?$/.test(y)){o.textContent='Yılı yazın.';return null;}
+  L.forEach((s,i)=>{const p=s.split('|'),k=p.pop();if(p.length<2||p.length>11||arDenet(p.join('|'))!==k){H.push(i+1);return;}
+    const t=p[2]||'',v=i=>p[i]||'';
+    const r={id:'e'+y+'_'+arDenet(p.join('|'))+arDenet(p[1]+p[0]+v(6)),arsiv:1,donem:y,tarih:t.length===8?`${t.slice(0,4)}-${t.slice(4,6)}-${t.slice(6)}`:t?`${y.slice(0,4)}-${t.slice(0,2)}-${t.slice(2)}`:'',isim:p[0],soyisim:p[1],mahalle:v(3),yas:p[4]?+p[4]:null,cinsiyet:{K:'Kadın',E:'Erkek'}[p[5]]||'',telefon:/^5\d{9}$/.test(v(6))?'0'+p[6]:v(6),parsel:p[7]==='V',grup:v(8),notlar:v(9),egitim:{İ:'İlkokul',O:'Ortaokul',L:'Lise',Ö:'Ön Lisans',S:'Lisans',Y:'Yüksek Lisans',D:'Doktora'}[p[10]]||'',bostan:'',ders:0,onceki:false};
     if(r.yas===null)delete r.yas;R.push(r);});
   const tek=new Set(R.map(r=>r.id)).size,yeni=R.filter(r=>!arVeri[r.id]).length;
   o.textContent=H.length?`Hatalı satırlar: ${H.join(', ')} (${R.length} satır doğru). Eklenmedi.`:tek!==R.length?'Aynı satır birden çok kez var. Eklenmedi.':`${R.length} satır doğru, ${yeni} yeni kayıt eklenecek.`;
   return H.length||tek!==R.length?null:R;
 }
-function arYapistir(){const R=arOku();if(!R||!R.length)return;const n=arEkle(R);document.getElementById('arSonuc').textContent=`${n} eski kayıt eklendi. Toplam eski kayıt: ${arListe().length}.`;toast(n+' eski kayıt eklendi.');try{renderDash();}catch(ex){}}
+function arYapistir(){const R=arOku();if(!R||!R.length)return;const n=arEkle(R);document.getElementById('arMetin').value='';document.getElementById('arSonuc').textContent=`${n} eski kayıt eklendi. Toplam eski kayıt: ${arListe().length}.`;toast(n+' eski kayıt eklendi.');try{renderDash();}catch(ex){}}
 
 //═══════════════════════════════════════════════
 // GÜNLÜK TAM YEDEK (bu cihazda, IndexedDB) — son 40 kopya
