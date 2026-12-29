@@ -6988,7 +6988,7 @@ const mhDepoListe=()=>[['mut','Mutlukent'],['ata','Ata'],['alc','Alacaatlı'],['
 const mhDepoAd=d=>d?(mhDepoListe().find(x=>x[0]===d)||[0,d])[1]:'Yeri seçilmemiş';
 const MH_KISI=[['SH','mut'],['RE','mut'],['SK','ata'],['GB','ata'],['FG','ata']];
 const MH_GRUP=['Temizlik','Kırtasiye','Mutfak','Bitki','Toprak–Gübre','Alet','Diğer'];
-const MH_TAHMIN=[['Temizlik',/sabun|deterjan|tuvalet|havlu|bezi?$|\bbez|cop|sunger|paspas|camasir|supurge/],['Kırtasiye',/kalem|kagit|defter|dosya|toner|zimba|kartus/],['Mutfak',/^cay|seker|kahve|bardak|tabak/],['Bitki',/zebra|fitonya|palmi|fide|tohum|sukulent|cicek|fidan/],['Toprak–Gübre',/gubre|toprak|torf|perlit|pomza|kompost|kukurt|humik/],['Alet',/capa|makas|hortum|kurek|tirmik|bel kuregi|testere|el arabasi|sulama|matkap/]];
+const MH_TAHMIN=[['Temizlik',/sabun|deterjan|tuvalet|havlu|bezi?$|\bbez|cop|sunger|paspas|camasir|supurge/],['Kırtasiye',/kalem|kagit|defter|dosya|toner|zimba|kartus/],['Mutfak',/^cay|seker|kahve|bardak|tabak/],['Bitki',/zebra|fitonya|palmi|echeveria|ekeverya|sedum|crassula|krassula|kalanchoe|kalanso|aloe|haworthia|havorti|kaktus|kurdele|potos|pothos|difenbahya|spati|begonya|benjamin|sarmasik|menekse|orkide|deve tabani|pasa kilici|begonvil|lavanta|biberiye|fide|tohum|sukulent|cicek|fidan/],['Toprak–Gübre',/gubre|toprak|torf|perlit|pomza|kompost|kukurt|humik/],['Alet',/capa|makas|hortum|kurek|tirmik|bel kuregi|testere|el arabasi|sulama|matkap/]];
 const mhGrup=k=>k.grup||(MH_TAHMIN.find(([,r])=>r.test(hrtNorm(k.ad).toLowerCase()))||['Diğer'])[0];
 let mhDepo=(()=>{try{return localStorage.getItem('kbys_mh_depo')||'tum';}catch(ex){return'tum';}})();
 const mhY=n=>Math.round(n*100)/100;
