@@ -101,12 +101,15 @@ textarea{min-height:62px;resize:vertical}
 .fbar .fld label{font-size:10px;text-transform:uppercase;letter-spacing:.07em}
 .fbar .fld input,.fbar .fld select{padding:7px 9px;font-size:12px}
 .fsearch{flex:2.5;min-width:200px}
-.drange{display:flex;gap:6px;align-items:center;flex:1.5;min-width:230px}
+.drange{display:flex;gap:6px;align-items:center;flex:1.5;min-width:296px}.fbar .drange .fld{min-width:0}.fbar .drange input{min-width:0}
 .drange span{color:var(--txtd);font-size:11px;white-space:nowrap;padding-bottom:1px}
 /* table */
 .twrap{background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);overflow:hidden}
 .tmeta{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:var(--bg2);border-bottom:1px solid var(--brd);font-size:12px;color:var(--txtm)}
 .tscroll{overflow-x:auto}
+/* Bilgisayarda kayıt tablosu ekrana sığsın; sığmazsa İşlem sütunu sağda sabit kalsın */
+@media(min-width:901px) and (max-width:1560px){.kayit-t th{white-space:normal;letter-spacing:0;text-transform:none;font-size:12px;padding:8px 6px;vertical-align:bottom}.kayit-t td{padding:8px 6px}.kayit-t .ra{gap:2px}.kayit-t .mono{letter-spacing:-.02em}}
+@media(min-width:901px){.kayit-t th:last-child,.kayit-t td:last-child{position:sticky;right:0;background:var(--surf)}.kayit-t th:last-child,.kayit-t tr:hover td:last-child{background:var(--bg2)}}
 table{width:100%;border-collapse:collapse;font-size:13px}
 thead th{background:var(--bg2);color:var(--txtm);font-weight:600;text-align:left;padding:9px 11px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--brd);white-space:nowrap;cursor:pointer;user-select:none}
 thead th:hover{color:var(--txt)}thead th.sorted{color:var(--accb)}
@@ -732,7 +735,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   <input type="hidden" id="pBostan" value="">
 
   <!-- Dört bostan ayrımı -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,770px),1fr));gap:14px">
     <div>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--acc)">
         <span style="font-family:'Fraunces',serif;font-size:17px;color:var(--accb)">⚘ Mutlukent Bostanı</span>
@@ -798,7 +801,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
         style="flex:1;min-width:160px;background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);padding:7px 10px;font-size:13px">
     </div>
     <!-- Dört bostan ayrımı -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,770px),1fr));gap:14px">
       <!-- Mutlukent -->
       <div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--acc)">
@@ -2131,7 +2134,7 @@ function renderTable(sc){
     if(sc==='all'){h=arDugmeler()+h;const tb=document.getElementById('tlBar');if(tb)tb.innerHTML=tlDugmeler();}
     if(!arr.length){h+=`<div class="empty"><h3>Kayıt bulunamadı</h3><p>Filtreyi değiştir.</p></div>`;}
     else{
-      h+=`<div class="tscroll"><table><thead><tr><th style="width:36px">#</th>`;
+      h+=`<div class="tscroll"><table class="kayit-t"><thead><tr><th style="width:36px">#</th>`;
       COLS.forEach(c=>{const s=f.sk===c.k,a=s?(f.sd==='asc'?'↑':'↓'):'';h+=`<th class="${s?'sorted':''}" onclick="setSort('${sc}','${c.k}')">${c.lb}<span class="sa">${a}</span></th>`;});
       h+=`<th style="text-align:right">İşlem</th></tr></thead><tbody>`;
       arr.forEach((r,i)=>{

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kbys-v31';
+const CACHE_NAME = 'kbys-v32';
 // Ata 3D modeli: dosya adı değişmedikçe yeniden inmez
 const MODEL = 'kbys3d-ata-2';
 const modelMi = u => /\/ata3d\/ata-\d+\.(glb|json)$/.test(u) || u.startsWith('https://cdn.jsdelivr.net/npm/three@0.180.0/');
