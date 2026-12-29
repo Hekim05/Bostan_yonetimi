@@ -7182,18 +7182,42 @@ function slHazirla(){
   const durum=o=>{const q=gor(o);return q<0?'Eksi, sayım gerek':q===0?(o.girildi?'Bitti':'Hiç girilmedi'):az(o)?'Az kaldı':'';};
   return{l,gizli:U.length-l.length,kol,durum,bostan:tum?'Kent Bostanları':mhDepoAd(D)+' Kent Bostanı',suz:{tum:'',az:'Az kalanlar',yok:'Bitenler'}[slS.g]??slS.g};
 }
+// Belgenin içinde çalışır: satırları A4 sayfalara böler, tablo başlığını her sayfada yineler
+function slSayfala(){
+  const ilk=document.querySelector('.sayfa'),tb=ilk.querySelector('tbody');
+  if(tb){
+    const satir=[...tb.rows],bas=ilk.querySelector('thead');let sf=ilk,b=tb;tb.textContent='';
+    const tasti=()=>b.parentNode.getBoundingClientRect().bottom>sf.getBoundingClientRect().bottom-60;
+    satir.forEach(r=>{
+      b.append(r);if(!tasti()||b.rows.length<2)return;
+      const g=b.rows[b.rows.length-2],tasi=!r.className&&g.className==='g'&&b.rows.length>2?[g,r]:[r]; // grup adı tek başına sayfa sonunda kalmasın
+      const y=document.createElement('div'),t=document.createElement('table'),n=document.createElement('div');y.className='sayfa';n.className='no';b=document.createElement('tbody');
+      t.append(bas.cloneNode(true),b);y.append(t,n);sf.after(y);sf=y;b.append(...tasi);
+    });
+  }
+  const N=document.querySelectorAll('.no');N.forEach((n,i)=>{n.textContent='Sayfa '+(i+1)+' / '+N.length;});
+}
+let slBuyuk=false;
+function slOlcek(){
+  const f=mhEl('slKagit'),k=mhEl('slKutu');if(!f||!k||!f.contentDocument)return;
+  const n=f.contentDocument.querySelectorAll('.sayfa').length||1,h=Math.ceil(n*296.8*96/25.4+(n-1)*12),o=slBuyuk?1:(k.clientWidth)/794,ic=f.parentNode;
+  f.style.height=h+'px';f.style.transform=`scale(${o})`;ic.style.width=Math.floor(794*o)+'px';ic.style.height=Math.floor(h*o)+'px';
+  mhEl('slBilgi').textContent=`A4 · ${n} sayfa · ${slBuyuk?'küçültmek':'büyütmek'} için kâğıda dokunun`;
+}
+function slBuyut(){slBuyuk=!slBuyuk;slOlcek();const k=mhEl('slKutu');k.scrollLeft=0;k.scrollTop=0;}
 function slBelge(R){
   const logo=getLogoDataURL(),n=R.kol.length+3,g=MH_GRUP.map(x=>[x,R.l.filter(o=>mhGrup(o.k)===x)]).filter(x=>x[1].length);
-  return`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(R.bostan)} stok listesi</title><style>@page{size:A4;margin:14mm}body{font:13px 'Segoe UI',Roboto,Arial,sans-serif;color:#1a1a1a;background:#fff;margin:14px}@media print{body{margin:0;font-size:12px}}h1{font-size:20px;color:#1b5e20;margin:0}h2{font-size:14px;font-weight:600;margin:3px 0 8px}.ust{display:flex;align-items:center;gap:14px;margin-bottom:12px}.ust img{width:88px;height:83px;flex:none;clip-path:circle(43.2px at 43.8px 43.8px)}p{margin:0;line-height:1.6}table{width:100%;border-collapse:collapse}thead{display:table-header-group}tr{break-inside:avoid}th{background:#2e7d32;color:#fff}th,.g td{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,td{border:1px solid #c8d8c8;padding:6px 8px;text-align:right}th:first-child,td:first-child,th:last-child,td:last-child,.b{text-align:left!important}.g td:last-child{background:#e8f3e8;font-weight:700;color:#1b5e20;break-after:avoid}td:last-child{color:#a33a00;white-space:nowrap}.t{font-weight:700}</style></head><body><div class="ust">${logo?`<img src="${logo}" alt="Kent Tarım logosu">`:''}<div><h1>${e(R.bostan)}</h1><h2>Malzeme Stok Listesi${R.suz?' · '+e(R.suz):''}</h2><p><b>Tarih:</b> ${new Date().toLocaleDateString('tr-TR')}<br><b>Onaylayan:</b> ${slOnay?e(slOnay):'...............................'}</p></div></div>${R.l.length?`<table><thead><tr><th>Malzeme</th><th class="b">Birim</th>${R.kol.map(k=>`<th>${e(k[0])}</th>`).join('')}<th>Durum</th></tr></thead><tbody>${g.map(([a,l])=>`<tr class="g"><td colspan="${n}">${e(a)}</td></tr>${l.map(o=>`<tr><td>${e(o.k.ad)}</td><td class="b">${e(o.k.birim)}</td>${R.kol.map((k,i)=>{const v=k[1](o),s=i===R.kol.length-1;return`<td${s?' class="t"':''}>${v||s?mhSayi(v):'—'}</td>`;}).join('')}<td>${R.durum(o)}</td></tr>`).join('')}`).join('')}</tbody></table>`:'<p>Bu seçimde malzeme yok.</p>'}</body></html>`;
+  return`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=794"><title>${e(R.bostan)} stok listesi</title><style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box}body{font:12.5px 'Segoe UI',Roboto,Arial,sans-serif;color:#1a1a1a;background:#fff;margin:0}.sayfa{position:relative;width:210mm;height:296.8mm;padding:14mm 14mm 16mm;background:#fff;overflow:hidden;break-after:page}.sayfa:last-of-type{break-after:auto}.no{position:absolute;right:14mm;bottom:7mm;font-size:11px;color:#666}@media screen{body{background:#9aa39a}.sayfa+.sayfa{margin-top:12px}}h1{font-size:20px;color:#1b5e20;margin:0}h2{font-size:14px;font-weight:600;margin:3px 0 8px}.ust{display:flex;align-items:center;gap:14px;margin-bottom:12px}.ust img{width:88px;height:83px;flex:none;clip-path:circle(43.2px at 43.8px 43.8px)}p{margin:0;line-height:1.6}table{width:100%;border-collapse:collapse}thead{display:table-header-group}tr{break-inside:avoid}th{background:#2e7d32;color:#fff}th,.g td{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,td{border:1px solid #c8d8c8;padding:6px 8px;text-align:right}th:first-child,td:first-child,th:last-child,td:last-child,.b{text-align:left!important}.g td:last-child{background:#e8f3e8;font-weight:700;color:#1b5e20;break-after:avoid}td:last-child{color:#a33a00;white-space:nowrap}.t{font-weight:700}th:first-child{min-width:46mm}th,td{padding-left:6px;padding-right:6px}</style></head><body><div class="sayfa"><div class="ust">${logo?`<img src="${logo}" alt="Kent Tarım logosu">`:''}<div><h1>${e(R.bostan)}</h1><h2>Malzeme Stok Listesi${R.suz?' · '+e(R.suz):''}</h2><p><b>Tarih:</b> ${new Date().toLocaleDateString('tr-TR')}<br><b>Onaylayan:</b> ${slOnay?e(slOnay):'...............................'}</p></div></div>${R.l.length?`<table><thead><tr><th>Malzeme</th><th class="b">Birim</th>${R.kol.map(k=>`<th>${e(k[0])}</th>`).join('')}<th>Durum</th></tr></thead><tbody>${g.map(([a,l])=>`<tr class="g"><td colspan="${n}">${e(a)}</td></tr>${l.map(o=>`<tr><td>${e(o.k.ad)}</td><td class="b">${e(o.k.birim)}</td>${R.kol.map((k,i)=>{const v=k[1](o),s=i===R.kol.length-1;return`<td${s?' class="t"':''}>${v||s?mhSayi(v):'—'}</td>`;}).join('')}<td>${R.durum(o)}</td></tr>`).join('')}`).join('')}</tbody></table>`:'<p>Bu seçimde malzeme yok.</p>'}<div class="no"></div></div><script>(${slSayfala})()<\/script></body></html>`;
 }
 function slOnizle(ilk){
-  if(ilk)slS={d:mhDepo,g:mhSuz,bos:false};
+  if(ilk){slS={d:mhDepo,g:mhSuz,bos:false};slBuyuk=false;}
   const R=slHazirla(),op=(l,s)=>l.map(([v,a])=>`<option value="${e(v)}"${v===s?' selected':''}>${e(a)}</option>`).join(''),y=R.l.length?'':'disabled';
-  mhPencere(`<h2 id="mhDlgB">Stok listesi</h2><p class="dim" style="font-size:13px">Önizleme, çıktının aynısıdır.</p>
+  mhPencere(`<h2 id="mhDlgB">Stok listesi</h2><p class="dim" style="font-size:13px">Önizleme, basılacak A4 kâğıdın aynısıdır.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px"><label style="font-size:13px">Depo<select id="slD" onchange="slS.d=this.value;slOnizle()">${op([['tum','Tüm depolar'],...mhDepoListe()],slS.d)}</select></label><label style="font-size:13px">Malzemeler<select id="slG" onchange="slS.g=this.value;slOnizle()">${op([['tum','Hepsi'],['az','Az kalanlar'],['yok','Bitenler'],...MH_GRUP.map(g=>[g,g])],slS.g)}</select></label></div>
   ${slS.g==='az'||slS.g==='yok'||!(slS.bos||R.gizli)?'':`<label style="display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px"><input type="checkbox" id="slBos" ${slS.bos?'checked':''} onchange="slS.bos=this.checked;slOnizle()" style="width:20px;height:20px">Stoğu sıfır olanları da yaz${R.gizli?` (${R.gizli})`:''}</label>`}
   <label style="display:block;font-size:13px;margin:4px 0 8px">Onaylayan<input type="text" id="slOn" value="${e(slOnay)}" placeholder="Ad soyad" autocomplete="off" oninput="slOnayYaz(this.value)"></label>
-  <iframe id="slKagit" title="Stok listesi önizlemesi" style="display:block;width:100%;height:42dvh;border:1px solid var(--brdl);border-radius:var(--r);background:#fff;margin:6px 0 12px"></iframe>
+  <p class="dim" id="slBilgi" style="font-size:13px;margin:0 0 6px"></p>
+  <div id="slKutu" role="button" tabindex="0" aria-label="Önizlemeyi büyüt veya küçült" onclick="slBuyut()" onkeydown="if(event.key==='Enter')slBuyut()" style="height:46dvh;overflow:auto;border:1px solid var(--brdl);border-radius:var(--r);background:#9aa39a;margin:0 0 12px;cursor:zoom-in"><div style="overflow:hidden"><iframe id="slKagit" title="Stok listesi önizlemesi" tabindex="-1" onload="slOlcek()" style="display:block;width:794px;border:0;pointer-events:none;transform-origin:0 0"></iframe></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btnp" style="min-height:46px;flex:1 1 150px" ${y} onclick="slYazdir()">⎙ Yazdır / PDF</button><button type="button" class="btn" style="min-height:46px;flex:1 1 120px" ${y} onclick="slExcel()">↓ Excel</button></div>`);
   mhEl('slKagit').srcdoc=slBelge(R);
 }
