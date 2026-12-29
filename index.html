@@ -6906,7 +6906,7 @@ function dzZaman(r){ // kaydın girildiği an
 function dzHesapla(){
   const kes=(document.getElementById('dzKes')||{}).value||'2026-08-01',a1=((document.getElementById('dzAd1')||{}).value||'2026').trim(),a2=((document.getElementById('dzAd2')||{}).value||'2026g').trim();
   // Bu cihazda ya da seçilen dosyada, hatadan önceki en dolu hâl (ders sayısı silinmiş kopya eski yedek sayılmaz)
-  const eski=[...dyOku(),...(dzDosya?[dzDosya]:[])].filter(y=>y.n!=='geri-alindi'&&y.k.filter(k=>k[2]>0).length>=y.k.length/4&&y.k.filter(k=>k[1]&&!k[1].startsWith('2027')).length>y.k.length/2).sort((a,b)=>dyToplam(b)-dyToplam(a))[0]||null;
+  const eski=[...dyOku(),...(dzDosya?[dzDosya]:[])].filter(y=>(y.n==='dosya'&&y.t&&y.t<DZ_AN&&dyToplam(y)>0)||y.n!=='geri-alindi'&&y.k.filter(k=>k[2]>0).length>=y.k.length/4&&y.k.filter(k=>k[1]&&!k[1].startsWith('2027')).length>y.k.length/2).sort((a,b)=>dyToplam(b)-dyToplam(a))[0]||null;
   const em=new Map(eski?eski.k.map(k=>[k[0],k]):[]);
   const l=[];
   recs.forEach(r=>{
@@ -6916,7 +6916,8 @@ function dzHesapla(){
     if(yanlis&&(z>DZ_AN||String(r.tarih||'')>='2027'))return; // hatadan sonra girilen gerçek 2027 kaydı
     if(isBostanRec(r)){if(yanlis)l.push({r,d:'',tip:'birim'});return;}
     const y=em.get(r.id);
-    if(y&&y[1]&&y[1]!==DZ_YANLIS){l.push({r,d:y[1],tip:'yedek',ders:y[2],parsel:!!y[3]});return;}
+    const yd=y&&(y[1]||(yanlis?'':r.donem)); // dönemi yazılmamış eski yedek: dönem aynı kalır
+    if(yd&&yd!==DZ_YANLIS){l.push({r,d:yd,tip:'yedek',ders:y[2],parsel:!!y[3]});return;}
     if(!yanlis)return; // tarihe göre zaten düzeltilmiş
     const t=/^\d{4}-\d{2}-\d{2}/.test(r.tarih||'')?r.tarih:'';
     const s=t||z.slice(0,10);
@@ -7395,6 +7396,7 @@ document.getElementById('mhDlg').addEventListener('click',ev=>{if(ev.target===ev
 const AR_KEY='cankaya_arsiv_v1',ARB_KEY='cankaya_arsiv_bekleyen_v1';
 let arVeri={},arBek={};
 try{arVeri=JSON.parse(localStorage.getItem(AR_KEY)||'{}')||{};arBek=JSON.parse(localStorage.getItem(ARB_KEY)||'{}')||{};}catch(ex){}
+const AR_NOT={B:'Bahçıvanlık eğitimi başvurusu',G:'Grup listesinden; iletişim bilgisi yok'};
 const arSakla=()=>{try{localStorage.setItem(AR_KEY,JSON.stringify(arVeri));localStorage.setItem(ARB_KEY,JSON.stringify(arBek));}catch(ex){console.warn('arşiv saklanamadı',ex);}};
 const arListe=()=>Object.values(arVeri).filter(r=>r&&r.id);
 const arYil=r=>{const y=x=>{const m=/^(20\d\d)/.exec(String(x||''));return m?+m[1]:0;};return y(r.donem)||y(r.tarih);};
@@ -7403,7 +7405,7 @@ function arBuYil(){const y=new Date().getFullYear(),l=recs.filter(r=>!isBostanRe
 const arYillar=()=>{const m={};recs.filter(r=>!isBostanRec(r)).concat(arListe()).forEach(r=>{const y=arYil(r);m[y]=(m[y]||0)+1;});return Object.entries(m).map(([y,n])=>[+y,n]).sort((a,b)=>b[0]-a[0]);};
 function arYilSuz(l,y){if(!y||y==='hepsi')return l;if(y==='eski'){const b=arBuYil();return l.filter(r=>arYil(r)<b);}return l.filter(r=>String(arYil(r))===String(y));}
 function arBuluttan(b){
-  b=b||{};let d=false;Object.entries(b).forEach(([id,r])=>{if(r&&r.id&&JSON.stringify(arVeri[id])!==JSON.stringify(r)){arVeri[id]=r;d=true;}});
+  b=b||{};let d=false;Object.entries(b).forEach(([id,r])=>{if(r&&AR_NOT[r.notlar])r={...r,notlar:AR_NOT[r.notlar]};if(r&&r.id&&JSON.stringify(arVeri[id])!==JSON.stringify(r)){arVeri[id]=r;d=true;}});
   arSakla();arGonder();if(d)setTimeout(()=>{try{arSerit();renderTable('all');}catch(ex){}},0);
 }
 function arGonder(){
@@ -7428,7 +7430,7 @@ function arOku(){
   if(!/^20\d\dg?$/.test(y)){o.textContent='Yılı yazın.';return null;}
   L.forEach((s,i)=>{const p=s.split('|'),k=p.pop();if(p.length<2||p.length>11||arDenet(p.join('|'))!==k){H.push(i+1);return;}
     const t=p[2]||'',v=i=>p[i]||'';
-    const r={id:'e'+y+'_'+arDenet(p.join('|'))+arDenet(p[1]+p[0]+v(6)),arsiv:1,donem:y,tarih:t.length===8?`${t.slice(0,4)}-${t.slice(4,6)}-${t.slice(6)}`:t?`${y.slice(0,4)}-${t.slice(0,2)}-${t.slice(2)}`:'',isim:p[0],soyisim:p[1],mahalle:v(3),yas:p[4]?+p[4]:null,cinsiyet:{K:'Kadın',E:'Erkek'}[p[5]]||'',telefon:/^5\d{9}$/.test(v(6))?'0'+p[6]:v(6),parsel:p[7]==='V',grup:v(8),notlar:{B:'Bahçıvanlık eğitimi başvurusu',G:'Grup listesinden; iletişim bilgisi yok'}[p[9]]||v(9),egitim:{İ:'İlkokul',O:'Ortaokul',L:'Lise',Ö:'Ön Lisans',S:'Lisans',Y:'Yüksek Lisans',D:'Doktora'}[p[10]]||'',bostan:'',ders:0,onceki:false};
+    const r={id:'e'+y+'_'+arDenet(p.join('|'))+arDenet(p[1]+p[0]+v(6)),arsiv:1,donem:y,tarih:t.length===8?`${t.slice(0,4)}-${t.slice(4,6)}-${t.slice(6)}`:t?`${y.slice(0,4)}-${t.slice(0,2)}-${t.slice(2)}`:'',isim:p[0],soyisim:p[1],mahalle:v(3),yas:p[4]?+p[4]:null,cinsiyet:{K:'Kadın',E:'Erkek'}[p[5]]||'',telefon:/^5\d{9}$/.test(v(6))?'0'+p[6]:v(6),parsel:p[7]==='V',grup:v(8),notlar:AR_NOT[p[9]]||v(9),egitim:{İ:'İlkokul',O:'Ortaokul',L:'Lise',Ö:'Ön Lisans',S:'Lisans',Y:'Yüksek Lisans',D:'Doktora'}[p[10]]||'',bostan:'',ders:0,onceki:false};
     if(r.yas===null)delete r.yas;R.push(r);});
   const tek=new Set(R.map(r=>r.id)).size,yeni=R.filter(r=>!arVeri[r.id]).length;
   o.textContent=H.length?`Hatalı satırlar: ${H.join(', ')} (${R.length} satır doğru). Eklenmedi.`:tek!==R.length?'Aynı satır birden çok kez var. Eklenmedi.':`${R.length} satır doğru, ${yeni} yeni kayıt eklenecek.`;
