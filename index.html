@@ -7428,7 +7428,7 @@ function arOku(){
   if(!/^20\d\dg?$/.test(y)){o.textContent='Yılı yazın.';return null;}
   L.forEach((s,i)=>{const p=s.split('|'),k=p.pop();if(p.length<2||p.length>11||arDenet(p.join('|'))!==k){H.push(i+1);return;}
     const t=p[2]||'',v=i=>p[i]||'';
-    const r={id:'e'+y+'_'+arDenet(p.join('|'))+arDenet(p[1]+p[0]+v(6)),arsiv:1,donem:y,tarih:t.length===8?`${t.slice(0,4)}-${t.slice(4,6)}-${t.slice(6)}`:t?`${y.slice(0,4)}-${t.slice(0,2)}-${t.slice(2)}`:'',isim:p[0],soyisim:p[1],mahalle:v(3),yas:p[4]?+p[4]:null,cinsiyet:{K:'Kadın',E:'Erkek'}[p[5]]||'',telefon:/^5\d{9}$/.test(v(6))?'0'+p[6]:v(6),parsel:p[7]==='V',grup:v(8),notlar:v(9),egitim:{İ:'İlkokul',O:'Ortaokul',L:'Lise',Ö:'Ön Lisans',S:'Lisans',Y:'Yüksek Lisans',D:'Doktora'}[p[10]]||'',bostan:'',ders:0,onceki:false};
+    const r={id:'e'+y+'_'+arDenet(p.join('|'))+arDenet(p[1]+p[0]+v(6)),arsiv:1,donem:y,tarih:t.length===8?`${t.slice(0,4)}-${t.slice(4,6)}-${t.slice(6)}`:t?`${y.slice(0,4)}-${t.slice(0,2)}-${t.slice(2)}`:'',isim:p[0],soyisim:p[1],mahalle:v(3),yas:p[4]?+p[4]:null,cinsiyet:{K:'Kadın',E:'Erkek'}[p[5]]||'',telefon:/^5\d{9}$/.test(v(6))?'0'+p[6]:v(6),parsel:p[7]==='V',grup:v(8),notlar:{B:'Bahçıvanlık eğitimi başvurusu',G:'Grup listesinden; iletişim bilgisi yok'}[p[9]]||v(9),egitim:{İ:'İlkokul',O:'Ortaokul',L:'Lise',Ö:'Ön Lisans',S:'Lisans',Y:'Yüksek Lisans',D:'Doktora'}[p[10]]||'',bostan:'',ders:0,onceki:false};
     if(r.yas===null)delete r.yas;R.push(r);});
   const tek=new Set(R.map(r=>r.id)).size,yeni=R.filter(r=>!arVeri[r.id]).length;
   o.textContent=H.length?`Hatalı satırlar: ${H.join(', ')} (${R.length} satır doğru). Eklenmedi.`:tek!==R.length?'Aynı satır birden çok kez var. Eklenmedi.':`${R.length} satır doğru, ${yeni} yeni kayıt eklenecek.`;
