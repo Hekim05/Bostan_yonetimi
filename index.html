@@ -221,6 +221,12 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 @media(prefers-reduced-motion:reduce){.hrt-buyu .hrt-gov{animation:none}}
 .hrt-ilce{display:flex;gap:6px;align-items:center;justify-content:center;background:#fff4dc;color:#5b3200;border:2px dashed #b45309;border-radius:7px;font:700 11.5px Inter,sans-serif;white-space:nowrap;height:26px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 @media(max-width:900px){.mh-iki{grid-template-columns:minmax(0,1fr)}.mh-kal{grid-template-columns:minmax(0,1fr) 96px}.mh-gec{grid-template-columns:84px minmax(0,1fr) auto}}
+.gd-ust{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){#panel-dash>.ph{flex-wrap:wrap;gap:12px}#panel-dash>.ph>div:first-child{flex:1 1 100%}}
+.stok-dg{min-height:40px;padding:0 14px;border:1px solid var(--brdl);border-radius:20px;background:var(--bg2);color:var(--txtm);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.stok-dg.kritik{border-color:#ff2d4a;color:#fff;background:#4a0712;text-shadow:0 0 6px #ff5a70;animation:neon 1.2s ease-in-out infinite}
+@keyframes neon{0%,100%{background:#3a0610;box-shadow:0 0 3px #ff2d4a,0 0 6px #ff2d4a55}50%{background:#c8102e;box-shadow:0 0 8px #ff2d4a,0 0 20px #ff2d4a,0 0 36px #ff2d4a99}}
+@media(prefers-reduced-motion:reduce){.stok-dg.kritik{animation:none;background:#c8102e;box-shadow:0 0 10px #ff2d4a}}
 .mh-ust{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.mh-ust input{flex:1 1 180px;min-width:0;min-height:44px;font-size:16px;padding:8px 12px;background:var(--bg2);color:var(--txt);border:1px solid var(--brdl);border-radius:var(--r)}.mh-ust .btn{min-height:44px}
 #mhDepolar .mh-cip{min-height:42px;font-weight:600}
 .ms-gr{font:600 12px Inter,sans-serif;color:var(--accb);margin:16px 0 2px}.ms-gr:first-child{margin-top:0}
@@ -336,7 +342,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 <!-- DASHBOARD -->
 <section class="panel active" id="panel-dash">
   <div class="ph">
-    <div><h1 class="ptitle">Genel Durum</h1><p class="pdesc">Tüm bostanların anlık özeti.</p></div>
+    <div><div class="gd-ust"><h1 class="ptitle">Genel Durum</h1><button type="button" id="stokDugme" class="stok-dg" onclick="mhKritikListe()">📦 Stok</button></div><p class="pdesc">Tüm bostanların anlık özeti.</p></div>
     <div class="pact">
       <button class="btn" onclick="document.getElementById('xlFile').click()">📊 Excel'den Aktar</button>
       <button class="btn btnp" onclick="switchTab('new')">＋ Yeni Kayıt</button>
@@ -1088,13 +1094,13 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   </div>
   <div id="mPanel_ozet">
     <div id="mhYerUyari"></div>
-    <div class="mh-ust"><input type="search" id="mhAraK" placeholder="Malzeme ara…" aria-label="Malzeme ara" oninput="mhAra=this.value;mhStokCiz()"><button class="btn btnp" data-is="yeni">＋ Yeni malzeme</button></div>
+    <div class="mh-ust"><input type="search" id="mhAraK" placeholder="Malzeme ara…" aria-label="Malzeme ara" oninput="mhAra=this.value;mhStokCiz()"><button class="btn btnp" data-is="yeni">＋ Yeni malzeme</button><button class="btn" data-is="kritik">🔔 Kritik sayılar</button></div>
     <div id="mhSuz" class="mh-cipler"></div>
     <div class="as" id="mhStok"></div>
   </div>
   <div id="mPanel_ihtiyac" style="display:none">
     <div class="mh-ust"><button class="btn btnp" data-is="iste">＋ Listeye ekle</button><button class="btn" data-paylas="1">📤 Paylaş</button><button class="btn" data-yazdir="1">⎙ Yazdır</button></div>
-    <p class="pdesc" style="margin:0 0 10px">En az miktarın altına inen malzemeler buraya kendiliğinden düşer.</p>
+    <p class="pdesc" style="margin:0 0 10px">Kritik sayıya inen malzemeler buraya kendiliğinden düşer. Önerilen miktar, stoku kritik sayının iki katına tamamlar.</p>
     <div class="as" id="mhBekleyen"></div>
   </div>
   <div id="mPanel_zimmet" style="display:none">
@@ -1111,8 +1117,8 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
     <div class="as"><h3>Son işlemler</h3><div id="mhGecmis"></div></div>
     <details class="as"><summary style="cursor:pointer;min-height:32px">Eski ihtiyaç listeleri</summary><p class="pdesc" style="margin:8px 0 10px">Önceki düzende girilen listeler. Miktarları stok hesabına dahildir.</p><div id="ihtiyacListeler"></div></details>
   </div>
-  <dialog id="mhDlg" class="mh-dlg" aria-labelledby="mhDlgB"></dialog>
 </section>
+<dialog id="mhDlg" class="mh-dlg" aria-labelledby="mhDlgB"></dialog>
 
 <!-- YÖNETİM -->
 <section class="panel" id="panel-admin">
@@ -7031,8 +7037,8 @@ const mhEl=id=>document.getElementById(id);
 const mhBugun=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
 const mhAdSira=(a,b)=>a.k.ad.localeCompare(b.k.ad,'tr',{sensitivity:'base'});
 const mhGor=o=>mhDepo==='tum'?o.stok:(o.d[mhDepo]||0);
-// En az miktarın altına inen depolar
-const mhAzlar=o=>Object.entries(o.k.min||{}).filter(([d,n])=>n>0&&(o.d[d]||0)<n).map(([d,n])=>({d,n,var:o.d[d]||0}));
+// Kritik sayıya inen (eşit ya da altında) depolar
+const mhAzlar=o=>Object.entries(o.k.min||{}).filter(([d,n])=>n>0&&(o.d[d]||0)<=n).map(([d,n])=>({d,n,var:o.d[d]||0}));
 const mhAzMi=o=>mhAzlar(o).some(x=>mhDepo==='tum'||x.d===mhDepo);
 function mhZimmetler(){ // kalan>0 olanlar hâlâ kişide
   const l=mhListe(),iade={};l.forEach(h=>{if(h.tur==='iade'&&!h.iptal)iade[h.zimmetId]=(iade[h.zimmetId]||0)+(h.miktar||0);});
@@ -7041,7 +7047,7 @@ function mhZimmetler(){ // kalan>0 olanlar hâlâ kişide
 function mhAlinacak(){ // istekler + en az miktarın altındakiler, depo depo
   const r=[];[...mhToplam().values()].filter(o=>!o.k.arsiv).sort(mhAdSira).forEach(o=>{
     const az=Object.fromEntries(mhAzlar(o).map(x=>[x.d,x]));
-    new Set([...Object.keys(o.bekD).filter(d=>o.bekD[d]>0),...Object.keys(az)]).forEach(d=>{const b=o.bekD[d]||0,a=az[d];r.push({o,k:o.k,d,bek:b,az:a,miktar:mhY(Math.max(b,a?a.n-a.var:0))});});});
+    new Set([...Object.keys(o.bekD).filter(d=>o.bekD[d]>0),...Object.keys(az)]).forEach(d=>{const b=o.bekD[d]||0,a=az[d];r.push({o,k:o.k,d,bek:b,az:a,miktar:mhY(Math.max(b,a?a.n*2-a.var:0))});});});
   return r;
 }
 const mhAlGor=()=>mhAlinacak().filter(x=>mhDepo==='tum'||x.d===mhDepo||!x.d);
@@ -7074,7 +7080,7 @@ function mhStokCiz(){
 function mhBekCiz(){
   const el=mhEl('mhBekleyen');if(!el)return;const n=mhAlinacak().length,l=mhAlGor();
   mhEl('bMalz').textContent=n;mhEl('mTab_ihtiyac').textContent=`Alınacaklar (${l.length})`;
-  el.innerHTML=l.length?l.map(x=>`<div class="mh-sat"><div class="mh-ad"><strong>${e(x.k.ad)}</strong><small class="dim">${x.d?e(mhDepoAd(x.d))+' · ':''}${[x.bek?'istendi':'',x.az?`${mhSayi(x.az.var)} kaldı, en az ${mhSayi(x.az.n)} olmalı`:''].filter(Boolean).join(' · ')}</small></div>
+  el.innerHTML=l.length?l.map(x=>`<div class="mh-sat"><div class="mh-ad"><strong>${e(x.k.ad)}</strong><small class="dim">${x.d?e(mhDepoAd(x.d))+' · ':''}${[x.bek?'istendi':'',x.az?`${mhSayi(x.az.var)} kaldı, kritik sayı ${mhSayi(x.az.n)}`:''].filter(Boolean).join(' · ')}</small></div>
     <div class="mh-st" style="color:var(--warn)"><b>${mhSayi(x.miktar)}</b><small>${e(x.k.birim)}</small></div>
     <div class="mh-is"><button data-is="girdi" data-id="${e(x.k.id)}" data-d="${e(x.d)}" data-n="${x.miktar}" style="color:var(--accb)">✓ Geldi</button>${x.bek?`<button data-kapat="${e(x.k.id)}" data-d="${e(x.d)}">Vazgeç</button>`:''}</div></div>`).join(''):'<div class="empty" style="padding:28px"><h3>Alınacak malzeme yok</h3></div>';
 }
@@ -7094,7 +7100,7 @@ function mhGecCiz(){
 }
 function renderMalzAll(){
   if(!mhEl('mhStok'))return;
-  mhDepoCiz();mhStokCiz();mhBekCiz();mhZimCiz();mhGecCiz();mhRaporCiz();renderIhtiyaclar();mhDurum();
+  mhDugme();mhDepoCiz();mhStokCiz();mhBekCiz();mhZimCiz();mhGecCiz();mhRaporCiz();renderIhtiyaclar();mhDurum();
 }
 
 // ── AYLIK RAPOR ──
@@ -7150,7 +7156,7 @@ const mhKisiH=(d,s)=>mhRd('kisi',[...mhKisiler(d).map(k=>[k,k]),['*','Başka bir
 const mhTarihNot=g=>`<details class="mh-al"><summary style="cursor:pointer;min-height:40px;line-height:40px;font-size:13px;color:var(--txtm)">${g?'Teslim alan, tarih':'Tarih'} ve not</summary>${g?mhAlan('Teslim alan',mhRd('kisi',mhKisiler(g).map(k=>[k,k]))):''}<div class="mh-al"><label for="mfT">Tarih</label><input type="date" id="mfT" name="tarih" value="${mhBugun()}" max="${mhBugun()}"></div><div class="mh-al"><label for="mfN">Not</label><input type="text" id="mfN" name="not"></div></details>`;
 function mhPencere(ic){const d=mhEl('mhDlg');d.innerHTML=`<button type="button" class="mh-kpt" data-kapa="1" aria-label="Kapat">✕</button>${ic}`;if(!d.open)d.showModal();d.scrollTop=0;}
 function mhAc(mod,id,op={}){
-  if(mod==='detay')return mhDetay(id);if(mod==='yerlestir')return mhYerlestir();
+  if(mod==='detay')return mhDetay(id);if(mod==='yerlestir')return mhYerlestir();if(mod==='kritik')return mhKritik(op.d);
   const T=mhToplam(),D=mhDepoListe(),z=op.z?mhZimmetler().find(x=>x.h.id===op.z):null;if(z)id=z.h.kalemId;
   const o=id?T.get(id):null,k=o&&o.k;let depo=op.d||(mhDepo!=='tum'?mhDepo:'');
   if(!depo&&o&&['cikti','zimmet','aktar'].includes(mod)){const v=Object.keys(o.d).filter(d=>o.d[d]>0&&(d||mod==='aktar'));if(v.length===1)depo=v[0];}
@@ -7163,8 +7169,8 @@ function mhAc(mod,id,op={}){
     const K=k||{ad:'',birim:'Adet',grup:op.g||''};
     ic+=`<div class="mh-al"><label for="mfA">Adı</label><input type="text" id="mfA" name="ad" value="${e(K.ad)}" autocomplete="off"></div>`+mhAlan('Grup',mhRd('grup',MH_GRUP.map(g=>[g,g]),k?mhGrup(k):K.grup))
       +`<div class="mh-al"><label for="mfB">Birim</label><select id="mfB" name="birim">${[...new Set([K.birim,...MH_BIRIM])].map(b=>`<option${b===K.birim?' selected':''}>${e(b)}</option>`).join('')}</select></div>`;
-    if(mod==='yeni')ic+=mhAlan('Hangi depoda?',mhRd('depo',D,depo))+mhAlan('Şu an kaç tane var?',mhAdimH('miktar','0'))+mhAlan('En az kaç olmalı? (altına inince uyarır, 0 = uyarma)',mhAdimH('enaz','0'));
-    else ic+=mhAlan('En az miktar (altına inince uyarır, 0 = uyarma)',D.map(([d,a])=>`<div class="mh-dt" style="align-items:center"><span>${e(a)}</span><input type="text" inputmode="decimal" name="min_${e(d)}" value="${mhSayi((k.min||{})[d]||0)}" aria-label="${e(a)} en az" style="width:90px;text-align:center"></div>`).join(''));
+    if(mod==='yeni')ic+=mhAlan('Hangi depoda?',mhRd('depo',D,depo))+mhAlan('Şu an kaç tane var?',mhAdimH('miktar','0'))+mhAlan('Kritik sayı kaç? (bu sayıya inince uyarır, 0 = uyarma)',mhAdimH('enaz','0'));
+    else ic+=mhAlan('Kritik sayı (bu sayıya inince uyarır, 0 = uyarma)',D.map(([d,a])=>`<div class="mh-dt" style="align-items:center"><span>${e(a)}</span><input type="text" inputmode="decimal" name="min_${e(d)}" value="${mhSayi((k.min||{})[d]||0)}" aria-label="${e(a)} kritik sayı" style="width:90px;text-align:center"></div>`).join(''));
   }else if(mod==='iade')ic+=`<p style="margin-top:8px">${e(z.h.kisi)} · ${e(mhDepoAd(z.h.depo))} deposuna dönüyor</p>`+mhAlan('Miktar'+br,mhAdimH('miktar',mhSayi(z.kalan)))+mhTarihNot();
   else{
     const bos=o&&(o.d['']||0)>0&&mod==='aktar'?[['','Yeri seçilmemiş']]:[];
@@ -7185,6 +7191,7 @@ function mhBilgi(){
 }
 function mhFormDegis(ev){
   const f=mhEl('mhForm'),n=ev.target.name;if(!f)return;
+  if(mhF.mod==='kritik'){if(n==='depo'){const y=ev.target.value;document.querySelectorAll('#mhForm [data-kr]').forEach(mhKrTut);return mhKritik(y);}return ev.target.dataset.kr&&mhKrTut(ev.target);}
   if(n==='depo'){const y=ev.target.value,kd=mhEl('mfKisi'),s=f.querySelector('[name=kisi]:checked');if(kd)kd.innerHTML=mhKisiH(y,s&&s.value);
     const yr=[...f.querySelectorAll('[name=yer]')];if(yr.length&&!mhF.yerSec)yr.forEach(r=>r.checked=r.value===y);
     if(mhF.mod==='sayim'){const o=mhToplam().get(mhF.id);f.miktar.value=mhSayi(Math.max(0,o?o.d[y]||0:0));}}
@@ -7231,7 +7238,7 @@ function mhDetay(id){
   const o=mhToplam().get(id);if(!o)return;const k=o.k,K=mhKalemler(),b=(m,a)=>`<button data-is="${m}" data-id="${e(id)}">${a}</button>`,son=mhListe().filter(h=>h.kalemId===id&&MH_TUR[h.tur]&&!h.iptal).reverse().slice(0,6);
   const sat=[...mhDepoListe(),['','Yeri seçilmemiş']].filter(([d])=>d?o.d[d]!==undefined||(k.min||{})[d]>0:o.d['']);
   mhPencere(`<h2 id="mhDlgB">${e(k.ad)}</h2><p class="dim" style="font-size:13px">${e(mhGrup(k))} · toplam ${mhSayi(o.stok)} ${e(k.birim)}${o.bek?` · ${mhSayi(o.bek)} istendi`:''}</p>
-    <div style="margin-top:10px">${sat.map(([d,a])=>`<div class="mh-dt"><span>${e(a)}${d&&(k.min||{})[d]?` <small class="dim">en az ${mhSayi(k.min[d])}</small>`:''}</span><b>${mhSayi(o.d[d]||0)}</b></div>`).join('')}${o.zim?`<div class="mh-dt"><span>Zimmette</span><b>${mhSayi(o.zim)}</b></div>`:''}</div>
+    <div style="margin-top:10px">${sat.map(([d,a])=>`<div class="mh-dt"><span>${e(a)}${d&&(k.min||{})[d]?` <small class="dim">kritik ${mhSayi(k.min[d])}</small>`:''}</span><b>${mhSayi(o.d[d]||0)}</b></div>`).join('')}${o.zim?`<div class="mh-dt"><span>Zimmette</span><b>${mhSayi(o.zim)}</b></div>`:''}</div>
     <div class="mh-izg">${b('girdi','＋ Girdi')}${b('cikti','− Çıktı')}${b('sayim','Sayım')}${b('aktar','Aktar')}${b('iste','Alınacak')}${mhGrup(k)==='Alet'?b('zimmet','Zimmet ver'):b('duzenle','Düzenle')}</div>
     <div class="mh-izg" style="grid-template-columns:1fr 1fr">${mhGrup(k)==='Alet'?b('duzenle','Düzenle'):''}<button data-arsiv="${e(id)}">${k.arsiv?'Arşivden çıkar':'Arşivle'}</button></div>
     ${son.length?`<h4 style="margin:16px 0 2px">Son işlemler</h4>${son.map(h=>mhHarSatir(h,K,0)).join('')}`:''}`);
@@ -7249,13 +7256,55 @@ function mhYerlestirKaydet(){
   l.forEach(([id,d])=>{const o=T.get(id);if(o&&o.d['']>0){mhYaz({tur:'aktar',kalemId:id,ad:o.k.ad,birim:o.k.birim,miktar:o.d[''],hedef:d,tarih:mhBugun(),not:'Depoya yerleştirildi'});n++;}});
   mhKapa();toast(`${n} malzeme depolara yerleştirildi.`);
 }
-const mhKalemYaz=(k,x)=>{const h={tur:'kalem',kalemId:k.id,ad:k.ad,birim:k.birim,arsiv:k.arsiv||0,...x};if(k.grup)h.grup=k.grup;if(k.min)h.min=k.min;return mhYaz(h);};
-document.getElementById('panel-malzeme').addEventListener('submit',ev=>{if(ev.target.id!=='mhForm')return;ev.preventDefault();mhF&&mhF.mod==='yerlestir'?mhYerlestirKaydet():mhKaydet();});
-document.getElementById('panel-malzeme').addEventListener('change',ev=>{if(ev.target.closest('#mhForm'))mhFormDegis(ev);});
+// ── KRİTİK STOK ──
+const mhKritikler=()=>[...mhToplam().values()].filter(o=>!o.k.arsiv).flatMap(o=>mhAzlar(o).map(a=>({o,k:o.k,...a}))).sort((a,b)=>a.var/a.n-b.var/b.n||mhAdSira(a,b));
+function mhDugme(){
+  const b=mhEl('stokDugme');if(!b)return;const n=new Set(mhKritikler().map(x=>x.k.id)).size;
+  b.classList.toggle('kritik',n>0);b.textContent=n?`⚠ Stok ${n}`:'📦 Stok';b.setAttribute('aria-label',n?`${n} malzeme kritik stokta, listeyi aç`:'Stok durumunu aç');
+}
+function mhKritikListe(){
+  mhF=null;const l=mhKritikler(),T=[...mhToplam().values()].filter(o=>!o.k.arsiv).sort(mhAdSira),bit=T.filter(o=>o.girildi&&o.stok<=0&&!l.some(x=>x.k.id===o.k.id)),say=T.filter(o=>Object.values(o.k.min||{}).some(n=>n>0)).length;
+  const sat=(ad,alt,n,br,renk)=>`<div class="mh-dt" style="align-items:center"><span style="min-width:0;overflow-wrap:anywhere"><b>${e(ad)}</b><br><small class="dim">${e(alt)}</small></span><span style="text-align:right;flex:none;color:${renk}"><b style="font-size:20px">${mhSayi(n)}</b> <small>${e(br)}</small></span></div>`;
+  mhPencere(`<h2 id="mhDlgB">${l.length?'Azalan malzemeler':'Stok durumu'}</h2><p class="dim" style="font-size:13px">${l.length?'Kritik sayıya inenler, en acil olan üstte.':say?'Kritik sayıya inen malzeme yok.':'Henüz kritik sayı belirlenmemiş; belirlenince azalanlar burada çıkar.'}</p>
+    <div style="margin-top:10px">${l.map(x=>sat(x.k.ad,`${mhDepoAd(x.d)} · kritik sayı ${mhSayi(x.n)}`,x.var,x.k.birim,x.var<=0?'#ff6b7f':'var(--warn)')).join('')}</div>
+    ${bit.length?`<h4 style="margin:16px 0 2px">Bitti, kritik sayısı yok</h4>${bit.map(o=>sat(o.k.ad,mhGrup(o.k),o.stok,o.k.birim,'var(--txtm)')).join('')}`:''}
+    <button type="button" class="btn btnp mh-son" style="margin-top:18px" data-stoga="${l.length?'az':'tum'}">Malzeme stoklarına git</button>
+    <button type="button" class="btn mh-son" style="margin-top:8px" data-is="kritik">🔔 Kritik sayıları belirle</button>`);
+}
+// Başlangıç önerileri; yalnız ekrana dolar, Kaydet'e basılmadan yazılmaz
+const MH_ONERI=[[/tuvalet|havlu/,2],[/cop/,2],[/bez/,3],[/sabun|deterjan/,1],[/a4|kalem/,1],[/dosya/,5],[/^cay|seker|kahve/,1],[/gubre/,5],[/toprak|torf|perlit|pomza/,2]];
+const mhOneriSay=k=>['Bitki','Alet'].includes(mhGrup(k))?0:(MH_ONERI.find(([r])=>r.test(hrtNorm(k.ad)))||[0,0])[1];
+const mhKrTut=x=>{mhF.deg[mhF.depo+'|'+x.dataset.kr]=x.value;};
+function mhKritik(d){
+  const D=mhDepoListe(),T=[...mhToplam().values()].filter(o=>!o.k.arsiv).sort(mhAdSira);
+  if(!mhF||mhF.mod!=='kritik')mhF={mod:'kritik',deg:{},depo:''};
+  if(!d)d=mhDepo!=='tum'?mhDepo:D.map(x=>[x[0],T.filter(o=>o.d[x[0]]!==undefined).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  mhF.depo=d;const var_=o=>o.d[d]!==undefined||((o.k.min||{})[d]||0)>0,a=T.filter(var_),b=T.filter(o=>!var_(o));
+  const sat=(o,on)=>{const k=o.k,v=mhF.deg[d+'|'+k.id]??mhSayi((k.min||{})[d]||0),n=on?mhOneriSay(k):0;return`<div class="mh-dt" style="align-items:center"><span style="min-width:0;overflow-wrap:anywhere"><b>${e(k.ad)}</b><br><small class="dim">${mhSayi(o.d[d]||0)} ${e(k.birim)} var${n?` · önerim ${n}`:''}</small></span><input type="text" inputmode="decimal" data-kr="${e(k.id)}" data-on="${n}" value="${e(v)}" aria-label="${e(k.ad)} kritik sayı" onfocus="this.select()" style="width:76px;flex:none;text-align:center;font-weight:700"></div>`;};
+  mhPencere(`<form id="mhForm" novalidate><h2 id="mhDlgB">Kritik stok sayıları</h2><p class="dim" style="font-size:13px;margin-top:4px">Stok bu sayıya inince ana ekrandaki düğme kırmızı yanar. 0 yazarsanız uyarmaz.</p>
+    ${mhAlan('Depo',mhRd('depo',D,d))}
+    ${a.some(o=>mhOneriSay(o.k))?'<button type="button" class="btn" data-oneri="1" style="min-height:44px;margin-top:12px">Boş olanlara önerileri doldur</button>':''}
+    <div style="margin-top:10px">${a.length?MH_GRUP.map(g=>{const x=a.filter(o=>mhGrup(o.k)===g);return x.length?`<h4 class="ms-gr" style="margin-top:14px">${e(g)}</h4>${x.map(o=>sat(o,1)).join('')}`:'';}).join(''):`<p class="dim" style="padding:10px 0">${e(mhDepoAd(d))} deposunda kayıtlı malzeme yok.</p>`}</div>
+    ${b.length?`<details style="margin-top:12px"><summary style="cursor:pointer;min-height:44px;line-height:44px;color:var(--txtm)">Bu depoda kaydı olmayan ${b.length} malzeme</summary>${b.map(o=>sat(o,0)).join('')}</details>`:''}
+    <div class="mh-hata" id="mfHata" role="alert"></div><button class="btn btnp mh-son">Kritik sayıları kaydet</button></form>`);
+}
+function mhKritikKaydet(){
+  document.querySelectorAll('#mhForm [data-kr]').forEach(mhKrTut);
+  const K=mhKalemler(),Y=new Map();
+  for(const[y,v]of Object.entries(mhF.deg)){const[d,id]=y.split('|'),k=K.get(id),n=String(v).trim()===''?0:mhOku(v);if(!k)continue;
+    if(isNaN(n)||n<0){mhEl('mfHata').textContent=`${k.ad} (${mhDepoAd(d)}): geçerli bir sayı yazın.`;return;}
+    if(n!==((k.min||{})[d]||0)){if(!Y.has(id))Y.set(id,{...(k.min||{})});Y.get(id)[d]=n;}}
+  Y.forEach((min,id)=>mhKalemYaz(K.get(id),{min}));mhKapa();toast(Y.size?`${Y.size} malzemenin kritik sayısı kaydedildi.`:'Değişiklik yok.');
+}
+const mhKalemYaz=(k,x)=>{const h={tur:'kalem',kalemId:k.id,ad:k.ad,birim:k.birim,arsiv:k.arsiv||0};if(k.grup)h.grup=k.grup;if(k.min)h.min=k.min;Object.assign(h,x);return mhYaz(h);};
+document.getElementById('mhDlg').addEventListener('submit',ev=>{if(ev.target.id!=='mhForm')return;ev.preventDefault();const m=mhF&&mhF.mod;m==='yerlestir'?mhYerlestirKaydet():m==='kritik'?mhKritikKaydet():mhKaydet();});
+document.getElementById('mhDlg').addEventListener('change',ev=>{if(ev.target.closest('#mhForm'))mhFormDegis(ev);});
 document.getElementById('mhDlg').addEventListener('click',ev=>{if(ev.target===ev.currentTarget){const r=ev.currentTarget.getBoundingClientRect();if(ev.clientY<r.top||ev.clientX<r.left||ev.clientX>r.right||ev.clientY>r.bottom)mhKapa();}});
-document.getElementById('panel-malzeme').addEventListener('click',ev=>{
+['panel-malzeme','mhDlg'].forEach(i=>document.getElementById(i).addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.kapa)return mhKapa();
+  if(d.stoga){mhKapa();mhSuz=d.stoga==='az'?'az':'tum';mhDepo='tum';switchTab('malzeme');switchMTab('ozet');window.scrollTo(0,0);return;}
+  if(d.oneri){document.querySelectorAll('#mhForm [data-kr]').forEach(x=>{const n=+x.dataset.on;if(n&&!mhOku(x.value)){x.value=mhSayi(n);mhKrTut(x);}});return;}
   if(d.yerles){const o=mhToplam().get(d.id);if(o&&o.d['']>0)mhYaz({tur:'aktar',kalemId:o.k.id,ad:o.k.ad,birim:o.k.birim,miktar:o.d[''],hedef:d.d,tarih:mhBugun(),not:'Depoya yerleştirildi'});mhEl('mfHata').textContent='';return mhBilgi();}
   if(d.is)return mhAc(d.is,d.id,d);
   if(d.adim){const i=b.parentElement.querySelector('input');i.value=mhSayi(Math.max(0,(mhOku(i.value)||0)+ +d.adim));return;}
@@ -7271,7 +7320,7 @@ document.getElementById('panel-malzeme').addEventListener('click',ev=>{
   }
   if(d.iptal){const h=mhVeri[d.iptal];if(h){const y={...h};if(h.iptal)delete y.iptal;else y.iptal=1;mhYaz(y);toast(h.iptal?'Kayıt geri getirildi.':'Kayıt iptal edildi.');}return;}
   if(d.arsiv||d.geri){const k=mhKalemler().get(d.arsiv||d.geri);if(!k)return;mhKalemYaz(k,{arsiv:k.arsiv?0:1});mhKapa();return toast(k.arsiv?k.ad+' geri alındı.':k.ad+' arşivlendi; geçmişi duruyor.');}
-});
+}));
 
 //═══════════════════════════════════════════════
 // GÜNLÜK TAM YEDEK (bu cihazda, IndexedDB) — son 40 kopya
