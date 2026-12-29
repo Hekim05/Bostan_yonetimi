@@ -221,6 +221,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 @media(prefers-reduced-motion:reduce){.hrt-buyu .hrt-gov{animation:none}}
 .hrt-ilce{display:flex;gap:6px;align-items:center;justify-content:center;background:#fff4dc;color:#5b3200;border:2px dashed #b45309;border-radius:7px;font:700 11.5px Inter,sans-serif;white-space:nowrap;height:26px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 @media(max-width:900px){.mh-iki{grid-template-columns:minmax(0,1fr)}.mh-kal{grid-template-columns:minmax(0,1fr) 96px}.mh-gec{grid-template-columns:84px minmax(0,1fr) auto}}
+.ar-serit{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-bottom:13px;padding:6px 14px;border:1px solid var(--brd);border-radius:var(--rl);background:var(--bg2);color:var(--txtm);font:500 13px Inter,sans-serif;cursor:pointer;text-align:left}.ar-serit b{color:var(--txt)}.ar-serit span:nth-child(2){flex:1;min-width:0}.ar-serit:hover{border-color:var(--acc)}
 .ana-dg{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .stok-dg{--r1:#ff2d4a;--r2:#c8102e;--r3:#3a0610;--yz:#fff;min-height:42px;padding:0 15px;border:1px solid var(--brdl);border-radius:21px;background:var(--bg2);color:var(--txtm);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .stok-dg.s{--r1:#ffe14d;--r2:#ffd21f;--r3:#4a3b00;--yz:#231b00}.stok-dg.m{--r1:#4db2ff;--r2:#1273d6;--r3:#06234a}.stok-dg.y{--r1:#4dff88;--r2:#12873c;--r3:#05331a}
@@ -381,6 +382,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
     <div class="sc"><div class="sl">Kadın / Erkek</div><div class="sv" id="sG">— / —</div><div class="sm">cinsiyet dağılımı</div></div>
     <div class="sc"><div class="sl">Ortalama Yaş</div><div class="sv" id="sY">—</div><div class="sm">kayıtlı kursiyerler</div></div>
   </div>
+  <button type="button" id="arSerit" class="ar-serit" style="display:none" onclick="arAc('eski')"></button>
   <!-- BOSTAN GÜNDEMİ -->
   <div class="as" style="margin-bottom:13px;border-color:rgba(122,163,197,.35)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
@@ -595,7 +597,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 <!-- TÜM KAYITLAR -->
 <section class="panel" id="panel-all">
   <div class="ph">
-    <div><h1 class="ptitle">Tüm Kayıtlar</h1><p class="pdesc">Her iki bostandaki kursiyerler, tarih sırasına göre.</p></div>
+    <div><h1 class="ptitle">Tüm Kayıtlar</h1><p class="pdesc">Bütün yılların kursiyerleri, yeniden eskiye.</p></div>
     <div class="pact">
       <button class="btn" onclick="exportCSV('all')">↓ CSV</button>
       <button class="btn" onclick="window.print()">⎙ Yazdır</button>
@@ -1174,6 +1176,14 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
     <div id="klListe" style="font-size:13px"></div>
   </div>
 
+  <details class="as"><summary style="cursor:pointer;min-height:32px;font-weight:600">🗂 Eski yıl kayıtlarını ekle</summary>
+    <p class="dsc" style="margin-top:8px">Hazırlanmış satırları yapıştırın. Mevcut kayıtlara dokunmaz, yalnız Tüm Kayıtlar'a eski yıl olarak ekler.</p>
+    <div class="fld" style="max-width:120px;margin-bottom:8px"><label for="arYilG">Yıl</label><input type="text" id="arYilG" inputmode="numeric" value="2025"></div>
+    <div class="fld"><label for="arMetin">Satırlar</label><textarea id="arMetin" rows="5" spellcheck="false" style="width:100%;font:12px monospace"></textarea></div>
+    <p id="arSonuc" role="status" style="min-height:22px;margin:8px 0;font-size:13px"></p>
+    <div class="row"><button class="btn" onclick="arOku()">Denetle</button><button class="btn btnp" onclick="arYapistir()">Ekle</button></div>
+  </details>
+
   <!-- ACİL BULUT SENKRONIZASYONU -->
   <div class="as" style="border-color:rgba(143,184,122,.5);background:linear-gradient(135deg,rgba(143,184,122,.08),transparent)">
     <h3 style="color:var(--accb)">☁ Veriyi Buluta Yükle / Çek</h3>
@@ -1611,7 +1621,7 @@ function fbDinle(){
     try{
       if(d.recs)      { dyAl('bulut-oncesi'); recs=d.recs;           localStorage.setItem(SK, JSON.stringify(recs)); }
       if(d.cfg)       { cfg={...cfg,...d.cfg};  localStorage.setItem(SET_K, JSON.stringify(cfg)); }
-      mhBuluttan(d.malzHareket);
+      mhBuluttan(d.malzHareket);arBuluttan(d.arsivKayit);
       if(d.malz)      { malz=malzTamam(d.malz);            localStorage.setItem(MZ_K, JSON.stringify(malz)); }
       if(d.prsData)   { prsData=d.prsData;      localStorage.setItem(PRS_KEY, JSON.stringify(prsData)); }
       degerBuluttanUygula(d.degerData);
@@ -1712,7 +1722,7 @@ function fbAcilCek(){
     if(!d){if(el)el.innerHTML='<span style="color:#e53935">❌ Bulutta veri yok.</span>';return;}
     if(d.recs){dyAl('bulut-oncesi');recs=d.recs;localStorage.setItem(SK,JSON.stringify(recs));}
     if(d.cfg){cfg={...cfg,...d.cfg};localStorage.setItem(SET_K,JSON.stringify(cfg));}
-    mhBuluttan(d.malzHareket);
+    mhBuluttan(d.malzHareket);arBuluttan(d.arsivKayit);
     if(d.malz){malz=malzTamam(d.malz);localStorage.setItem(MZ_K,JSON.stringify(malz));}
     if(d.prsData){prsData=d.prsData;localStorage.setItem(PRS_KEY,JSON.stringify(prsData));}
     degerBuluttanUygula(d.degerData);
@@ -1791,7 +1801,7 @@ function fbYukle(){
     if(!d) return false;
     if(d.recs)      { recs=d.recs;           localStorage.setItem(SK, JSON.stringify(recs)); }
     if(d.cfg)       { cfg={...cfg,...d.cfg};  localStorage.setItem(SET_K, JSON.stringify(cfg)); }
-    mhBuluttan(d.malzHareket);
+    mhBuluttan(d.malzHareket);arBuluttan(d.arsivKayit);
     if(d.malz)      { malz=malzTamam(d.malz);            localStorage.setItem(MZ_K, JSON.stringify(malz)); }
     if(d.prsData)   { prsData=d.prsData;      localStorage.setItem(PRS_KEY, JSON.stringify(prsData)); }
     degerBuluttanUygula(d.degerData);
@@ -1999,10 +2009,11 @@ window.addEventListener('DOMContentLoaded',()=>{
 function getFiltered(sc){
   const f=F[sc];
   let arr=recs.filter(r=>!isBostanRec(r)); // Bostan Yönetimi kayıtları listelerde görünmez
+  if(sc==='all')arr=arYilSuz(arr.concat(arListe()),f.yil);
   if(f.bostan)arr=arr.filter(r=>r.bostan===f.bostan);
   if(f.q){const q=f.q.toLocaleLowerCase('tr');arr=arr.filter(r=>ad(r).toLocaleLowerCase('tr').includes(q)||(r.telefon||'').includes(q)||(r.mahalle||'').toLocaleLowerCase('tr').includes(q)||(r.tcNo||'').includes(q)||(r.donem||'').toLocaleLowerCase('tr').includes(q));}
   // Dönem filtresi: r.donem'e bak, boşsa r.tarih yılına bak (Excel'den eklenen kayıtlar için)
-  if(f.donem){
+  if(f.donem&&sc!=='all'){ // Tüm Kayıtlar'da yıl düğmeleri kullanılır
     const fd=f.donem.toLocaleLowerCase('tr');
     arr=arr.filter(r=>{
       const rd=(r.donem||'').toLocaleLowerCase('tr');
@@ -2095,14 +2106,14 @@ const COLS=[
   {k:'tarih',   lb:'Tarih',         r:r=>fmtD(r.tarih)},
   {k:'isim',    lb:'İsim',          r:r=>e(r.isim||'')||DASH},
   {k:'soyisim', lb:'Soyisim',       r:r=>r.soyisim?'<strong>'+e(r.soyisim)+'</strong>':DASH},
-  {k:'bostan',  lb:'Bostan',        r:r=>bostanBadge(r.bostan)},
+  {k:'bostan',  lb:'Bostan',        r:r=>r.bostan?bostanBadge(r.bostan):r.grup?'<span class="dim">'+e(r.grup)+' grubu</span>':DASH},
   {k:'mahalle', lb:'Mahalle',       r:r=>r.mahalle?e(r.mahalle):DASH},
   {k:'telefon', lb:'Telefon',       r:r=>r.telefon?'<span class="mono">'+e(r.telefon)+'</span>':DASH},
   {k:'parsel',  lb:'Parsel İsteği', r:r=>r.parsel?'<span class="badge ok">İstiyor</span>':DASH},
   {k:'cinsiyet',lb:'Cinsiyet',      r:r=>r.cinsiyet?e(r.cinsiyet):DASH},
   {k:'egitim',  lb:'Eğitim',        r:r=>r.egitim?e(r.egitim):DASH},
   {k:'yas',     lb:'Yaş',           r:r=>r.yas!=null?'<span class="mono">'+r.yas+'</span>':DASH},
-  {k:'ders',    lb:'Ders',          r:r=>'<strong style="color:var(--accb)">'+(r.ders||0)+'</strong>'},
+  {k:'ders',    lb:'Ders',          r:r=>r.arsiv?DASH:'<strong style="color:var(--accb)">'+(r.ders||0)+'</strong>'},
   {k:'onceki',  lb:'Önceki Sahip',  r:r=>r.onceki?(r.parselNo?'<span class="badge ok">P'+e(r.parselNo)+'</span>':'<span class="badge ok">Evet</span>'):DASH},
   {k:'donem',   lb:'Dönem',         r:r=>r.donem?e(r.donem):DASH},
 ];
@@ -2114,7 +2125,8 @@ function renderTable(sc){
   if(!tEl){console.warn('renderTable: '+TID[sc]+' bulunamadı');return;}
   try{
     const arr=getFiltered(sc),f=F[sc];
-    let h=`<div class="twrap watermark-wrap"><div class="tmeta"><span><strong>${arr.length}</strong> kayıt listeleniyor</span><span class="mono dim">${recs.length} toplam</span></div>`;
+    let h=`<div class="twrap watermark-wrap"><div class="tmeta"><span><strong>${arr.length}</strong> kayıt listeleniyor</span><span class="mono dim">${recs.filter(r=>!isBostanRec(r)).length+(sc==='all'?arListe().length:0)} toplam</span></div>`;
+    if(sc==='all')h=arDugmeler()+h;
     if(!arr.length){h+=`<div class="empty"><h3>Kayıt bulunamadı</h3><p>Filtreyi değiştir.</p></div>`;}
     else{
       h+=`<div class="tscroll"><table><thead><tr><th style="width:36px">#</th>`;
@@ -2124,6 +2136,7 @@ function renderTable(sc){
         try{
           h+=`<tr><td class="mono dim">${i+1}</td>`;
           COLS.forEach(c=>h+=`<td>${c.r(r)||''}</td>`);
+          if(r.arsiv){h+='<td style="text-align:right"><span class="badge" style="color:var(--txtm)">eski kayıt</span></td></tr>';return;}
           h+=`<td><div class="ra">
             <button class="ib" onclick="openEdit('${r.id}')" title="Düzenle">✎</button>
             <button class="ib" onclick="adj('${r.id}',1)" title="+1 ders">+</button>
@@ -2997,7 +3010,8 @@ function qAdj(id, delta){
 // DASHBOARD
 //═══════════════════════════════════════════════
 function renderDash(){
-  const recsN=recs.filter(r=>!isBostanRec(r)); // sayaçlarda Bostan Yönetimi hariç
+  const yilB=arBuYil(),recsN=recs.filter(r=>!isBostanRec(r)&&arYil(r)===yilB); // yalnız bulunulan yıl; Bostan Yönetimi hariç
+  arSerit();
   const n=recsN.length;
   const mt=recsN.filter(r=>r.bostan==='Mutlukent');
   const at=recsN.filter(r=>r.bostan==='Ata');
@@ -3022,7 +3036,7 @@ function renderDash(){
   document.getElementById('sAp').textContent=`parsel isteyen: ${at.filter(r=>r.parsel).length}`;
   const sAlcpEl=document.getElementById('sAlcp');if(sAlcpEl)sAlcpEl.textContent=`parsel isteyen: ${alc.filter(r=>r.parsel).length}`;
   const sCigpEl=document.getElementById('sCigp');if(sCigpEl)sCigpEl.textContent=`parsel isteyen: ${cig.filter(r=>r.parsel).length}`;
-  document.getElementById('sMeta').textContent=cfg.donem||'— dönem —';
+  document.getElementById('sMeta').textContent=(cfg.donem||'').startsWith(String(yilB))||!recsN.length?cfg.donem||'— dönem —':yilB;
   document.getElementById('sWs').textContent=`mut: ${mt.filter(r=>r.parsel).length} · ata: ${at.filter(r=>r.parsel).length} · alc: ${alc.filter(r=>r.parsel).length} · çiğ: ${cig.filter(r=>r.parsel).length}`;
   document.getElementById('sG').textContent=`${kd} / ${ek}`;
   document.getElementById('sY').textContent=ay||'—';
@@ -3037,7 +3051,7 @@ function renderDash(){
   const bAtaEl=document.getElementById('bAta');if(bAtaEl)bAtaEl.textContent=at.length;
   const bAlcEl=document.getElementById('bAlc');if(bAlcEl)bAlcEl.textContent=alc.length;
   const bCigEl=document.getElementById('bCig');if(bCigEl)bCigEl.textContent=cig.length;
-  document.getElementById('bParcel').textContent=cn.length;
+  document.getElementById('bParcel').textContent=recs.filter(r=>!isBostanRec(r)&&!r.onceki&&(r.ders||0)>=cfg.thr).length;
   const rc=recs.slice().sort((a,b)=>{
     const ta=a.tarih||'0000-00-00', tb=b.tarih||'0000-00-00';
     if(tb>ta) return 1; if(ta>tb) return -1;
@@ -3058,7 +3072,7 @@ function dl(name,content,type='application/json'){
   document.body.appendChild(a);a.click();document.body.removeChild(a);
 }
 function exportJSON(){
-  dl(`kentbostani_yedek_${today()}.json`,JSON.stringify({exportedAt:new Date().toISOString(),version:2,cfg,recs,malz,malzHareket:mhVeri,prsData,degerData},null,2));
+  dl(`kentbostani_yedek_${today()}.json`,JSON.stringify({exportedAt:new Date().toISOString(),version:2,cfg,recs,malz,malzHareket:mhVeri,arsivKayit:arVeri,prsData,degerData},null,2));
   toast('JSON yedek indirildi.');
 }
 function exportCSV(sc){
@@ -3084,7 +3098,7 @@ function importJSON(ev){
       if(!arr||!Array.isArray(arr)){toast('Geçersiz yedek.','error');return;}
       if(!confirm(`${arr.length} kayıt yüklenecek. Mevcut veriler silinecek. Devam?`))return;
       dyAl('dosya-yukleme-oncesi');gyAl('Dosya yüklemeden önce');
-      recs=arr;if(d.cfg)cfg={...cfg,...d.cfg};else if(d.settings)cfg={...cfg,...d.settings};if(d.malz)malz=malzTamam(d.malz);if(d.malzHareket){Object.values(d.malzHareket).forEach(h=>{if(h&&h.id&&!mhVeri[h.id]){mhVeri[h.id]=h;mhBek[h.id]=h;}});mhSakla();mhGonder();}if(d.prsData)prsData=d.prsData;if(d.degerData){const n=degerYedektenDoldur(d.degerData);if(n)toast(n+' puan yedekten eklendi.','info');}
+      recs=arr;if(d.cfg)cfg={...cfg,...d.cfg};else if(d.settings)cfg={...cfg,...d.settings};if(d.malz)malz=malzTamam(d.malz);if(d.arsivKayit)arEkle(Object.values(d.arsivKayit));if(d.malzHareket){Object.values(d.malzHareket).forEach(h=>{if(h&&h.id&&!mhVeri[h.id]){mhVeri[h.id]=h;mhBek[h.id]=h;}});mhSakla();mhGonder();}if(d.prsData)prsData=d.prsData;if(d.degerData){const n=degerYedektenDoldur(d.degerData);if(n)toast(n+' puan yedekten eklendi.','info');}
       saveData();
       // Firebase'e de hemen gönder
       setTimeout(fbAcilYukle, 1000);
@@ -3459,7 +3473,7 @@ async function crFile(c){
   const t=await tkn();const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Authorization':'Bearer '+t,'Content-Type':`multipart/related; boundary="${bnd}"`},body});
   if(!r.ok)throw new Error('Oluşturma hatası');return r.json();
 }
-function payload(){return JSON.stringify({exportedAt:new Date().toISOString(),version:2,cfg,recs,malz,malzHareket:mhVeri,prsData,degerData},null,2);}
+function payload(){return JSON.stringify({exportedAt:new Date().toISOString(),version:2,cfg,recs,malz,malzHareket:mhVeri,arsivKayit:arVeri,prsData,degerData},null,2);}
 async function doInitSync(){
   drv.syncing=true;updSync();
   try{
@@ -6175,7 +6189,7 @@ function setCTab(tab){
   document.getElementById('cPanelDrive').style.display=tab==='drive'?'block':'none';
   ['jsonbin','drive'].forEach(t=>{const btn=document.getElementById('cTab'+t.charAt(0).toUpperCase()+t.slice(1));if(!btn)return;btn.style.borderBottomColor=t===tab?'var(--accb)':'transparent';btn.style.color=t===tab?'var(--accb)':'var(--txtm)';btn.style.fontWeight=t===tab?'600':'500';});
 }
-function jbPayload(){return JSON.stringify({exportedAt:new Date().toISOString(),version:2,cfg,recs,malz,malzHareket:mhVeri,prsData,degerData,gundemler});}
+function jbPayload(){return JSON.stringify({exportedAt:new Date().toISOString(),version:2,cfg,recs,malz,malzHareket:mhVeri,arsivKayit:arVeri,prsData,degerData,gundemler});}
 async function jbUpload(){
   if(!jbCfg.apiKey||!jbCfg.binId)return;
   const r=await fetch('https://api.jsonbin.io/v3/b/'+jbCfg.binId,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':jbCfg.apiKey},body:jbPayload()});
@@ -7374,6 +7388,54 @@ document.getElementById('mhDlg').addEventListener('click',ev=>{if(ev.target===ev
 }));
 
 //═══════════════════════════════════════════════
+// ESKİ YIL KAYITLARI (arşiv)
+// Bulutta kentbostanlari/arsivKayit/{id} altında ayrı durur; recs listesine hiç karışmaz.
+// Parsel adayı, harita ve dönem hesaplarına girmez; yalnız Tüm Kayıtlar'da ve ana ekrandaki şeritte görünür.
+//═══════════════════════════════════════════════
+const AR_KEY='cankaya_arsiv_v1',ARB_KEY='cankaya_arsiv_bekleyen_v1';
+let arVeri={},arBek={};
+try{arVeri=JSON.parse(localStorage.getItem(AR_KEY)||'{}')||{};arBek=JSON.parse(localStorage.getItem(ARB_KEY)||'{}')||{};}catch(ex){}
+const arSakla=()=>{try{localStorage.setItem(AR_KEY,JSON.stringify(arVeri));localStorage.setItem(ARB_KEY,JSON.stringify(arBek));}catch(ex){console.warn('arşiv saklanamadı',ex);}};
+const arListe=()=>Object.values(arVeri).filter(r=>r&&r.id);
+const arYil=r=>{const y=x=>{const m=/^(20\d\d)/.exec(String(x||''));return m?+m[1]:0;};return y(r.donem)||y(r.tarih);};
+// Bulunulan yıl; o yıla henüz kayıt girilmediyse kaydı olan son yıl
+function arBuYil(){const y=new Date().getFullYear(),l=recs.filter(r=>!isBostanRec(r)).map(arYil).filter(x=>x&&x<=y);return l.length?Math.max(...l):y;}
+const arYillar=()=>{const m={};recs.filter(r=>!isBostanRec(r)).concat(arListe()).forEach(r=>{const y=arYil(r);m[y]=(m[y]||0)+1;});return Object.entries(m).map(([y,n])=>[+y,n]).sort((a,b)=>b[0]-a[0]);};
+function arYilSuz(l,y){if(!y||y==='hepsi')return l;if(y==='eski'){const b=arBuYil();return l.filter(r=>arYil(r)<b);}return l.filter(r=>String(arYil(r))===String(y));}
+function arBuluttan(b){
+  b=b||{};let d=false;Object.entries(b).forEach(([id,r])=>{if(r&&r.id&&JSON.stringify(arVeri[id])!==JSON.stringify(r)){arVeri[id]=r;d=true;}});
+  arSakla();arGonder();if(d)setTimeout(()=>{try{arSerit();renderTable('all');}catch(ex){}},0);
+}
+function arGonder(){
+  const g={...arBek};if(!fbBagli||!fbDb||!Object.keys(g).length)return Promise.resolve();
+  _fbSelfWrite=true;let p;try{p=fbRef.child('arsivKayit').update(g);}finally{_fbSelfWrite=false;}
+  return p.then(()=>{Object.keys(g).forEach(id=>delete arBek[id]);arSakla();}).catch(er=>console.warn('Arşiv gönderilemedi:',er));
+}
+function arEkle(l){let n=0;l.forEach(r=>{if(r&&r.id&&!arVeri[r.id]){arVeri[r.id]=r;arBek[r.id]=r;n++;}});arSakla();arGonder();try{arSerit();renderTable('all');}catch(ex){}return n;}
+function arSerit(){
+  const el=document.getElementById('arSerit');if(!el)return;const b=arBuYil(),l=arYillar().filter(([y])=>y<b),t=l.reduce((a,x)=>a+x[1],0);
+  el.style.display=t?'':'none';el.innerHTML=`<span>🗂</span><span>Eski yılların kayıtları: <b>${t}</b>${l.length?' · '+l.map(([y,n])=>`${y||'Tarihsiz'}: ${n}`).join(' · '):''}</span><span>›</span>`;
+}
+function arAc(y){F.all.yil=y;clrF('all');switchTab('all');window.scrollTo(0,0);}
+function arDugmeler(){
+  const l=arYillar();if(l.length<2)return'';const b=arBuYil(),es=l.filter(([y])=>y<b),s=String(F.all.yil||'hepsi'),d=[['hepsi','Hepsi',l.reduce((a,x)=>a+x[1],0)],...l.map(([y,n])=>[String(y),y||'Tarihsiz',n]),...(es.length>1?[['eski','Eski yıllar',es.reduce((a,x)=>a+x[1],0)]]:[])],sec=s==='eski'&&es.length===1?String(es[0][0]):s;
+  return`<div class="mh-cipler" role="group" aria-label="Yıl" style="margin:0 0 10px">${d.map(([k,a,n])=>`<button type="button" class="mh-cip${k===sec?' sec':''}" aria-pressed="${k===sec}" onclick="F.all.yil='${k}';renderTable('all')">${a} <b>${n}</b></button>`).join('')}</div>`;
+}
+// Yapıştırarak ekleme: her satır ad|soyad|AAGG|mahalle|yaş|K/E|telefon|V/Y|grup|not|denetim. Denetimi tutmayan satır varsa hiçbiri eklenmez.
+const arDenet=t=>{let h=7;for(const c of t)h=(h*31+c.codePointAt(0))%46656;return h.toString(36).padStart(3,'0');};
+function arOku(){
+  const y=document.getElementById('arYilG').value.trim(),o=document.getElementById('arSonuc'),L=document.getElementById('arMetin').value.split('\n').map(x=>x.trim()).filter(Boolean),R=[],H=[];
+  if(!/^20\d\d$/.test(y)){o.textContent='Yılı yazın.';return null;}
+  L.forEach((s,i)=>{const p=s.split('|'),k=p.pop();if(p.length!==10||arDenet(p.join('|'))!==k){H.push(i+1);return;}
+    const r={id:'e'+y+'_'+arDenet(p.join('|'))+arDenet(p[1]+p[0]+p[6]),arsiv:1,donem:y,tarih:`${y}-${p[2].slice(0,2)}-${p[2].slice(2)}`,isim:p[0],soyisim:p[1],mahalle:p[3],yas:p[4]?+p[4]:null,cinsiyet:{K:'Kadın',E:'Erkek'}[p[5]]||'',telefon:p[6],parsel:p[7]==='V',grup:p[8],notlar:p[9],bostan:'',ders:0,onceki:false};
+    if(r.yas===null)delete r.yas;R.push(r);});
+  const tek=new Set(R.map(r=>r.id)).size,yeni=R.filter(r=>!arVeri[r.id]).length;
+  o.textContent=H.length?`Hatalı satırlar: ${H.join(', ')} (${R.length} satır doğru). Eklenmedi.`:tek!==R.length?'Aynı satır birden çok kez var. Eklenmedi.':`${R.length} satır doğru, ${yeni} yeni kayıt eklenecek.`;
+  return H.length||tek!==R.length?null:R;
+}
+function arYapistir(){const R=arOku();if(!R||!R.length)return;const n=arEkle(R);document.getElementById('arSonuc').textContent=`${n} eski kayıt eklendi. Toplam eski kayıt: ${arListe().length}.`;toast(n+' eski kayıt eklendi.');try{renderDash();}catch(ex){}}
+
+//═══════════════════════════════════════════════
 // GÜNLÜK TAM YEDEK (bu cihazda, IndexedDB) — son 40 kopya
 //═══════════════════════════════════════════════
 function gyDb(){return new Promise((ok,h)=>{const r=indexedDB.open('kbys_yedek',1);r.onupgradeneeded=()=>r.result.createObjectStore('y',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>h(r.error);});}
@@ -7381,7 +7443,7 @@ const gyIs=(mod,f)=>gyDb().then(db=>new Promise((ok,h)=>{const t=db.transaction(
 async function gyAl(neden,tek){ // tek=true: aynı nedenle günde bir kez
   if(!recs.length)return;
   const an=new Date(),id=tek?mhBugun()+' '+neden:an.toISOString();
-  const v=JSON.parse(JSON.stringify({exportedAt:an.toISOString(),version:2,cfg,recs,malz,malzHareket:mhVeri,prsData,degerData,gundemler,karaListe,takEtkinlikler,customBostanlar}));
+  const v=JSON.parse(JSON.stringify({exportedAt:an.toISOString(),version:2,cfg,recs,malz,malzHareket:mhVeri,arsivKayit:arVeri,prsData,degerData,gundemler,karaListe,takEtkinlikler,customBostanlar}));
   try{
     if(tek&&await gyIs('readonly',s=>s.get(id)))return;
     await gyIs('readwrite',s=>s.put({id,t:an.toISOString(),neden,n:v.recs.filter(r=>!isBostanRec(r)).length,ders:v.recs.reduce((a,r)=>a+(r.ders||0),0),v}));
