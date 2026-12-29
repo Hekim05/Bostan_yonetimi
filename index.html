@@ -221,12 +221,15 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 @media(prefers-reduced-motion:reduce){.hrt-buyu .hrt-gov{animation:none}}
 .hrt-ilce{display:flex;gap:6px;align-items:center;justify-content:center;background:#fff4dc;color:#5b3200;border:2px dashed #b45309;border-radius:7px;font:700 11.5px Inter,sans-serif;white-space:nowrap;height:26px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 @media(max-width:900px){.mh-iki{grid-template-columns:minmax(0,1fr)}.mh-kal{grid-template-columns:minmax(0,1fr) 96px}.mh-gec{grid-template-columns:84px minmax(0,1fr) auto}}
-.gd-ust{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-@media(max-width:700px){#panel-dash>.ph{flex-wrap:wrap;gap:12px}#panel-dash>.ph>div:first-child{flex:1 1 100%}}
-.stok-dg{min-height:40px;padding:0 14px;border:1px solid var(--brdl);border-radius:20px;background:var(--bg2);color:var(--txtm);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-.stok-dg.kritik{border-color:#ff2d4a;color:#fff;background:#4a0712;text-shadow:0 0 6px #ff5a70;animation:neon 1.2s ease-in-out infinite}
-@keyframes neon{0%,100%{background:#3a0610;box-shadow:0 0 3px #ff2d4a,0 0 6px #ff2d4a55}50%{background:#c8102e;box-shadow:0 0 8px #ff2d4a,0 0 20px #ff2d4a,0 0 36px #ff2d4a99}}
-@media(prefers-reduced-motion:reduce){.stok-dg.kritik{animation:none;background:#c8102e;box-shadow:0 0 10px #ff2d4a}}
+.ana-dg{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.stok-dg{--r1:#ff2d4a;--r2:#c8102e;--r3:#3a0610;--yz:#fff;min-height:42px;padding:0 15px;border:1px solid var(--brdl);border-radius:21px;background:var(--bg2);color:var(--txtm);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.stok-dg.s{--r1:#ffe14d;--r2:#ffd21f;--r3:#4a3b00;--yz:#231b00}.stok-dg.m{--r1:#4db2ff;--r2:#1273d6;--r3:#06234a}.stok-dg.y{--r1:#4dff88;--r2:#12873c;--r3:#05331a}
+.stok-dg.var{border-color:var(--r1);background:var(--r2);color:var(--yz)}
+.stok-dg.yeni{animation:neon 1.2s ease-in-out infinite}
+@keyframes neon{0%,100%{background:var(--r3);color:#fff;box-shadow:0 0 3px var(--r1)}50%{background:var(--r2);color:var(--yz);box-shadow:0 0 8px var(--r1),0 0 22px var(--r1)}}
+@media(prefers-reduced-motion:reduce){.stok-dg.yeni{animation:none;box-shadow:0 0 12px var(--r1)}}
+@media(max-width:700px){#panel-dash>.ph{flex-wrap:wrap;gap:12px}#panel-dash>.ph>div:first-child{flex:1 1 100%}.ana-dg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.stok-dg{flex-direction:column;gap:1px;min-height:54px;padding:4px 2px;border-radius:14px;font-size:12px}}
+.tk-sat{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 0;border:0;border-bottom:1px solid var(--brd);background:none;color:var(--txt);font:inherit;cursor:pointer;min-height:52px}.tk-sat i{align-self:stretch;border-radius:2px}.tk-sat b{display:block;overflow-wrap:anywhere}
 .mh-ust{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.mh-ust input{flex:1 1 180px;min-width:0;min-height:44px;font-size:16px;padding:8px 12px;background:var(--bg2);color:var(--txt);border:1px solid var(--brdl);border-radius:var(--r)}.mh-ust .btn{min-height:44px}
 #mhDepolar .mh-cip{min-height:42px;font-weight:600}
 .ms-gr{font:600 12px Inter,sans-serif;color:var(--accb);margin:16px 0 2px}.ms-gr:first-child{margin-top:0}
@@ -342,11 +345,17 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 <!-- DASHBOARD -->
 <section class="panel active" id="panel-dash">
   <div class="ph">
-    <div><div class="gd-ust"><h1 class="ptitle">Genel Durum</h1><button type="button" id="stokDugme" class="stok-dg" onclick="mhKritikListe()">📦 Stok</button></div><p class="pdesc">Tüm bostanların anlık özeti.</p></div>
+    <div><h1 class="ptitle">Genel Durum</h1><p class="pdesc">Tüm bostanların anlık özeti.</p></div>
     <div class="pact">
       <button class="btn" onclick="document.getElementById('xlFile').click()">📊 Excel'den Aktar</button>
       <button class="btn btnp" onclick="switchTab('new')">＋ Yeni Kayıt</button>
     </div>
+  </div>
+  <div class="ana-dg" role="group" aria-label="Uyarılar">
+    <button type="button" id="stokDugme" class="stok-dg k" onclick="anaAc('stok')"></button>
+    <button type="button" id="gorevDugme" class="stok-dg s" onclick="anaAc('gorev')"></button>
+    <button type="button" id="hatirDugme" class="stok-dg m" onclick="anaAc('hatir')"></button>
+    <button type="button" id="egitimDugme" class="stok-dg y" onclick="anaAc('egitim')"></button>
   </div>
   <div id="dzBant" style="display:none;margin-bottom:16px;padding:12px 14px;border:1px solid var(--warn);border-radius:var(--rl);background:rgba(212,167,106,.1);font-size:13px"><span></span> <button class="btn btns" style="margin-left:6px;min-height:36px" onclick="switchTab('admin');document.getElementById('dzKart').scrollIntoView({block:'center'})">Düzeltmeye git</button></div>
   <!-- BOSTANLAR DROPDOWN -->
@@ -410,7 +419,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   </div>
 
   <!-- İŞ TAKVİMİ -->
-  <div class="as" style="margin-bottom:13px;border-color:rgba(143,184,122,.3);background:linear-gradient(135deg,rgba(143,184,122,.03),transparent)">
+  <div class="as" id="isTakvimi" style="scroll-margin-top:170px;margin-bottom:13px;border-color:rgba(143,184,122,.3);background:linear-gradient(135deg,rgba(143,184,122,.03),transparent)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
       <div>
         <h3 style="color:var(--accb)">📅 İş Takvimi</h3>
@@ -419,11 +428,13 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
         <!-- Renk Lejantı -->
         <div style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--txtm);flex-wrap:wrap">
-          <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#4caf50;display:inline-block"></span>Genel</span>
-          <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#2196f3;display:inline-block"></span>Toplantı</span>
+          <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#ffd600;display:inline-block"></span>Görev</span>
+          <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#2196f3;display:inline-block"></span>Hatırlatma</span>
+          <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#4caf50;display:inline-block"></span>Eğitim</span>
+          <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#f06292;display:inline-block"></span>Toplantı</span>
           <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#ff9800;display:inline-block"></span>Etkinlik</span>
           <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#00bcd4;display:inline-block"></span>İzin</span>
-          <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#ffd600;display:inline-block"></span>Eğitim</span>
+          <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#b0bec5;display:inline-block"></span>Genel</span>
           <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:10px;height:10px;border-radius:50%;background:#9c27b0;display:inline-block"></span>Excel/Word</span>
         </div>
         <input type="file" id="takExcelFile" accept=".xlsx,.xls,.csv,.docx,.doc" style="display:none" onchange="takDosyaImport(event)">
@@ -451,12 +462,13 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
         <div class="fld" style="margin-bottom:10px"><label>Başlık / Personel <span class="req">*</span></label><input type="text" id="takEvBaslik" placeholder="örn. Ahmet Yılmaz İzni" style="background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);padding:8px 10px;font-size:13px;width:100%"></div>
         <div class="fld" style="margin-bottom:10px"><label>Tür</label>
           <select id="takEvTur" style="background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);padding:8px 10px;font-size:13px;width:100%">
+            <option value="gorev">✅ Görev</option>
+            <option value="hatirlatma">⏰ Hatırlatma</option>
+            <option value="egitim">📚 Eğitim</option>
             <option value="manuel">📋 Genel</option>
             <option value="toplanti">🤝 Toplantı</option>
-            <option value="egitim">📚 Eğitim</option>
             <option value="etkinlik">🎉 Etkinlik</option>
             <option value="izin">🏖 Personel İzni</option>
-            <option value="hatirlatma">⏰ Hatırlatma</option>
           </select>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
@@ -4212,7 +4224,7 @@ let takEtkinlikler=[];
 let _takYil=new Date().getFullYear(), _takAy=new Date().getMonth();
 let _takSeciliGun=null, _takEditId=null;
 
-const TAK_RENK={manuel:'#4caf50',toplanti:'#2196f3',egitim:'#ffd600',etkinlik:'#ff9800',hatirlatma:'#f44336',izin:'#00bcd4',excel:'#9c27b0'};
+const TAK_RENK={gorev:'#ffd600',manuel:'#b0bec5',toplanti:'#f06292',egitim:'#4caf50',etkinlik:'#ff9800',hatirlatma:'#2196f3',izin:'#00bcd4',excel:'#9c27b0'};
 
 // TÜRKİYE RESMİ VE DİNİ TATİLLERİ
 const TR_TATIL = {
@@ -4355,7 +4367,7 @@ function renderTakvim(){
               line-height:1.3;max-height:22px;word-break:break-all;
               opacity:${basGun?1:0.8}"
               title="${ev.baslik||''}${aralikMi?' ('+ev.tarih+' → '+ev.bitisTarih+')':''}${ev.saat?' | '+ev.saat:''}">
-              ${ev.tur==='izin'?'🏖':ev.tur==='toplanti'?'🤝':ev.tur==='egitim'?'📚':ev.tur==='etkinlik'?'🎉':ev.tur==='hatirlatma'?'⏰':''}${ev.saat&&basGun?ev.saat+' ':''}${kisaBaslik}</div>`;
+              ${ev.tur==='izin'?'🏖':ev.tur==='toplanti'?'🤝':ev.tur==='egitim'?'📚':ev.tur==='etkinlik'?'🎉':ev.tur==='hatirlatma'?'⏰':ev.tur==='gorev'?'✅':''}${ev.saat&&basGun?ev.saat+' ':''}${kisaBaslik}</div>`;
             kalanSlot--;
           });
           // Kalan slotlara gündem öğelerini ekle
@@ -4383,6 +4395,7 @@ function renderTakvim(){
   }
   html+=`</div>`;
   el.innerHTML=html;
+  try{anaDugmeler();}catch(ex){}
 }
 
 function takGunTikla(tarih){
@@ -4391,7 +4404,7 @@ function takGunTikla(tarih){
   const ayAdlari=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   document.getElementById('takModalBaslik').textContent=`${parseInt(d)} ${ayAdlari[parseInt(m)-1]} ${y} — Etkinlik Ekle`;
   document.getElementById('takEvBaslik').value='';
-  document.getElementById('takEvTur').value='manuel';
+  document.getElementById('takEvTur').value='gorev';
   document.getElementById('takEvBasTarih').value=tarih;
   document.getElementById('takEvBitisTarih').value='';
   document.getElementById('takEvSaat').value='';
@@ -4475,6 +4488,7 @@ function takTurBelirle(tur){
   if(t.includes('eğitim')||t.includes('egitim')||t.includes('kurs')||t.includes('ders'))return'egitim';
   if(t.includes('izin')||t.includes('tatil'))return'izin';
   if(t.includes('etkinlik')||t.includes('kutlama')||t.includes('tören'))return'etkinlik';
+  if(t.includes('görev')||t.includes('gorev'))return'gorev';
   if(t.includes('hatır')||t.includes('alarm'))return'hatirlatma';
   return'excel';
 }
@@ -4733,6 +4747,7 @@ function takExcelSablon(){
 }
 
 function renderGundemList(){
+  setTimeout(()=>{try{anaDugmeler();}catch(ex){}},0);
   const el=document.getElementById('gundemList');if(!el)return;
   const bekleyenler=gundemler.filter(g=>g.durum!=='yapildi').sort((a,b)=>b.tarih.localeCompare(a.tarih));
   if(!bekleyenler.length){el.innerHTML='<p style="font-size:13px;color:var(--txtd);padding:6px 0">Bekleyen gündem yok. 🎉</p>';}
@@ -7258,10 +7273,42 @@ function mhYerlestirKaydet(){
 }
 // ── KRİTİK STOK ──
 const mhKritikler=()=>[...mhToplam().values()].filter(o=>!o.k.arsiv).flatMap(o=>mhAzlar(o).map(a=>({o,k:o.k,...a}))).sort((a,b)=>a.var/a.n-b.var/b.n||mhAdSira(a,b));
-function mhDugme(){
-  const b=mhEl('stokDugme');if(!b)return;const n=new Set(mhKritikler().map(x=>x.k.id)).size;
-  b.classList.toggle('kritik',n>0);b.textContent=n?`⚠ Stok ${n}`:'📦 Stok';b.setAttribute('aria-label',n?`${n} malzeme kritik stokta, listeyi aç`:'Stok durumunu aç');
+function mhKritikIds(){return new Set(mhKritikler().map(x=>x.k.id)).size;}
+// ── ANA EKRAN DÜĞMELERİ: stok kırmızı, görev sarı, hatırlatma mavi, eğitim yeşil ──
+// Görülmemiş bir şey varken yanıp söner; dokunulup bakılınca rengi sabit kalır.
+// Uygulama her açıldığında (ya da 30 dk sonra dönüldüğünde) ve yeni kayıt geldiğinde yeniden yanıp söner.
+const ANA_TUR={gorev:['gorev','manuel','toplanti','etkinlik','excel'],hatir:['hatirlatma'],egitim:['egitim']};
+const ANA_AD={stok:['stokDugme','⚠','📦','Stok'],gorev:['gorevDugme','✅','✅','Görev'],hatir:['hatirDugme','⏰','⏰','Hatırlatma'],egitim:['egitimDugme','📚','📚','Eğitim']};
+const anaGor={stok:new Set(),gorev:new Set(),hatir:new Set(),egitim:new Set()};
+let anaSon=(()=>{let o={};try{o=JSON.parse(localStorage.getItem('kbys_ana_son')||'{}')||{};}catch(ex){}const a=new Date().toISOString();Object.keys(ANA_TUR).forEach(k=>{if(!o[k])o[k]=a;});try{localStorage.setItem('kbys_ana_son',JSON.stringify(o));}catch(ex){}return o;})();
+const anaGunEk=n=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
+function anaTakvim(tip){ // önümüzdeki 7 gün + son bakıştan beri eklenen ileri tarihliler; görevde bitmemiş gündemler de
+  const b=mhBugun(),s=anaGunEk(7),l=(takEtkinlikler||[]).filter(ev=>ev&&ev.tarih&&ANA_TUR[tip].includes(ev.tur||'manuel')&&(ev.bitisTarih||ev.tarih)>=b).map(ev=>({id:ev.id,ad:ev.baslik||'',tarih:ev.tarih,bitis:ev.bitisTarih||'',saat:ev.saat||'',not:ev.not||'',tur:ev.tur||'manuel',yeni:(ev.ts||'')>anaSon[tip]}));
+  if(tip==='gorev')(gundemler||[]).forEach(g=>{if(g&&g.durum!=='yapildi'&&g.tarih&&(g.tarih<=s||(g.ts||'')>anaSon[tip]))l.push({id:g.id,ad:g.metin||'',tarih:g.tarih,bitis:'',saat:'',not:g.bostan||'',tur:'gundem',gecik:g.tarih<b});});
+  l.sort((x,y)=>(x.tarih+x.saat).localeCompare(y.tarih+y.saat));
+  return{l:l.filter(x=>x.tur==='gundem'||x.tarih<=s||x.yeni),ileri:l.find(x=>x.tur!=='gundem'&&x.tarih>s&&!x.yeni)};
 }
+const anaAnahtar=tip=>tip==='stok'?mhKritikler().map(x=>[x.k.id,x.d,x.var].join('|')):anaTakvim(tip).l.map(x=>x.id+'|'+x.tarih+'|'+x.saat);
+function anaDugmeler(){
+  Object.entries(ANA_AD).forEach(([t,[id,sm,s0,ad]])=>{const b=document.getElementById(id);if(!b)return;const k=anaAnahtar(t),n=t==='stok'?mhKritikIds():k.length,y=k.some(x=>!anaGor[t].has(x));
+    b.classList.toggle('var',n>0);b.classList.toggle('yeni',n>0&&y);b.innerHTML=`<span>${n?sm+' '+n:s0}</span><span>${ad}</span>`;b.setAttribute('aria-label',n?`${ad}: ${n} kayıt${y?', bakılmadı':''}. Listeyi aç`:`${ad}: kayıt yok. Aç`);});
+}
+const mhDugme=anaDugmeler;
+function anaAc(t){
+  anaAnahtar(t).forEach(x=>anaGor[t].add(x));
+  if(t==='stok')mhKritikListe();else{anaTakvimListe(t);try{/* yalnız sonraki açılış için; bu oturumda yeni eklenen listede kalır */const o=JSON.parse(localStorage.getItem('kbys_ana_son')||'{}');o[t]=new Date().toISOString();localStorage.setItem('kbys_ana_son',JSON.stringify(o));}catch(ex){}}
+  anaDugmeler();
+}
+function anaTakvimListe(t){
+  mhF=null;const{l,ileri}=anaTakvim(t),b=mhBugun(),y=anaGunEk(1),B={gorev:['Görevler','görev','Görev ekle'],hatir:['Hatırlatmalar','hatırlatma','Hatırlatma ekle'],egitim:['Eğitimler','eğitim','Eğitim ekle']}[t];
+  const gun=x=>x.gecik?`Gecikti · ${fmtD(x.tarih)}`:x.tarih<=b&&(x.bitis||x.tarih)>=b?'Bugün':x.tarih===y?'Yarın':fmtD(x.tarih);
+  const sat=x=>`<button type="button" class="tk-sat" ${x.tur==='gundem'?'data-gdac':'data-tkac'}="${e(x.id)}"><i style="background:${x.tur==='gundem'?'#ffd600':TAK_RENK[x.tur]||'#b0bec5'}"></i><span style="min-width:0"><b>${e(x.ad)}</b><small class="dim">${e([x.tur==='gundem'?'Gündem':x.tur!=='gorev'&&t==='gorev'?{manuel:'Genel',toplanti:'Toplantı',etkinlik:'Etkinlik',excel:'Excel/Word'}[x.tur]:'',x.not].filter(Boolean).join(' · '))}</small></span><span style="text-align:right;font-size:12.5px;color:${x.gecik?'#e59a8c':gun(x)==='Bugün'?'var(--accb)':'var(--txtm)'}"><b>${gun(x)}</b>${x.saat?e(x.saat):''}${x.yeni?'<br>yeni':''}</span></button>`;
+  mhPencere(`<h2 id="mhDlgB">${B[0]}</h2><p class="dim" style="font-size:13px">${l.length?'Önümüzdeki 7 gün ve yeni eklenenler. Açmak için dokunun.':`Önümüzdeki 7 günde ${B[1]} yok.`}</p>
+    <div style="margin-top:8px">${l.map(sat).join('')}</div>${ileri?`<h4 style="margin:16px 0 2px">Sıradaki</h4>${sat(ileri)}`:''}
+    <button type="button" class="btn btnp mh-son" style="margin-top:18px" data-tkgit="${e((l.find(x=>!x.gecik)||ileri||{tarih:b}).tarih)}">Takvime git</button>
+    <button type="button" class="btn mh-son" style="margin-top:8px" data-tkekle="${{gorev:'gorev',hatir:'hatirlatma',egitim:'egitim'}[t]}">＋ ${B[2]}</button>`);
+}
+let anaGizli=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){anaGizli=Date.now();return;}if(anaGizli&&Date.now()-anaGizli>18e5)Object.values(anaGor).forEach(x=>x.clear());try{anaDugmeler();}catch(ex){}});
 function mhKritikListe(){
   mhF=null;const l=mhKritikler(),T=[...mhToplam().values()].filter(o=>!o.k.arsiv).sort(mhAdSira),bit=T.filter(o=>o.girildi&&o.stok<=0&&!l.some(x=>x.k.id===o.k.id)),say=T.filter(o=>Object.values(o.k.min||{}).some(n=>n>0)).length;
   const sat=(ad,alt,n,br,renk)=>`<div class="mh-dt" style="align-items:center"><span style="min-width:0;overflow-wrap:anywhere"><b>${e(ad)}</b><br><small class="dim">${e(alt)}</small></span><span style="text-align:right;flex:none;color:${renk}"><b style="font-size:20px">${mhSayi(n)}</b> <small>${e(br)}</small></span></div>`;
@@ -7303,6 +7350,10 @@ document.getElementById('mhDlg').addEventListener('click',ev=>{if(ev.target===ev
 ['panel-malzeme','mhDlg'].forEach(i=>document.getElementById(i).addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.kapa)return mhKapa();
+  if(d.tkac){mhKapa();return takEvDuzenle(d.tkac);}
+  if(d.gdac){mhKapa();return gundemDuzenle(d.gdac);}
+  if(d.tkekle){mhKapa();takGunTikla(mhBugun());document.getElementById('takEvTur').value=d.tkekle;return;}
+  if(d.tkgit){mhKapa();_takYil=+d.tkgit.slice(0,4);_takAy=+d.tkgit.slice(5,7)-1;renderTakvim();document.getElementById('isTakvimi').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(d.stoga){mhKapa();mhSuz=d.stoga==='az'?'az':'tum';mhDepo='tum';switchTab('malzeme');switchMTab('ozet');window.scrollTo(0,0);return;}
   if(d.oneri){document.querySelectorAll('#mhForm [data-kr]').forEach(x=>{const n=+x.dataset.on;if(n&&!mhOku(x.value)){x.value=mhSayi(n);mhKrTut(x);}});return;}
   if(d.yerles){const o=mhToplam().get(d.id);if(o&&o.d['']>0)mhYaz({tur:'aktar',kalemId:o.k.id,ad:o.k.ad,birim:o.k.birim,miktar:o.d[''],hedef:d.d,tarih:mhBugun(),not:'Depoya yerleştirildi'});mhEl('mfHata').textContent='';return mhBilgi();}
