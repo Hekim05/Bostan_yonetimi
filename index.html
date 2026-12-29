@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kent Bostanları Yönetim Sistemi</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d1410">
+<meta name="theme-color" content="#081224">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,23 +22,23 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <style>
 :root{
-  --bg:#0d1410;--bg2:#131c17;--surf:#19241e;--surf2:#1f2d24;
-  --brd:#2a3a30;--brdl:#3a4d40;
-  --txt:#e8efe6;--txtm:#95a597;--txtd:#6b7a6e;
-  --acc:#8fb87a;--accb:#a3c585;--accd:#5a7a4d;
-  --warn:#d4a76a;--err:#c87060;--info:#7aa3c5;
+  --bg:#081224;--bg2:#0c1a33;--surf:#112342;--surf2:#172c50;
+  --brd:#223c66;--brdl:#345785;
+  --txt:#e6eef7;--txtm:#9db2cb;--txtd:#7f97b6;
+  --acc:#35c3c9;--accb:#62dede;--accd:#1c7f8d;
+  --warn:#d4a76a;--err:#c87060;--info:#8fb0ff;
   --sh:0 4px 16px rgba(0,0,0,.3);--shl:0 12px 40px rgba(0,0,0,.4);
   --r:6px;--rl:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
-body{background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(143,184,122,.08),transparent),radial-gradient(ellipse 60% 40% at 100% 100%,rgba(122,163,197,.04),transparent);background-attachment:fixed}
+body{background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(53,195,201,.08),transparent),radial-gradient(ellipse 60% 40% at 100% 100%,rgba(143,176,255,.04),transparent);background-attachment:fixed}
 h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em}
 /* header */
-.hdr{border-bottom:1px solid var(--brd);background:linear-gradient(to bottom,rgba(25,36,30,.6),transparent);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100}
+.hdr{border-bottom:1px solid var(--brd);background:linear-gradient(to bottom,rgba(17,35,66,.6),transparent);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100}
 .hdr-in{max-width:1700px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:11px}
-.brand-mk{width:34px;height:34px;border:1px solid var(--brdl);border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(143,184,122,.15),transparent);color:var(--accb);font-family:'Fraunces',serif;font-size:17px;font-weight:600}
+.brand-mk{width:34px;height:34px;border:1px solid var(--brdl);border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(53,195,201,.15),transparent);color:var(--accb);font-family:'Fraunces',serif;font-size:17px;font-weight:600}
 .brand-t .title{font-family:'Fraunces',serif;font-size:16px;font-weight:500}
 .brand-t .sub{font-size:10px;color:var(--txtd);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
 .hdr-r{display:flex;align-items:center;gap:18px}
@@ -49,7 +49,7 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:
 .spill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;background:var(--bg2);border:1px solid var(--brd);border-radius:999px;font-size:11px;color:var(--txtm);cursor:pointer;transition:all .15s}
 .spill:hover{border-color:var(--accd)}
 .spill .dot{width:7px;height:7px;border-radius:50%;background:var(--txtd)}
-.spill.conn{color:var(--accb);border-color:var(--accd)}.spill.conn .dot{background:var(--accb);box-shadow:0 0 7px rgba(143,184,122,.5)}
+.spill.conn{color:var(--accb);border-color:var(--accd)}.spill.conn .dot{background:var(--accb);box-shadow:0 0 7px rgba(53,195,201,.5)}
 .spill.sync .dot{background:var(--info);animation:pulse 1s infinite}
 .spill.errd .dot{background:var(--err)}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
@@ -58,7 +58,7 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:
 .tab{background:none;border:none;color:var(--txtm);padding:11px 17px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:7px}
 .tab:hover{color:var(--txt)}.tab.active{color:var(--accb);border-bottom-color:var(--acc)}
 .tbadge{background:var(--surf2);color:var(--txtm);border-radius:10px;padding:2px 7px;font-size:11px;font-weight:600}
-.tab.active .tbadge{background:rgba(143,184,122,.15);color:var(--accb)}
+.tab.active .tbadge{background:rgba(53,195,201,.15);color:var(--accb)}
 /* main */
 .main{max-width:1700px;margin:0 auto;padding:22px}
 .panel{display:none}.panel.active{display:block}
@@ -69,7 +69,7 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:var(--r);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;border:1px solid var(--brdl);background:var(--surf);color:var(--txt);white-space:nowrap}
 .btn:hover{background:var(--surf2);border-color:var(--accd)}
-.btnp{background:var(--acc);color:#0d1410;border-color:var(--acc);font-weight:600}.btnp:hover{background:var(--accb);border-color:var(--accb)}
+.btnp{background:var(--acc);color:#081224;border-color:var(--acc);font-weight:600}.btnp:hover{background:var(--accb);border-color:var(--accb)}
 .btnd{border-color:rgba(200,112,96,.3);color:var(--err)}.btnd:hover{background:rgba(200,112,96,.1);border-color:var(--err)}
 .btns{padding:5px 9px;font-size:12px}
 /* stats */
@@ -89,7 +89,7 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:
 .fld label{font-size:11px;color:var(--txtm);font-weight:500}
 .fld label .req{color:var(--err)}
 input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],select,textarea{background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);padding:8px 10px;font-family:inherit;font-size:13px;transition:all .15s;width:100%}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);background:var(--surf);box-shadow:0 0 0 3px rgba(143,184,122,.1)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);background:var(--surf);box-shadow:0 0 0 3px rgba(53,195,201,.1)}
 textarea{min-height:62px;resize:vertical}
 .cbf{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);cursor:pointer;transition:all .15s}
 .cbf:hover{border-color:var(--accd)}
@@ -117,15 +117,15 @@ thead th:hover{color:var(--txt)}thead th.sorted{color:var(--accb)}
 tbody td{padding:9px 11px;border-bottom:1px solid var(--brd);color:var(--txt);vertical-align:middle}
 tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:500}
-.badge.mut{background:rgba(143,184,122,.15);color:var(--accb)}
-.badge.ata{background:rgba(122,163,197,.15);color:var(--info)}
-.badge.ok{background:rgba(143,184,122,.15);color:var(--accb)}
+.badge.mut{background:rgba(53,195,201,.15);color:var(--accb)}
+.badge.ata{background:rgba(143,176,255,.15);color:var(--info)}
+.badge.ok{background:rgba(53,195,201,.15);color:var(--accb)}
 .badge.off{background:var(--surf2);color:var(--txtm)}
 .badge.wr{background:rgba(212,167,106,.15);color:var(--warn)}
 .badge.er{background:rgba(200,112,96,.15);color:var(--err)}
 .badge.pu{background:rgba(160,122,197,.15);color:#c5a3e8}
 .badge.kd{background:rgba(197,163,232,.12);color:#d4b8f0}
-.badge.ek{background:rgba(122,163,197,.12);color:var(--info)}
+.badge.ek{background:rgba(143,176,255,.12);color:var(--info)}
 .ra{display:flex;gap:3px;justify-content:flex-end}
 .ib{background:none;border:1px solid transparent;color:var(--txtm);cursor:pointer;padding:4px 6px;border-radius:4px;font-size:12px;transition:all .15s}
 .ib:hover{background:var(--surf2);color:var(--txt);border-color:var(--brd)}
@@ -155,7 +155,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .as h3{font-family:'Fraunces',serif;font-size:16px;margin-bottom:5px}
 .as .dsc{color:var(--txtm);font-size:13px;margin-bottom:13px}
 .csc{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;padding:13px;background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);margin-bottom:13px}
-.csc.conn .csi{background:rgba(143,184,122,.15);color:var(--accb)}
+.csc.conn .csi{background:rgba(53,195,201,.15);color:var(--accb)}
 .csi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surf2);color:var(--txtm);font-size:19px}
 .ci strong{font-size:14px}.ci span{font-size:12px;color:var(--txtm)}
 .cinst{background:var(--bg2);border:1px dashed var(--brdl);border-radius:var(--r);padding:13px;font-size:13px;color:var(--txtm);line-height:1.7}
@@ -175,9 +175,9 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .hrt-bar{grid-column:1/-1;height:5px;border-radius:3px;background:var(--accd)}
 .hrt-ozet{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0;font-size:13px;color:var(--txtm)}
 .hrt-ozet b{color:var(--accb);font-size:16px;margin-right:3px}
-.hrt-lej{position:absolute;left:10px;bottom:26px;z-index:1200;background:rgba(255,255,255,.93);color:#1d2a20;border-radius:6px;padding:7px 9px;font-size:11px;line-height:1.6;pointer-events:none}
+.hrt-lej{position:absolute;left:10px;bottom:26px;z-index:1200;background:rgba(255,255,255,.93);color:#172c50;border-radius:6px;padding:7px 9px;font-size:11px;line-height:1.6;pointer-events:none}
 .hrt-lej i{display:inline-block;width:13px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
-.hrt-say{display:grid;place-items:center;background:#fff;color:#12331a;border:2px solid #1f6b34;border-radius:50%;font:700 12px Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.hrt-say{display:grid;place-items:center;background:#fff;color:#0b2a5b;border:2px solid #0f62a0;border-radius:50%;font:700 12px Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .hrt-alt{margin-top:14px;background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:14px}
 .hrt-es{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--brd)}
 .hrt-es input{width:100%;min-height:40px;padding:6px 10px;background:var(--bg2);color:var(--txt);border:1px solid var(--brdl);border-radius:var(--r);font:inherit}
@@ -191,7 +191,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .mh-iki{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start}
 .mh-mod{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
 .mh-mod button{min-height:52px;border:1px solid var(--brdl);border-radius:var(--r);background:var(--bg2);color:var(--txtm);font:600 12.5px Inter,sans-serif;cursor:pointer;padding:4px 2px}
-.mh-mod button.sec{background:var(--acc);border-color:var(--acc);color:#0d1410}
+.mh-mod button.sec{background:var(--acc);border-color:var(--acc);color:#081224}
 #mhForm input,#mhForm select,#panel-malzeme input[type=search]{min-height:44px;font-size:16px}
 #panel-malzeme input[type=search]{padding:8px 12px;background:var(--bg2);color:var(--txt);border:1px solid var(--brdl);border-radius:var(--r)}
 .mh-cipler{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -211,15 +211,15 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .mh-kal{display:grid;grid-template-columns:minmax(0,1fr) 100px auto auto;gap:6px;padding:7px 0;border-bottom:1px solid var(--brd)}.mh-kal.ip input,.mh-kal.ip select{opacity:.45}
 .mh-kal input,.mh-kal select{min-height:40px;min-width:0;padding:6px 9px;background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);font:inherit}
 .mh-sat button:hover,.mh-gec button:hover,.mh-kal button:hover,.mh-cip:hover{border-color:var(--acc)}
-#hrtTur{position:absolute;top:0;left:0;right:0;height:68vh;min-height:380px;z-index:1100;background:#0f1a14;overflow:hidden}
+#hrtTur{position:absolute;top:0;left:0;right:0;height:68vh;min-height:380px;z-index:1100;background:#0a1830;overflow:hidden}
 #hrtSahne{width:100%;height:100%;touch-action:none}
-.hrt-turalt{position:absolute;right:10px;bottom:28px;display:flex;gap:7px}.hrt-turalt button{min-height:40px;padding:0 13px;border:1px solid rgba(255,255,255,.25);border-radius:7px;background:rgba(13,26,19,.82);color:#eef5ea;font:600 12.5px Inter,sans-serif;cursor:pointer}
-#hrtTurNot{position:absolute;left:12px;top:58px;right:12px;color:#b9c8ba;font-size:11px;pointer-events:none}
-.hrt-atif{position:absolute;right:8px;bottom:5px;color:#9fb0a1;font-size:10.5px;background:rgba(13,26,19,.7);padding:1px 6px;border-radius:4px}.hrt-atif a{color:#c4d6c4}
+.hrt-turalt{position:absolute;right:10px;bottom:28px;display:flex;gap:7px}.hrt-turalt button{min-height:40px;padding:0 13px;border:1px solid rgba(255,255,255,.25);border-radius:7px;background:rgba(8,18,36,.82);color:#e8f1fa;font:600 12.5px Inter,sans-serif;cursor:pointer}
+#hrtTurNot{position:absolute;left:12px;top:58px;right:12px;color:#b3c5da;font-size:11px;pointer-events:none}
+.hrt-atif{position:absolute;right:8px;bottom:5px;color:#9fb0a1;font-size:10.5px;background:rgba(8,18,36,.7);padding:1px 6px;border-radius:4px}.hrt-atif a{color:#c4d6c4}
 #hrtGor{position:absolute;top:10px;right:10px;z-index:1200;display:flex;border-radius:7px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.4)}
-#hrtGor button{min-height:40px;padding:0 13px;border:none;background:#fff;color:#1d2a20;font:600 12.5px Inter,sans-serif;cursor:pointer}#hrtGor button.sec{background:#1f6b34;color:#fff}
+#hrtGor button{min-height:40px;padding:0 13px;border:none;background:#fff;color:#172c50;font:600 12.5px Inter,sans-serif;cursor:pointer}#hrtGor button.sec{background:#0f62a0;color:#fff}
 .hrt-kol{pointer-events:none!important}.hrt-kol svg *,.hrt-et{pointer-events:auto;cursor:pointer}.hrt-kol svg{display:block;overflow:visible}
-.hrt-et{position:absolute;top:0;height:18px;line-height:17px;text-align:center;border-radius:9px;background:#fff;border:1.5px solid #1f6b34;color:#12331a;font:700 11.5px/15px Inter,sans-serif;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.hrt-et{position:absolute;top:0;height:18px;line-height:17px;text-align:center;border-radius:9px;background:#fff;border:1.5px solid #0f62a0;color:#0b2a5b;font:700 11.5px/15px Inter,sans-serif;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .hrt-buyu .hrt-gov{animation:hrtBuyu .6s ease-out}@keyframes hrtBuyu{from{transform:scaleY(.02)}}
 @media(prefers-reduced-motion:reduce){.hrt-buyu .hrt-gov{animation:none}}
 .hrt-ilce{display:flex;gap:6px;align-items:center;justify-content:center;background:#fff4dc;color:#5b3200;border:2px dashed #b45309;border-radius:7px;font:700 11.5px Inter,sans-serif;white-space:nowrap;height:26px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -248,7 +248,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .mh-dlg h2{font-size:20px;margin:0 44px 2px 0;overflow-wrap:anywhere}.mh-kpt{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--txtm);font-size:20px;cursor:pointer}
 .mh-al{margin:14px 0 0;border:0;min-width:0}.mh-al legend,.mh-al>label{display:block;font-size:12.5px;font-weight:600;color:var(--txtm);margin-bottom:6px;padding:0}
 .mh-dlg input[type=text],.mh-dlg input[type=date],.mh-dlg select{width:100%;min-height:46px;font-size:16px;padding:8px 12px;background:var(--bg2);color:var(--txt);border:1px solid var(--brdl);border-radius:var(--r)}
-.mh-rdl{display:flex;flex-wrap:wrap;gap:6px}.mh-rd{position:relative;cursor:pointer}.mh-rd input{position:absolute;opacity:0;inset:0;pointer-events:none}.mh-rd span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--brdl);border-radius:22px;background:var(--bg2);font-weight:600;font-size:13.5px}.mh-rd input:checked+span{background:var(--acc);border-color:var(--acc);color:#0d1410}.mh-rd input:focus-visible+span{outline:2px solid var(--accb);outline-offset:2px}
+.mh-rdl{display:flex;flex-wrap:wrap;gap:6px}.mh-rd{position:relative;cursor:pointer}.mh-rd input{position:absolute;opacity:0;inset:0;pointer-events:none}.mh-rd span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--brdl);border-radius:22px;background:var(--bg2);font-weight:600;font-size:13.5px}.mh-rd input:checked+span{background:var(--acc);border-color:var(--acc);color:#081224}.mh-rd input:focus-visible+span{outline:2px solid var(--accb);outline-offset:2px}
 .mh-hata{color:#f0a698;font-size:13px;margin-top:10px;min-height:18px}.mh-hata button{margin-top:6px}
 .mh-son{width:100%;justify-content:center;min-height:50px;font-size:15px;margin-top:10px}
 .mh-izg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.mh-izg button{min-height:48px;border:1px solid var(--brdl);border-radius:var(--r);background:var(--bg2);color:var(--txt);font:600 12.5px Inter,sans-serif;cursor:pointer}
@@ -387,19 +387,19 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   </div>
   <button type="button" id="arSerit" class="ar-serit" style="display:none" onclick="arAc('eski')"></button>
   <!-- BOSTAN GÜNDEMİ -->
-  <div class="as" style="margin-bottom:13px;border-color:rgba(122,163,197,.35)">
+  <div class="as" style="margin-bottom:13px;border-color:rgba(143,176,255,.35)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
       <div>
         <h3 style="color:var(--info)">📋 Bostan Gündemi</h3>
         <p class="dsc" style="margin:0">Bekleyen ve tamamlanan gündemler</p>
       </div>
       <div style="display:flex;gap:7px;flex-wrap:wrap">
-        <button class="btn btns" onclick="openGundemGecmis()" style="border-color:rgba(122,163,197,.4);color:var(--info)">📂 Tüm Geçmiş</button>
+        <button class="btn btns" onclick="openGundemGecmis()" style="border-color:rgba(143,176,255,.4);color:var(--info)">📂 Tüm Geçmiş</button>
         <button class="btn btns btnp" onclick="openGundemEkle()">＋ Gündem Ekle</button>
       </div>
     </div>
     <!-- BEKÇİ KÖPRÜSÜ -->
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:8px 10px;background:rgba(122,163,197,.08);border-radius:8px;border:1px dashed rgba(122,163,197,.3)">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:8px 10px;background:rgba(143,176,255,.08);border-radius:8px;border:1px dashed rgba(143,176,255,.3)">
       <span style="font-size:12px;color:var(--txtd);align-self:center">🔗 Bekçi Köprüsü:</span>
       <button class="btn btns" onclick="bekciSyncCloud()" style="font-size:11px;padding:4px 10px;border-color:rgba(33,150,243,.4);color:#2196f3" title="Firebase üzerinden iki yönlü senkronizasyon">☁ Bulut Eşitle</button>
       <button class="btn btns" onclick="bekciGonder()" style="font-size:11px;padding:4px 10px;border-color:rgba(255,152,0,.3);color:rgba(255,152,0,.7)" title="Gündemleri Bekçi formatında dosya olarak dışa aktar">⇩ Dosya</button>
@@ -414,9 +414,9 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       </div>
       <!-- SAĞ: Tamamlananlar -->
       <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid rgba(143,184,122,.3)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid rgba(53,195,201,.3)">
           <span style="font-size:12px;font-weight:700;color:var(--accb)">✅ Tamamlananlar</span>
-          <button class="btn btns" onclick="printTamamlananGundem()" style="font-size:10px;padding:3px 8px;border-color:rgba(143,184,122,.4);color:var(--accb)">⎙ Yazdır</button>
+          <button class="btn btns" onclick="printTamamlananGundem()" style="font-size:10px;padding:3px 8px;border-color:rgba(53,195,201,.4);color:var(--accb)">⎙ Yazdır</button>
         </div>
         <div id="gundemTamamList"></div>
       </div>
@@ -424,7 +424,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   </div>
 
   <!-- İŞ TAKVİMİ -->
-  <div class="as" id="isTakvimi" style="scroll-margin-top:170px;margin-bottom:13px;border-color:rgba(143,184,122,.3);background:linear-gradient(135deg,rgba(143,184,122,.03),transparent)">
+  <div class="as" id="isTakvimi" style="scroll-margin-top:170px;margin-bottom:13px;border-color:rgba(53,195,201,.3);background:linear-gradient(135deg,rgba(53,195,201,.03),transparent)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
       <div>
         <h3 style="color:var(--accb)">📅 İş Takvimi</h3>
@@ -741,7 +741,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
         <span style="font-family:'Fraunces',serif;font-size:17px;color:var(--accb)">⚘ Mutlukent Bostanı</span>
         <span class="tbadge" id="badgePMut">0</span>
         <div style="display:flex;gap:6px;margin-left:auto">
-          <button class="btn btns" onclick="printParcelList('Mutlukent')" style="color:var(--accb);border-color:rgba(143,184,122,.4)">⎙ Yazdır</button>
+          <button class="btn btns" onclick="printParcelList('Mutlukent')" style="color:var(--accb);border-color:rgba(53,195,201,.4)">⎙ Yazdır</button>
           <button class="btn btns" onclick="exportCSVParcel('Mutlukent')">↓ CSV</button>
         </div>
       </div>
@@ -752,7 +752,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
         <span style="font-family:'Fraunces',serif;font-size:17px;color:var(--info)">⚘ Ata Bostanı</span>
         <span class="tbadge" id="badgePAta">0</span>
         <div style="display:flex;gap:6px;margin-left:auto">
-          <button class="btn btns" onclick="printParcelList('Ata')" style="color:var(--info);border-color:rgba(122,163,197,.4)">⎙ Yazdır</button>
+          <button class="btn btns" onclick="printParcelList('Ata')" style="color:var(--info);border-color:rgba(143,176,255,.4)">⎙ Yazdır</button>
           <button class="btn btns" onclick="exportCSVParcel('Ata')">↓ CSV</button>
         </div>
       </div>
@@ -788,14 +788,15 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       <span style="font-family:'Fraunces',serif;font-size:19px;color:var(--warn)">⚘ Parsel Verilenler</span>
       <span class="tbadge" id="badgeVerilen" style="background:rgba(212,167,106,.15);color:var(--warn)">0</span>
       <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btns" onclick="printVerilenList('Mutlukent')" style="color:var(--accb);border-color:rgba(143,184,122,.4)">⎙ Mutlukent</button>
-        <button class="btn btns" onclick="printVerilenList('Ata')" style="color:var(--info);border-color:rgba(122,163,197,.4)">⎙ Ata</button>
+        <button class="btn btns" onclick="printVerilenList('Mutlukent')" style="color:var(--accb);border-color:rgba(53,195,201,.4)">⎙ Mutlukent</button>
+        <button class="btn btns" onclick="printVerilenList('Ata')" style="color:var(--info);border-color:rgba(143,176,255,.4)">⎙ Ata</button>
         <button class="btn btns" onclick="printVerilenList('')">⎙ Tümü</button>
         <button class="btn btns" onclick="exportCSVVerilen()">↓ CSV</button>
       </div>
     </div>
     <!-- Arama + Filtre -->
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+      <select id="verilenYil" aria-label="Yıl" onchange="vYilSec=+this.value;renderVerilen()" style="background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);padding:7px 10px;font-size:13px"></select>
       <input type="text" id="verilenAra" placeholder="İsim, parsel no, telefon..."
         oninput="renderVerilen()"
         style="flex:1;min-width:160px;background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);padding:7px 10px;font-size:13px">
@@ -808,7 +809,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
           <span style="font-family:'Fraunces',serif;font-size:16px;color:var(--accb)">⚘ Mutlukent Bostanı</span>
           <span class="tbadge" id="badgeVMut">0</span>
           <div style="display:flex;gap:5px;margin-left:auto">
-            <button class="btn btns" onclick="printVerilenList('Mutlukent')" style="color:var(--accb);border-color:rgba(143,184,122,.4);font-size:11px;padding:3px 8px">⎙</button>
+            <button class="btn btns" onclick="printVerilenList('Mutlukent')" style="color:var(--accb);border-color:rgba(53,195,201,.4);font-size:11px;padding:3px 8px">⎙</button>
             <button class="btn btns" onclick="exportCSVVerilenBostan('Mutlukent')" style="font-size:11px;padding:3px 8px">↓</button>
           </div>
         </div>
@@ -818,9 +819,9 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       <div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--info)">
           <span style="font-family:'Fraunces',serif;font-size:16px;color:var(--info)">⚘ Ata Bostanı</span>
-          <span class="tbadge" id="badgeVAta" style="background:rgba(122,163,197,.15);color:var(--info)">0</span>
+          <span class="tbadge" id="badgeVAta" style="background:rgba(143,176,255,.15);color:var(--info)">0</span>
           <div style="display:flex;gap:5px;margin-left:auto">
-            <button class="btn btns" onclick="printVerilenList('Ata')" style="color:var(--info);border-color:rgba(122,163,197,.4);font-size:11px;padding:3px 8px">⎙</button>
+            <button class="btn btns" onclick="printVerilenList('Ata')" style="color:var(--info);border-color:rgba(143,176,255,.4);font-size:11px;padding:3px 8px">⎙</button>
             <button class="btn btns" onclick="exportCSVVerilenBostan('Ata')" style="font-size:11px;padding:3px 8px">↓</button>
           </div>
         </div>
@@ -871,7 +872,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
     <div style="display:flex;gap:0">
       <button id="ptab_mut" onclick="switchPTab('mut')"
-        style="padding:8px 18px;border:1px solid var(--acc);border-radius:var(--r) 0 0 var(--r);background:var(--acc);color:#0d1410;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">
+        style="padding:8px 18px;border:1px solid var(--acc);border-radius:var(--r) 0 0 var(--r);background:var(--acc);color:#081224;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">
         ⚘ Mutlukent
       </button>
       <button id="ptab_ata" onclick="switchPTab('ata')"
@@ -941,7 +942,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       <span style="font-size:12px;color:var(--txtm)" id="ataDoluSay">0 / 8 dolu</span>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:12px">
-      <button class="btn" id="btnAta2D" onclick="setAtaView('2d')" aria-pressed="true" style="min-height:42px;background:var(--acc);color:#0d1410;font-weight:700">▦ Plan</button>
+      <button class="btn" id="btnAta2D" onclick="setAtaView('2d')" aria-pressed="true" style="min-height:42px;background:var(--acc);color:#081224;font-weight:700">▦ Plan</button>
       <button class="btn" id="btnAta3D" onclick="setAtaView('3d')" aria-pressed="false" style="min-height:42px">◈ Ata 3D</button>
     </div>
     <div id="ataPlan" style="overflow:auto"></div>
@@ -1010,7 +1011,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       </div>
       <div style="display:flex;align-items:center;gap:6px">
         <label style="font-size:12px;color:var(--txtm)">Yıl:</label>
-        <input type="number" id="degerYil" value="2026" min="2020" max="2035" onchange="renderDegerTablo()"
+        <input type="number" id="degerYil" min="2020" max="2035" onchange="degerYilSec(this.value)"
           style="width:70px;background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);padding:6px 10px;font-size:13px;font-family:inherit">
       </div>
       <div style="display:flex;align-items:center;gap:6px">
@@ -1064,7 +1065,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
         </div>
         <div style="display:flex;align-items:center;gap:6px">
           <label style="font-size:12px;color:var(--txtm)">Yıl:</label>
-          <input type="number" id="degerYilFS" value="2026" min="2020" max="2035" onchange="document.getElementById('degerYil').value=this.value;renderDegerTablo();renderDegerTabloFS()"
+          <input type="number" id="degerYilFS" min="2020" max="2035" onchange="degerYilSec(this.value)"
             style="width:70px;background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:var(--r);padding:6px 10px;font-size:13px;font-family:inherit">
         </div>
         <div style="display:flex;align-items:center;gap:6px">
@@ -1189,15 +1190,15 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   </details>
 
   <!-- ACİL BULUT SENKRONIZASYONU -->
-  <div class="as" style="border-color:rgba(143,184,122,.5);background:linear-gradient(135deg,rgba(143,184,122,.08),transparent)">
+  <div class="as" style="border-color:rgba(53,195,201,.5);background:linear-gradient(135deg,rgba(53,195,201,.08),transparent)">
     <h3 style="color:var(--accb)">☁ Veriyi Buluta Yükle / Çek</h3>
     <p class="dsc">Verilerinizi Firebase'e gönderin. Diğer personel dosyayı açınca güncel veriyi görür.</p>
     <div id="fbSyncDurum" style="font-size:13px;padding:8px 12px;border-radius:var(--r);background:var(--bg2);margin-bottom:12px;color:var(--txtm)">Durum: Kontrol ediliyor…</div>
     <div class="row">
-      <button class="btn btnp" onclick="fbAcilYukle()" style="background:var(--accb);border-color:var(--accb);color:#0d1410;font-weight:700">
+      <button class="btn btnp" onclick="fbAcilYukle()" style="background:var(--accb);border-color:var(--accb);color:#081224;font-weight:700">
         ☁ Veriyi Şimdi Buluta Gönder
       </button>
-      <button class="btn" onclick="fbAcilCek()" style="border-color:rgba(122,163,197,.5);color:var(--info)">
+      <button class="btn" onclick="fbAcilCek()" style="border-color:rgba(143,176,255,.5);color:var(--info)">
         ↓ Buluttan Veriyi Çek
       </button>
       <button class="btn" onclick="takKurtar()" style="border-color:rgba(212,167,106,.5);color:var(--warn)">
@@ -1330,13 +1331,13 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   </div>
 
   <!-- YENİ DÖNEM BAŞLAT -->
-  <div class="as" style="border-color:rgba(122,163,197,.4);background:linear-gradient(135deg,rgba(122,163,197,.04),transparent)">
+  <div class="as" style="border-color:rgba(143,176,255,.4);background:linear-gradient(135deg,rgba(143,176,255,.04),transparent)">
     <h3 style="color:var(--info)">📅 Yeni Dönem Başlat (2027 ve sonrası)</h3>
     <p class="dsc">Mevcut dönem verilerini koruyarak yeni döneme geç. Tüm eski kayıtlar arşivde kalır, filtreyle erişilebilir.</p>
     <div class="fgrid" style="grid-template-columns:1fr 1fr;background:transparent;border:none;padding:0;margin-bottom:14px">
       <div class="fld">
         <label>Yeni Dönem Adı <span class="req">*</span></label>
-        <input type="text" id="yeniDonemAd" placeholder="örn. 17. Dönem 2027 İlkbahar">
+        <input type="text" id="yeniDonemAd" placeholder="örn. 2027 ya da 2027g">
       </div>
       <div class="fld">
         <label>Kursiyerleri ne yapayım?</label>
@@ -1350,7 +1351,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       Sadece aktif dönem adını değiştirir. Eski kayıtlar kendi döneminde kalır.
     </div>
     <div class="row">
-      <button class="btn" style="border-color:rgba(122,163,197,.4);color:var(--info)" onclick="previewYeniDonem()">👁 Önizle</button>
+      <button class="btn" style="border-color:rgba(143,176,255,.4);color:var(--info)" onclick="previewYeniDonem()">👁 Önizle</button>
       <button class="btn btnp" style="background:var(--info);border-color:var(--info)" onclick="baslatYeniDonem()">📅 Yeni Dönemi Başlat</button>
     </div>
     <div id="yeniDonemPreview" style="margin-top:12px"></div>
@@ -1375,7 +1376,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
   </div>
 
   <!-- YENİ BOSTAN AÇ -->
-  <div class="as" style="border-color:rgba(143,184,122,.5);background:linear-gradient(135deg,rgba(143,184,122,.06),transparent)">
+  <div class="as" style="border-color:rgba(53,195,201,.5);background:linear-gradient(135deg,rgba(53,195,201,.06),transparent)">
     <h3 style="color:var(--accb)">🌱 Yeni Bostan Aç</h3>
     <p class="dsc">Yeni bir bostan ekleyin. Sistem otomatik olarak sekme, panel, parsel yapısı ve tüm menülere ekler.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-bottom:12px">
@@ -1387,7 +1388,7 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
       <div class="fld"><label>Açıklama</label><input type="text" id="nbAciklama" placeholder="örn. Kursiyer listesi"></div>
     </div>
     <div class="row" style="margin-bottom:12px">
-      <button class="btn btnp" onclick="yeniBostanAc()" style="background:var(--accb);border-color:var(--accb);color:#0d1410;font-weight:700">🌱 Bostanı Aç</button>
+      <button class="btn btnp" onclick="yeniBostanAc()" style="background:var(--accb);border-color:var(--accb);color:#081224;font-weight:700">🌱 Bostanı Aç</button>
     </div>
     <div id="customBostanlarListe"></div>
   </div>
@@ -1612,68 +1613,139 @@ function fbInit(){
   } catch(e){ console.warn('Firebase init hatası:',e); fbDurumGoster('hata'); }
 }
 
+/* ── EŞİTLEME ─────────────────────────────────────────────────────
+   Buluta listenin tamamı değil, yalnız bu cihazda DEĞİŞEN kayıt ve alanlar yazılır.
+   Değişiklik önce cihazdaki "bekleyen" listesine girer (sayfa kapansa da durur), internet
+   gelince buluttaki güncel listeye işlenir; başka telefonun yazdığı ezilmez. */
+const ES_KEY='cankaya_bekleyen_v1';
+const ES_DIZI={
+  recs:{al:()=>recs,yaz:v=>{recs=v;},ls:()=>SK},
+  gundemler:{al:()=>gundemler,yaz:v=>{gundemler=v;},ls:()=>GND_KEY},
+  karaListe:{al:()=>karaListe,yaz:v=>{karaListe=v;},ls:()=>KL_KEY},
+  takEtkinlikler:{al:()=>takEtkinlikler,yaz:v=>{takEtkinlikler=v;},ls:()=>TAK_KEY}
+};
+const ES_NESNE={
+  cfg:{al:()=>cfg,yaz:v=>{cfg={...cfg,...v};},ls:()=>SET_K},
+  malz:{al:()=>malz,yaz:v=>{malz=malzTamam(v);},ls:()=>MZ_K},
+  prsData:{al:()=>prsData,yaz:v=>{prsData=v;},ls:()=>PRS_KEY},
+  customBostanlar:{al:()=>({liste:customBostanlar}),yaz:v=>{if(Array.isArray(v.liste))customBostanlar=v.liste;},ls:()=>'kbys_custom_bostanlar',tek:true}
+};
+let esBek={},esTaban=null,esHazir=false,esYolda=false,esSay=0;
+try{esBek=JSON.parse(localStorage.getItem(ES_KEY)||'{}')||{};}catch(ex){}
+// Firebase boş değerleri saklamaz; karşılaştırma bu yüzden boşlar atılmış, sıralı hâliyle yapılır
+function esSade(x){
+  if(x===null||x===undefined||(typeof x==='number'&&!isFinite(x)))return undefined;
+  if(Array.isArray(x)){const a=x.map(v=>{const k=esSade(v);return k===undefined?null:k;});while(a.length&&a[a.length-1]===null)a.pop();return a.length?a:undefined;}
+  if(typeof x==='object'){const o={};let n=0;Object.keys(x).sort().forEach(k=>{const v=esSade(x[k]);if(v!==undefined){o[k]=v;n++;}});return n?o:undefined;}
+  return typeof x==='function'?undefined:x;
+}
+const esKan=x=>{const v=esSade(x);return v===undefined?'':JSON.stringify(v);};
+const esKopya=x=>JSON.parse(JSON.stringify(x===undefined?null:x));
+// Kimliği olmayan ya da çift kimlikli eski kayda, her cihazda aynı çıkan bir kimlik verir
+function esKimlik(l){
+  const g=new Set();
+  l.forEach(r=>{let id=r.id;if(id===undefined||id===null||id===''||g.has(String(id))){const k='e_'+[r.isim||r.metin||r.baslik,r.soyisim,r.telefon,r.tarih,r.donem].map(x=>String(x||'')).join('_').replace(/[.#$\/\[\]\s]/g,'');let n=1;id=k;while(g.has(id))id=k+'_'+(++n);r.id=id;}g.add(String(id));});
+  return l;
+}
+const esListe=x=>esKimlik((Array.isArray(x)?x:x&&typeof x==='object'?Object.values(x):[]).filter(r=>r&&typeof r==='object'));
+const esAlan=r=>{const o={};Object.keys(r).forEach(k=>{const v=esKan(r[k]);if(v!=='')o[k]=v;});return o;};
+function esTabanAl(ad){
+  if(!esTaban)esTaban={};
+  if(ES_DIZI[ad])esTaban[ad]=new Map(esKimlik(ES_DIZI[ad].al()).map(r=>[String(r.id),esAlan(r)]));
+  else esTaban[ad]=esAlan(ES_NESNE[ad].al());
+}
+const esTabanHepsi=()=>[...Object.keys(ES_DIZI),...Object.keys(ES_NESNE)].forEach(esTabanAl);
+const esBekSay=()=>Object.values(esBek).reduce((a,b)=>a+Object.keys(b||{}).length,0);
+function esSakla(){try{localStorage.setItem(ES_KEY,JSON.stringify(esBek));}catch(ex){console.warn('bekleyen saklanamadı',ex);}}
+// Son bilinen hâlle karşılaştırıp yalnız farkları bekleyene ekler
+function esTopla(){
+  if(!esTaban)return true;
+  const yeni={},ek=(ad,id,x)=>{(yeni[ad]=yeni[ad]||{})[id]=x;};let sil=[];
+  Object.keys(ES_DIZI).forEach(ad=>{
+    const l=esKimlik(ES_DIZI[ad].al()),T=esTaban[ad],var_=new Set();
+    l.forEach(r=>{const id=String(r.id),b=T.get(id),a=esAlan(r);var_.add(id);
+      if(!b)return ek(ad,id,{y:1,r:esKopya(r)});
+      const f={};let n=0;new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{if(a[k]!==b[k]){f[k]=a[k]===undefined?null:esKopya(r[k]);n++;}});
+      if(n)ek(ad,id,{f,r:esKopya(r)});});
+    T.forEach((_,id)=>{if(!var_.has(id)){ek(ad,id,{s:1});if(ad==='recs')sil.push(id);}});
+  });
+  Object.keys(ES_NESNE).forEach(ad=>{const v=ES_NESNE[ad].al(),a=esAlan(v),b=esTaban[ad];new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{if(a[k]!==b[k])ek(ad,k,{v:a[k]===undefined?null:esKopya(v[k])});});});
+  if(sil.length>10&&!confirm(sil.length+' kayıt bütün cihazlardan silinecek. Emin misiniz?\n\nVazgeçerseniz kayıtlar yerinde kalır.')){
+    sil.forEach(id=>{const o={};Object.entries(esTaban.recs.get(id)).forEach(([k,v])=>o[k]=JSON.parse(v));recs.push(o);});
+    localStorage.setItem(SK,JSON.stringify(recs));renderAll();toast('Silme iptal edildi, kayıtlar yerinde.','info');return esTopla();
+  }
+  Object.entries(yeni).forEach(([ad,o])=>{const B=esBek[ad]=esBek[ad]||{};Object.entries(o).forEach(([id,x])=>{
+    const e0=B[id];x.t=Date.now()+'_'+(++esSay);
+    if(x.f&&e0&&e0.y)x={y:1,r:x.r,t:x.t};else if(x.f&&e0&&e0.f)x={f:{...e0.f,...x.f},r:x.r,t:x.t};
+    B[id]=x;});});
+  esTabanHepsi();if(Object.keys(yeni).length)esSakla();return true;
+}
+// Bekleyen değişiklikleri verilen (buluttan gelen) listeye işler
+function esUygula(l,B){
+  if(!B)return l;const m=new Map(l.map(r=>[String(r.id),r]));
+  Object.entries(B).forEach(([id,x])=>{
+    if(x.s)return m.delete(id);
+    const v=m.get(id),r=v?{...v,...(x.f||x.r)}:{...x.r};Object.keys(r).forEach(k=>{if(r[k]===null)delete r[k];});m.set(id,r);});
+  return[...m.values()];
+}
+// Buluttan gelen veri: bekleyenler üstüne eklenerek alınır. Görünürde bir şey değiştiyse true döner.
+function esBuluttan(d){
+  let deg=false;if(esTaban)esTopla();
+  Object.keys(ES_DIZI).forEach(ad=>{if(!d[ad])return;const O=ES_DIZI[ad],y=esUygula(esListe(d[ad]),esBek[ad]);
+    if(esKan(y)!==esKan(O.al())){if(ad==='recs')dyAl('bulut-oncesi');O.yaz(y);deg=true;localStorage.setItem(O.ls(),JSON.stringify(y));}esTabanAl(ad);});
+  Object.keys(ES_NESNE).forEach(ad=>{if(!d[ad])return;const O=ES_NESNE[ad],once=esKan(O.al()),y={...(O.tek?{liste:d[ad]}:d[ad])};
+    Object.entries(esBek[ad]||{}).forEach(([k,x])=>{if(x.v===null)delete y[k];else y[k]=x.v;});O.yaz(y);
+    if(esKan(O.al())!==once){deg=true;localStorage.setItem(O.ls(),JSON.stringify(O.tek?O.al().liste:O.al()));if(O.tek)try{initAllCustomBostanlar();}catch(ex){}}esTabanAl(ad);});
+  esHazir=true;return deg;
+}
+function esGonder(){
+  if(!fbBagli||!fbDb||!esHazir||esYolda||!esBekSay())return esGoster();
+  esYolda=true;const P=esKopya(esBek),is=[],bitti=(ad,id)=>{const x=(esBek[ad]||{})[id];if(x&&x.t===P[ad][id].t)delete esBek[ad][id];};
+  Object.keys(ES_DIZI).forEach(ad=>{const B=P[ad];if(!B||!Object.keys(B).length)return;
+    // işlem (transaction): buluttaki en güncel liste okunur, farklar ona işlenir; araya başka telefon girerse yeniden denenir
+    is.push(fbDb.ref('kentbostanlari/'+ad).transaction(c=>c?esKopya(esUygula(esListe(c),B)):esKopya(ES_DIZI[ad].al()),undefined,false).then(s=>{if(s.committed)Object.keys(B).forEach(id=>bitti(ad,id));}));});
+  Object.keys(ES_NESNE).forEach(ad=>Object.entries(P[ad]||{}).forEach(([k,x])=>{is.push(fbDb.ref('kentbostanlari/'+ad+(ES_NESNE[ad].tek?'':'/'+k)).set(x.v).then(()=>bitti(ad,k)));}));
+  is.push(fbRef.child('sonGuncelleme').set(new Date().toISOString()));
+  esGoster();
+  Promise.all(is).then(()=>{esYolda=false;esSakla();fbDurumGoster('bagli');if(esBekSay())esGonder();else esGoster();})
+    .catch(ex=>{esYolda=false;esSakla();fbDurumGoster('hata');console.warn('eşitleme hatası:',ex);setTimeout(esGonder,20000);});
+}
+function esGoster(){
+  const n=esBekSay();if(!n)return;const el=document.getElementById('fbDurum');if(!el)return;
+  if(_fbCevrimici&&esYolda){el.textContent='☁ Gönderiliyor…';el.style.color='var(--accb)';}
+  else if(!_fbCevrimici){el.textContent='⚠ İnternet yok, '+n+' değişiklik cihazda bekliyor';el.style.color='#ffc107';}
+}
+
 // Gerçek zamanlı dinleyici — başka birisi veri değiştirince anında günceller
 function fbDinle(){
   fbRef.on('value', snap=>{
     const d = snap.val();
     if(!d){ fbDurumGoster('bos'); return; }
-    fbDurumGoster('bagli');
-    if(!fbYuklendi){ fbYuklendi=true; return; } // ilk yüklemede renderAll zaten çalışır
-    // Kendi yazdığımız değişikliği yok say
-    if(_fbSelfWrite){ _fbSelfWrite=false; return; }
-    // Başka kullanıcıdan gelen güncelleme — yerel veriyi yenile
+    if(!esBekSay())fbDurumGoster('bagli');
     try{
-      if(d.recs)      { dyAl('bulut-oncesi'); recs=d.recs;           localStorage.setItem(SK, JSON.stringify(recs)); }
-      if(d.cfg)       { cfg={...cfg,...d.cfg};  localStorage.setItem(SET_K, JSON.stringify(cfg)); }
-      mhBuluttan(d.malzHareket);arBuluttan(d.arsivKayit);
-      if(d.malz)      { malz=malzTamam(d.malz);            localStorage.setItem(MZ_K, JSON.stringify(malz)); }
-      if(d.prsData)   { prsData=d.prsData;      localStorage.setItem(PRS_KEY, JSON.stringify(prsData)); }
-      degerBuluttanUygula(d.degerData);
-      if(d.gundemler) { gundemler=d.gundemler;  localStorage.setItem(GND_KEY, JSON.stringify(gundemler)); }
-      if(d.karaListe) { karaListe=d.karaListe;  localStorage.setItem(KL_KEY, JSON.stringify(karaListe)); }
-      if(d.takEtkinlikler) { takEtkinlikler=d.takEtkinlikler; localStorage.setItem(TAK_KEY, JSON.stringify(takEtkinlikler)); }
-      if(d.customBostanlar&&Array.isArray(d.customBostanlar)){ customBostanlar=d.customBostanlar; localStorage.setItem('kbys_custom_bostanlar',JSON.stringify(customBostanlar)); try{initAllCustomBostanlar();}catch(ex){} }
-      donemFiltreUygula();updateDonemToggleUI(); // aktif dönem başka cihazda değişmiş olabilir
+      const ilk=!fbYuklendi;fbYuklendi=true;
+      const mz=[mhVeri,arVeri,degerData].map(x=>JSON.stringify(x).length+esKan(x).slice(-40)).join();
+      const deg=esBuluttan(d);
+      mhBuluttan(d.malzHareket);arBuluttan(d.arsivKayit);degerBuluttanUygula(d.degerData);
+      if(ilk)return; // ilk yüklemede renderAll zaten çalışır
+      esGonder();
+      if(!deg&&mz===[mhVeri,arVeri,degerData].map(x=>JSON.stringify(x).length+esKan(x).slice(-40)).join())return; // kendi yazdığımızın dönüşü
+      donemYilGec();cfgEkran();donemFiltreUygula();updateDonemToggleUI(); // aktif dönem başka cihazda değişmiş olabilir
       degerOdakKoru(renderAll);
-      if(Date.now()-_degerSonYazim>2500) toast('☁ Veriler güncellendi (başka kullanıcı)','info');
+      if(deg&&Date.now()-_degerSonYazim>2500) toast('☁ Veriler güncellendi (başka kullanıcı)','info');
     } catch(e){ console.warn('fbDinle hata:',e); }
   }, err=>{ fbDurumGoster('hata'); console.warn('Firebase dinle hata:',err); });
 }
 
-// Tüm veriyi Firebase'e yaz (debounced — 1.5sn bekle, peş peşe değişiklikte bir kez yaz)
+// Ayarları ekrandaki kutulara yansıtır
+function cfgEkran(){
+  [['defThr',cfg.thr],['pThr',cfg.thr],['defDonem',cfg.donem||'']].forEach(([i,v])=>{const el=document.getElementById(i);if(el&&el!==document.activeElement)el.value=v;});
+  ['thrSpan','thrDisplay'].forEach(i=>{const el=document.getElementById(i);if(el)el.textContent=cfg.thr;});
+}
+// Değişiklikleri cihazda bekleyene alır, kısa süre sonra buluta gönderir
 function fbKaydet(){
-  if(!fbBagli||!fbDb) return;
-  clearTimeout(_fbDebTimer);
-  _fbDebTimer = setTimeout(()=>{
-    try{
-      _fbSelfWrite=true;
-      const payload={
-        recs, cfg, malz, prsData, gundemler, karaListe, takEtkinlikler,
-        customBostanlar: typeof customBostanlar!=='undefined'?customBostanlar:[],
-        sonGuncelleme: new Date().toISOString()
-      }; // degerData burada YOK: puanlar hücre hücre ayrı yazılır, başka cihazın eski verisi silemez
-      // Koruma: takEtkinlikler boşsa Firebase'deki mevcut veriyi silme
-      if(!takEtkinlikler||takEtkinlikler.length===0){
-        fbRef.child('takEtkinlikler').once('value').then(snap=>{
-          const fbTak=snap.val();
-          if(fbTak&&(Array.isArray(fbTak)?fbTak.length>0:Object.keys(fbTak).length>0)){
-            payload.takEtkinlikler=fbTak;
-            takEtkinlikler=Array.isArray(fbTak)?fbTak:Object.values(fbTak);
-            localStorage.setItem(TAK_KEY,JSON.stringify(takEtkinlikler));
-            console.log('fbKaydet: Firebase takvim verisi korundu (',takEtkinlikler.length,'etkinlik)');
-          }
-          fbRef.update(payload).then(()=>fbDurumGoster('bagli'))
-            .catch(e=>{ fbDurumGoster('hata'); console.warn('fbKaydet hata:',e); });
-        }).catch(()=>{
-          fbRef.update(payload).then(()=>fbDurumGoster('bagli'))
-            .catch(e=>{ fbDurumGoster('hata'); console.warn('fbKaydet hata:',e); });
-        });
-      } else {
-        fbRef.update(payload).then(()=>fbDurumGoster('bagli'))
-          .catch(e=>{ fbDurumGoster('hata'); console.warn('fbKaydet hata:',e); });
-      }
-    } catch(e){ fbDurumGoster('hata'); }
-  }, 1500);
+  if(!esTopla())return;esGoster();
+  clearTimeout(_fbDebTimer);_fbDebTimer=setTimeout(esGonder,900);
 }
 
 // ACİL: Tüm veriyi Firebase'e hemen gönder (debounce yok)
@@ -1694,18 +1766,16 @@ function fbAcilYukle(){
     return;
   }
   if(el) el.innerHTML='<span style="color:#ffd600">⏳ Gönderiliyor…</span>';
-  clearTimeout(_fbDebTimer);
-  _fbSelfWrite=true;
-  degerBekleyenGonder();
-  fbRef.update({
-    recs, cfg, malz, prsData, gundemler, karaListe, takEtkinlikler,
-    customBostanlar: typeof customBostanlar!=='undefined'?customBostanlar:[],
-    sonGuncelleme: new Date().toISOString()
-  }).then(()=>{
-    const n=recs.filter(r=>!isBostanRec(r)).length;
-    if(el) el.innerHTML=`<span style="color:#4caf50">✅ ${n} kayıt başarıyla buluta gönderildi — ${new Date().toLocaleTimeString('tr-TR')}</span>`;
-    fbDurumGoster('bagli');
-    toast('✅ Tüm veriler buluta gönderildi! Personel şimdi açabilir.','success');
+  clearTimeout(_fbDebTimer);degerBekleyenGonder();
+  // Önce buluttaki güncel hâl alınır, sonra yalnız bu cihazdaki eksik/bekleyenler eklenir; başka cihazın kaydı ezilmez
+  fbRef.once('value').then(snap=>{
+    const d=snap.val();
+    if(d){esTopla();Object.keys(ES_DIZI).forEach(ad=>{const v=new Set(esListe(d[ad]).map(r=>String(r.id)));ES_DIZI[ad].al().forEach(r=>{const id=String(r.id);if(!v.has(id)){const B=esBek[ad]=esBek[ad]||{};if(!B[id])B[id]={y:1,r:esKopya(r),t:'a'+(++esSay)};}});});esSakla();esBuluttan(d);}
+    else{esTaban={};Object.keys(ES_DIZI).forEach(ad=>esTaban[ad]=new Map());Object.keys(ES_NESNE).forEach(ad=>esTaban[ad]={});esHazir=true;esTopla();}
+    esGonder();let n=0;const bak=setInterval(()=>{if(esBekSay()&&++n<40)return;clearInterval(bak);
+      const kal=esBekSay(),k=recs.filter(r=>!isBostanRec(r)).length;renderAll();
+      if(el)el.innerHTML=kal?`<span style="color:#ffc107">⚠ ${kal} değişiklik henüz gitmedi; cihazda duruyor, internet gelince gönderilecek.</span>`:`<span style="color:#4caf50">✅ Bu cihazdaki ${k} kayıt bulutla aynı — ${new Date().toLocaleTimeString('tr-TR')}</span>`;
+      toast(kal?'Bir kısmı bekliyor.':'✅ Bulut güncel.',kal?'warning':'success');},500);
   }).catch(e=>{
     if(el) el.innerHTML=`<span style="color:#e53935">❌ Hata: ${e.message}</span>`;
     toast('Bulut hatası: '+e.message,'error');
@@ -1719,20 +1789,12 @@ function fbAcilCek(){
     if(el) el.innerHTML='<span style="color:#e53935">⚠ Firebase bağlı değil.</span>';
     toast('Firebase bağlı değil!','error'); return;
   }
-  if(!confirm('Buluttaki veri bu cihazın verisinin üzerine yazılacak. Emin misiniz?')) return;
+  if(!confirm('Buluttaki güncel veri bu cihaza alınacak. Bu cihazda henüz gönderilmemiş değişiklikler korunur. Devam?')) return;
   if(el) el.innerHTML='<span style="color:#ffd600">⏳ Çekiliyor…</span>';
   fbRef.once('value').then(snap=>{
     const d=snap.val();
     if(!d){if(el)el.innerHTML='<span style="color:#e53935">❌ Bulutta veri yok.</span>';return;}
-    if(d.recs){dyAl('bulut-oncesi');recs=d.recs;localStorage.setItem(SK,JSON.stringify(recs));}
-    if(d.cfg){cfg={...cfg,...d.cfg};localStorage.setItem(SET_K,JSON.stringify(cfg));}
-    mhBuluttan(d.malzHareket);arBuluttan(d.arsivKayit);
-    if(d.malz){malz=malzTamam(d.malz);localStorage.setItem(MZ_K,JSON.stringify(malz));}
-    if(d.prsData){prsData=d.prsData;localStorage.setItem(PRS_KEY,JSON.stringify(prsData));}
-    degerBuluttanUygula(d.degerData);
-    if(d.gundemler){gundemler=d.gundemler;localStorage.setItem(GND_KEY,JSON.stringify(gundemler));}
-    if(d.karaListe){karaListe=d.karaListe;localStorage.setItem(KL_KEY,JSON.stringify(karaListe));}
-    if(d.takEtkinlikler){takEtkinlikler=d.takEtkinlikler;localStorage.setItem(TAK_KEY,JSON.stringify(takEtkinlikler));}
+    esBuluttan(d);mhBuluttan(d.malzHareket);arBuluttan(d.arsivKayit);degerBuluttanUygula(d.degerData);donemYilGec();
     donemFiltreUygula();updateDonemToggleUI();
     renderAll();
     if(el) el.innerHTML=`<span style="color:#4caf50">✅ ${(d.recs||[]).filter(r=>!isBostanRec(r)).length} kayıt buluttan çekildi — ${new Date().toLocaleTimeString('tr-TR')}</span>`;
@@ -1803,16 +1865,7 @@ function fbYukle(){
   return fbRef.once('value').then(snap=>{
     const d=snap.val();
     if(!d) return false;
-    if(d.recs)      { recs=d.recs;           localStorage.setItem(SK, JSON.stringify(recs)); }
-    if(d.cfg)       { cfg={...cfg,...d.cfg};  localStorage.setItem(SET_K, JSON.stringify(cfg)); }
-    mhBuluttan(d.malzHareket);arBuluttan(d.arsivKayit);
-    if(d.malz)      { malz=malzTamam(d.malz);            localStorage.setItem(MZ_K, JSON.stringify(malz)); }
-    if(d.prsData)   { prsData=d.prsData;      localStorage.setItem(PRS_KEY, JSON.stringify(prsData)); }
-    degerBuluttanUygula(d.degerData);
-    if(d.gundemler) { gundemler=d.gundemler;  localStorage.setItem(GND_KEY, JSON.stringify(gundemler)); }
-    if(d.karaListe) { karaListe=d.karaListe;  localStorage.setItem(KL_KEY, JSON.stringify(karaListe)); }
-    if(d.takEtkinlikler) { takEtkinlikler=d.takEtkinlikler; localStorage.setItem(TAK_KEY, JSON.stringify(takEtkinlikler)); }
-    if(d.customBostanlar&&Array.isArray(d.customBostanlar)){ customBostanlar=d.customBostanlar; localStorage.setItem('kbys_custom_bostanlar',JSON.stringify(customBostanlar)); }
+    esBuluttan(d);mhBuluttan(d.malzHareket);arBuluttan(d.arsivKayit);degerBuluttanUygula(d.degerData);donemYilGec();setTimeout(esGonder,300);
     fbYuklendi=true;
     return true;
   }).catch(e=>{ console.warn('fbYukle hata:',e); return null; });
@@ -1822,7 +1875,7 @@ function fbYukle(){
 function fbDurumGoster(durum){
   const el=document.getElementById('fbDurum');
   if(!el) return;
-  const renkler={baglaniyor:'#ffc107',bagli:'#8fb87a',hata:'#e53935',bos:'#ffc107'};
+  const renkler={baglaniyor:'#ffc107',bagli:'#35c3c9',hata:'#e53935',bos:'#ffc107'};
   const yazılar={baglaniyor:'⏳ Bağlanıyor…',bagli:'☁ Bulut Aktif',hata:'⚠ Bulut Hatası',bos:'☁ Bulut Boş'};
   el.textContent=yazılar[durum]||durum;
   el.style.color=renkler[durum]||'var(--txtm)';
@@ -1937,8 +1990,8 @@ function saveSettings(){
   } else if(!cfg.donem){
     _allScopes.forEach(sc=>{if(F[sc])F[sc].donem='';});
   }
-  updateDonemToggleUI();
-  renderParcel();toast('Ayarlar kaydedildi.');
+  updateDonemToggleUI();fbKaydet();
+  renderAll();toast('Ayarlar kaydedildi.');
 }
 
 //═══════════════════════════════════════════════
@@ -2169,6 +2222,35 @@ function renderTable(sc){
 //═══════════════════════════════════════════════
 // PARSEL ADAYLARI
 //═══════════════════════════════════════════════
+const yilOf=x=>{const m=/(20\d\d)/.exec(String(x||''));return m?+m[1]:0;};
+// Adaylar, puan tablosu ve parsel listesi hep bu yılın kayıtlarıyla çalışır
+const aktifYil=()=>yilOf(cfg.donem)||new Date().getFullYear();
+// Takvim yeni yıla geçince aktif dönem de geçer (kayıtlara dokunulmaz)
+function donemYilGec(){
+  const y=new Date().getFullYear();if(yilOf(cfg.donem)!==y-1)return false;
+  cfg.donemOnceki=cfg.donem;cfg.donem=String(y);localStorage.setItem(SET_K,JSON.stringify(cfg));
+  try{donemFiltreUygula();const el=document.getElementById('defDonem');if(el)el.value=cfg.donem;}catch(ex){}
+  return true;
+}
+setInterval(()=>{try{if(donemYilGec()){updateDonemToggleUI();renderAll();}}catch(ex){}},60000);
+const adNorm=r=>ad(r).toLocaleLowerCase('tr').replace(/\s+/g,' ').trim();
+// Daha önceki yıllarda parsel almış kişiler: ad soyad → yıl
+function eskiParselliler(){
+  const Y=aktifYil(),m=new Map();recs.filter(r=>r.onceki&&!isBostanRec(r)&&arYil(r)<Y).forEach(r=>{const y=arYil(r);const k=adNorm(r);if(k)m.set(k,Math.max(y,m.get(k)||0));});return m;
+}
+// Bir parselde yalnız en yeni yılın sahibi görünür; yeni sahip yazılana kadar eskisi durur
+function parselSonYil(l){
+  const no=r=>(r.bostan||'')+'|'+(r.parselNo||'').trim().toUpperCase(),m={};l.forEach(r=>{if(!isBostanRec(r))m[no(r)]=Math.max(m[no(r)]||0,arYil(r));});
+  return l.filter(r=>isBostanRec(r)||arYil(r)===m[no(r)]);
+}
+let vYilSec=null;
+const vYil=()=>vYilSec===null?aktifYil():vYilSec;
+const vListe=b=>recs.filter(r=>r.onceki&&(!b||r.bostan===b)&&(!vYil()||arYil(r)===vYil()));
+function vYilCiz(){
+  const el=document.getElementById('verilenYil');if(!el)return;
+  const l=[...new Set([aktifYil(),...recs.filter(r=>r.onceki).map(arYil)])].filter(Boolean).sort((a,b)=>b-a);
+  el.innerHTML=l.map(y=>`<option value="${y}"${y===vYil()?' selected':''}>${y}</option>`).join('')+`<option value="0"${vYil()===0?' selected':''}>Bütün yıllar</option>`;
+}
 function getThr(){return parseInt(document.getElementById('pThr').value)||cfg.thr;}
 
 function changeThr(delta){
@@ -2180,6 +2262,7 @@ function changeThr(delta){
   document.getElementById('thrSpan').textContent=val;
   document.getElementById('defThr').value=val;
   localStorage.setItem(SET_K,JSON.stringify(cfg));
+  fbKaydet();
   renderParcel();
 }
 
@@ -2188,7 +2271,8 @@ function getCands(bostan){
   const sv=document.getElementById('pSort').value;
   const[sk,sd]=sv.split('-');
   // parsel isteği şartı kaldırıldı: ders>=thr ve önceki parsel almamış herkes aday
-  let arr=recs.filter(r=>!r.onceki&&(r.ders||0)>=thr);
+  const Y=aktifYil();
+  let arr=recs.filter(r=>!r.onceki&&(r.ders||0)>=thr&&arYil(r)===Y); // yalnız içinde bulunulan yılın kayıtları
   if(bostan)arr=arr.filter(r=>r.bostan===bostan);
   const pd2=d=>{if(!d)return 0;try{return new Date(d).getTime()||0;}catch{return 0;}};
   arr.sort((a,b)=>{
@@ -2237,10 +2321,10 @@ function closeAciklama(){document.getElementById('aciklamaModal').classList.remo
 
 function buildParcelTable(arr,bostan){
   const thr=getThr();
-  const color=bostanRenk(bostan);
-  if(!arr.length) return `<div class="twrap watermark-wrap"><div class="empty"><h3>Uygun aday yok</h3><p>Min. ders sayısını düşür veya kayıt ekle.</p></div></div>`;
+  const color=bostanRenk(bostan),Y=aktifYil(),EP=eskiParselliler();
+  if(!arr.length) return `<div class="twrap watermark-wrap"><div class="empty"><h3>${Y} için uygun aday yok</h3><p>Yalnız ${Y} kayıtlarına bakılır; en az ${thr} ders gerekir.</p></div></div>`;
   let h=`<div class="twrap watermark-wrap"><div class="tmeta" style="border-left:3px solid ${color}">
-    <span><strong>${arr.length}</strong> aday · ≥${thr} ders</span>
+    <span><strong>${arr.length}</strong> aday · ${Y} kayıtları · ≥${thr} ders</span>
     <span class="mono dim">önceki parsel almamış</span>
   </div><div class="tscroll"><table><thead><tr>
     <th style="width:30px">#</th>
@@ -2253,7 +2337,7 @@ function buildParcelTable(arr,bostan){
   arr.forEach((r,i)=>{
     const pct=Math.min(100,((r.ders||0)/(r.tDers||8))*100);
     const dc=durumRenk(r.durum||'');
-    const hasNote=r.aciklama&&r.aciklama.trim();
+    const hasNote=r.aciklama&&r.aciklama.trim(),ep=EP.get(adNorm(r));
     h+=`<tr>
       <td class="mono dim">${i+1}</td>
       <td style="text-align:center">
@@ -2261,7 +2345,7 @@ function buildParcelTable(arr,bostan){
           style="width:18px;height:18px;border-radius:50%;border:2px solid ${dc};background:${r.durum?dc:'transparent'};cursor:pointer;padding:0;display:inline-block;transition:all .2s"></button>
       </td>
       <td>${e(r.isim)||'<span class="dim">—</span>'}</td>
-      <td><strong>${e(r.soyisim)||'<span class="dim">—</span>'}</strong></td>
+      <td><strong>${e(r.soyisim)||'<span class="dim">—</span>'}</strong>${ep?`<br><span class="badge wr" style="font-size:10px">${ep} yılında parsel aldı</span>`:''}</td>
       <td>${e(r.mahalle)||'<span class="dim">—</span>'}</td>
       <td><span class="mono">${e(r.telefon)}</span></td>
       <td style="text-align:center">${r.parsel?'<span class="badge ok" style="font-size:10px">İstiyor</span>':'<span class="badge off" style="font-size:10px">—</span>'}</td>
@@ -2309,13 +2393,14 @@ function renderParcel(){
 
 function renderVerilen(){
   const badgeEl=document.getElementById('badgeVerilen');
-  if(badgeEl) badgeEl.textContent=recs.filter(r=>r.onceki).length;
+  if(badgeEl) badgeEl.textContent=vListe().length;
+  vYilCiz();
   const vQ=(document.getElementById('verilenAra')?.value||'').toLocaleLowerCase('tr').trim();
 
   function filtreVeRender(bostan, containerId, badgeId){
     const el=document.getElementById(containerId); if(!el)return;
     const badge=document.getElementById(badgeId);
-    let arr=recs.filter(r=>r.onceki&&r.bostan===bostan);
+    let arr=vListe(bostan);
     if(vQ) arr=arr.filter(r=>
       ad(r).toLocaleLowerCase('tr').includes(vQ)||
       (r.parselNo||'').toLocaleLowerCase('tr').includes(vQ)||
@@ -2329,7 +2414,7 @@ function renderVerilen(){
     if(badge) badge.textContent=arr.length;
 
     if(!arr.length){
-      el.innerHTML='<div class="empty" style="padding:16px 0"><p style="font-size:12px;color:var(--txtd)">Henüz parsel verilmedi.</p></div>';
+      el.innerHTML='<div class="empty" style="padding:16px 0"><p style="font-size:12px;color:var(--txtd)">'+(vYil()?vYil()+' yılında henüz':'Henüz')+' parsel verilmedi.</p></div>';
       return;
     }
 
@@ -2419,6 +2504,7 @@ function vEkleArama(){
   const el=document.getElementById('vEkleSonuc');if(!el)return;
   if(q.length<2){el.innerHTML='<p style="font-size:12px;color:var(--txtd);padding:4px 0">En az 2 karakter gir.</p>';return;}
   const sonuc=recs.filter(r=>{
+    if(vYil()&&arYil(r)!==vYil())return false;
     return ad(r).toLocaleLowerCase('tr').includes(q)||(r.telefon||'').includes(q)||(r.tcNo||'').includes(q);
   }).slice(0,10);
   if(!sonuc.length){el.innerHTML='<p style="font-size:12px;color:var(--txtd);padding:4px 0">Bulunamadı.</p>';return;}
@@ -2428,9 +2514,9 @@ function vEkleArama(){
       onmouseover="this.style.background='var(--surf2)'" onmouseout="this.style.background=''">
       <div style="flex:1">
         <div style="font-size:13px;font-weight:600;color:var(--txt)">${e(ad(r))}</div>
-        <div style="font-size:11px;color:var(--txtm)">${e(r.telefon||'')} · ${e(r.bostan||'')} · ${r.ders||0} ders</div>
+        <div style="font-size:11px;color:var(--txtm)">${e(r.telefon||'')} · ${e(r.bostan||'')} · ${arYil(r)||'—'} · ${r.ders||0} ders</div>
       </div>
-      ${r.onceki?`<span style="font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(143,184,122,.15);color:var(--accb)">Parsel: ${e(r.parselNo||'var')}</span>`:''}
+      ${r.onceki?`<span style="font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(53,195,201,.15);color:var(--accb)">Parsel: ${e(r.parselNo||'var')}</span>`:''}
       <span style="font-size:11px;color:var(--info);font-weight:600">Seç →</span>
     </div>`).join('');
 }
@@ -2440,7 +2526,7 @@ function vEkleSecKursiyer(id){
   window._vEkleRecId=id;
   document.getElementById('vEkleSecili').style.display='block';
   document.getElementById('vEkleSeciliKisi').innerHTML=`
-    <div style="display:flex;gap:10px;align-items:center;padding:8px 12px;background:rgba(143,184,122,.1);border:1px solid rgba(143,184,122,.25);border-radius:var(--r)">
+    <div style="display:flex;gap:10px;align-items:center;padding:8px 12px;background:rgba(53,195,201,.1);border:1px solid rgba(53,195,201,.25);border-radius:var(--r)">
       <div style="flex:1">
         <div style="font-size:14px;font-weight:700;color:var(--txt)">${e(ad(r))}</div>
         <div style="font-size:11px;color:var(--txtm)">${e(r.bostan||'')} · ${e(r.mahalle||'')} · ${e(r.telefon||'')} · ${r.ders||0} ders</div>
@@ -2484,6 +2570,7 @@ function setParselNo(id,val){
   r.parselNo=val.trim();
   localStorage.setItem(SK,JSON.stringify(recs));
   if(drv.connected)debSync();
+  fbKaydet();
   // Sadece verilen tabloyu yenile (renderAll çağırmaya gerek yok)
   renderVerilen();
 }
@@ -2710,8 +2797,7 @@ function exportCSVParcel(bostan){
 // PARSEL VERİLENLER YAZDIR
 //═══════════════════════════════════════════════
 function printVerilenList(bostan){
-  let arr=recs.filter(r=>r.onceki);
-  if(bostan) arr=arr.filter(r=>r.bostan===bostan);
+  let arr=vListe(bostan);
   arr.sort((a,b)=>{
     const an=(a.parselNo||'').padStart(8,'0'),bn=(b.parselNo||'').padStart(8,'0');
     return an.localeCompare(bn)||(ad(a).localeCompare(ad(b),'tr'));
@@ -2804,7 +2890,7 @@ function printVerilenList(bostan){
 
 
 function exportCSVVerilenBostan(bostan){
-  var arr=recs.filter(function(r){return r.onceki&&r.bostan===bostan;}).sort(function(a,b){
+  var arr=vListe(bostan).sort(function(a,b){
     var an=(a.parselNo||'').padStart(8,'0'),bn=(b.parselNo||'').padStart(8,'0');
     return an.localeCompare(bn);
   });
@@ -2818,7 +2904,7 @@ function exportCSVVerilenBostan(bostan){
   toast(bostan+' parsel sahipleri indirildi.');
 }
 function exportCSVVerilen(){
-  const arr=recs.filter(r=>r.onceki).sort((a,b)=>{
+  const arr=vListe().sort((a,b)=>{
     const an=(a.parselNo||'').padStart(6,'0'),bn=(b.parselNo||'').padStart(6,'0');
     return an.localeCompare(bn);
   });
@@ -2931,11 +3017,11 @@ function qFilter(bostan){
   // Buton stilleri
   const _qBostanList=['Mutlukent','Ata','Alacaatli','Cigdem',...(typeof customBostanlar!=='undefined'?customBostanlar:[]).map(b=>b.bostanKod)];
   _qBostanList.forEach(b=>{
-    const btn = document.getElementById('qBtn'+b);
+    const btn = document.getElementById('qBtn'+(b==='Mutlukent'?'Mut':b));
     if(!btn) return;
     const active = _qBostan === b;
     btn.style.background = active ? 'var(--acc)' : 'var(--surf2)';
-    btn.style.color = active ? '#0d1410' : 'var(--txtm)';
+    btn.style.color = active ? '#081224' : 'var(--txtm)';
     btn.style.fontWeight = active ? '600' : '400';
   });
   renderQuick();
@@ -2943,7 +3029,7 @@ function qFilter(bostan){
 
 function renderQuick(){
   const q = (document.getElementById('qSearch')?.value||'').toLocaleLowerCase('tr').trim();
-  let arr = recs.slice();
+  const qY=arBuYil();let arr = recs.filter(r=>arYil(r)===qY); // yalnız bulunulan yıl
   if(_qBostan) arr = arr.filter(r=>r.bostan===_qBostan);
   if(q) arr = arr.filter(r=>
     ad(r).toLocaleLowerCase('tr').includes(q)||
@@ -2989,7 +3075,7 @@ function renderQuick(){
                 onmouseout="this.style.background='var(--surf2)';this.style.color='var(--txt)'">−</button>
               <button onclick="qAdj('${r.id}',1)"
                 style="width:30px;height:30px;border:1px solid var(--brdl);border-left:none;border-radius:0 var(--r) var(--r) 0;background:var(--surf2);color:var(--txt);font-size:16px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center"
-                onmouseover="this.style.background='var(--acc)';this.style.color='#0d1410'" 
+                onmouseover="this.style.background='var(--acc)';this.style.color='#081224'" 
                 onmouseout="this.style.background='var(--surf2)';this.style.color='var(--txt)'">+</button>
             </div>
           </td>
@@ -3131,11 +3217,11 @@ function importMerge(){
   };
   inp.click();
 }
-function bulkReset(){if(!confirm('Tüm ders sayıları sıfırlansın mı? Bütün dönemleri etkiler.'))return;dyAl('ders-sifirlama-oncesi');gyAl('Ders sıfırlamadan önce');recs.forEach(r=>r.ders=0);saveData();toast('Sıfırlandı.');}
+function bulkReset(){const Y=aktifYil(),l=recs.filter(r=>arYil(r)===Y&&(r.ders||0)>0);if(!l.length)return toast(Y+' yılında sıfırlanacak ders yok.','info');if(!confirm(`${Y} yılındaki ${l.length} kaydın ders sayısı sıfırlansın mı? Önceki yıllara dokunulmaz.`))return;dyAl('ders-sifirlama-oncesi');gyAl('Ders sıfırlamadan önce');l.forEach(r=>r.ders=0);saveData();toast('Sıfırlandı.');}
 function bulkMark(){
-  const c=recs.filter(r=>r.parsel&&!r.onceki&&(r.ders||0)>=cfg.thr);
+  const Y=aktifYil(),c=recs.filter(r=>r.parsel&&!r.onceki&&(r.ders||0)>=cfg.thr&&arYil(r)===Y);
   if(!c.length){toast('Uygun aday yok.','warning');return;}
-  if(!confirm(`${c.length} kişi "önceki parsel sahibi" yapılacak. Devam?`))return;
+  if(!confirm(`${Y} yılında parsel isteyen ${c.length} aday "parsel verildi" sayılacak. Devam?`))return;dyAl('toplu-isaret-oncesi');
   c.forEach(r=>{r.onceki=true;r.parsel=false;});saveData();toast(`${c.length} kayıt işaretlendi.`);
 }
 function showRawPrsData(){
@@ -4352,14 +4438,14 @@ function renderTakvim(){
     const tatil=trTatilBul(tarihStr);
     const tatilVar=!!tatil;
     const tatilRenk=tatil&&tatil.tur==='resmi'?'#e53935':tatil&&tatil.tur==='dini'?'#4caf50':'transparent';
-    const hucBg=bugunMu?'rgba(143,184,122,.15)':tatilVar&&tatil.tur==='resmi'?'rgba(229,57,53,.06)':tatilVar&&tatil.tur==='dini'?'rgba(76,175,80,.07)':haftsonu?'rgba(255,255,255,.02)':'rgba(255,255,255,.04)';
+    const hucBg=bugunMu?'rgba(53,195,201,.15)':tatilVar&&tatil.tur==='resmi'?'rgba(229,57,53,.06)':tatilVar&&tatil.tur==='dini'?'rgba(76,175,80,.07)':haftsonu?'rgba(255,255,255,.02)':'rgba(255,255,255,.04)';
     const hucBrd=bugunMu?'2px solid var(--accb)':tatilVar?`1.5px solid ${tatilRenk}44`:'1px solid var(--brd)';
 
     html+=`<div onclick="takGunTikla('${tarihStr}')"
       style="min-height:80px;background:${hucBg};
       border:${hucBrd};border-radius:6px;
       padding:4px;cursor:pointer;transition:background .15s;position:relative;overflow:hidden"
-      onmouseover="this.style.background='rgba(143,184,122,.1)'" onmouseout="this.style.background='${hucBg}'">
+      onmouseover="this.style.background='rgba(53,195,201,.1)'" onmouseout="this.style.background='${hucBg}'">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2px">
         <span style="font-size:12px;font-weight:${bugunMu?'800':'600'};color:${bugunMu?'var(--accb)':haftsonu||tatilVar?tatilRenk||'var(--txtm)':'var(--txt)'}">${g}${bugunMu?' ●':''}</span>
         ${tatilVar?`<span style="font-size:7px;padding:1px 3px;border-radius:3px;background:${tatilRenk}22;color:${tatilRenk};font-weight:700;line-height:1.4;max-width:55px;text-align:right;overflow:hidden;display:block">${tatil.tur==='resmi'?'RESMİ':'DİNİ'}</span>`:''}
@@ -4792,7 +4878,7 @@ function renderGundemList(){
   tEl.innerHTML=tamamlananlar.slice(0,10).map(g=>`
     <div style="display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--brd);opacity:.85">
       <div style="width:20px;height:20px;flex-shrink:0;border-radius:4px;border:2px solid var(--accb);background:var(--accb);display:flex;align-items:center;justify-content:center;margin-top:2px">
-        <span style="color:#0d1410;font-size:12px;font-weight:700">✓</span>
+        <span style="color:#081224;font-size:12px;font-weight:700">✓</span>
       </div>
       <div style="flex:1">
         <div style="display:flex;align-items:center;margin-bottom:3px;flex-wrap:wrap;gap:4px">
@@ -4898,12 +4984,12 @@ function renderGundemGecmis(){
     <div style="display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--brd)">
       <button onclick="gundemYapildi('${g.id}')"
         style="width:22px;height:22px;flex-shrink:0;border-radius:5px;border:2px solid ${g.durum==='yapildi'?'var(--accb)':'var(--brdl)'};background:${g.durum==='yapildi'?'var(--accb)':'transparent'};cursor:pointer;display:flex;align-items:center;justify-content:center">
-        ${g.durum==='yapildi'?'<span style="color:#0d1410;font-size:13px;font-weight:700">✓</span>':''}
+        ${g.durum==='yapildi'?'<span style="color:#081224;font-size:13px;font-weight:700">✓</span>':''}
       </button>
       <div style="flex:1">
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap">
           ${bostanBadge(g.bostan)}<span style="font-size:11px;color:var(--txtd)">${fmtD(g.tarih)}</span>
-          ${g.durum==='yapildi'?'<span style="font-size:10px;color:var(--accb);padding:1px 6px;border-radius:8px;background:rgba(143,184,122,.15)">✓ Yapıldı</span>':'<span style="font-size:10px;color:var(--warn);padding:1px 6px;border-radius:8px;background:rgba(212,167,106,.12)">Bekliyor</span>'}
+          ${g.durum==='yapildi'?'<span style="font-size:10px;color:var(--accb);padding:1px 6px;border-radius:8px;background:rgba(53,195,201,.15)">✓ Yapıldı</span>':'<span style="font-size:10px;color:var(--warn);padding:1px 6px;border-radius:8px;background:rgba(212,167,106,.12)">Bekliyor</span>'}
         </div>
         <div style="font-size:13px;color:${g.durum==='yapildi'?'var(--txtm)':'var(--txt)'};line-height:1.6;${g.durum==='yapildi'?'text-decoration:line-through;opacity:.6':''}">${e(g.metin)}</div>
       </div>
@@ -4985,6 +5071,7 @@ let degerData={puantorler:['Puantör 1','Puantör 2'],puanlar:{}};
 
 function testVerisiYukle(){
   if(recs.some(r=>r.id&&r.id.startsWith('TEST_'))){toast('Test verisi zaten yüklü.','warn');return;}
+  if(!confirm('34 uydurma kursiyer gerçek listeye ve bütün cihazlara eklenecek. Yalnız deneme içindir. Devam?'))return;
   const isimler=[
     {i:'Ayşe',s:'Yılmaz',b:'Mutlukent',p:'1A'},{i:'Mehmet',s:'Kara',b:'Mutlukent',p:'1B'},
     {i:'Fatma',s:'Demir',b:'Mutlukent',p:'2A'},{i:'Ali',s:'Çelik',b:'Mutlukent',p:'2B'},
@@ -5006,7 +5093,7 @@ function testVerisiYukle(){
   ];
   const testRecs=isimler.map((k,idx)=>({
     id:'TEST_'+(idx+1),isim:k.i,soyisim:k.s,bostan:k.b,parselNo:k.p,
-    onceki:true,donem:'2026 Güz',ders:Math.floor(Math.random()*3)+2,
+    onceki:true,donem:String(aktifYil()),ders:Math.floor(Math.random()*3)+2,
     telefon:'05'+(300+idx)+''+String(1000000+Math.floor(Math.random()*9000000)),
     tarih:new Date().toISOString().slice(0,10)
   }));
@@ -5021,13 +5108,13 @@ function testVerisiSil(){
   const once=recs.length;
   recs=recs.filter(r=>!r.id||!r.id.startsWith('TEST_'));
   // Değerlendirme puanlarından da temizle
-  Object.values(degerData.puanlar).forEach(bData=>{
-    Object.keys(bData).forEach(k=>{if(k.startsWith('TEST_'))delete bData[k];});
+  Object.entries(degerData.puanlar).forEach(([ak,bData])=>{
+    Object.keys(bData).forEach(k=>{if(k.startsWith('TEST_')){delete bData[k];if(fbBagli&&fbDb)fbDb.ref('kentbostanlari/degerData/puanlar/'+ak+'/'+k).set(null).catch(()=>{});}});
   });
   try{saveData();}catch(e){}
   Object.keys(degerBekleyen).forEach(k=>{if(degerBekleyen[k].recId.startsWith('TEST_'))delete degerBekleyen[k];});
   degerBekleyenKaydet();
-  try{saveDegerTam();}catch(e){}
+  localStorage.setItem(DEGER_KEY,JSON.stringify(degerData));
   try{renderAll();}catch(e){}
   try{renderDegerTablo();}catch(e){}
   toast((once-recs.length)+' test kaydı silindi.','info');
@@ -5044,18 +5131,27 @@ function loadDeger(){
 // Yalnızca puantör listesini buluta yazar (puanlara dokunmaz)
 function saveDeger(){
   localStorage.setItem(DEGER_KEY,JSON.stringify(degerData));
-  if(fbBagli&&fbDb){_fbSelfWrite=true;fbDb.ref('kentbostanlari/degerData/puantorler').set(degerData.puantorler).catch(e=>console.warn('puantör yazılamadı',e));}
+  const y='y'+degerYilNo(),l=(degerData.puantorlerY||{})[y];
+  if(l&&fbBagli&&fbDb)fbDb.ref('kentbostanlari/degerData/puantorlerY/'+y).set(l).catch(e=>console.warn('puantör yazılamadı',e));
 }
-// Tüm değerlendirme verisini yazar — yalnız puantör silme gibi yapısal değişikliklerde
-function saveDegerTam(){
-  degerYedekAl('tam yazım öncesi');
-  localStorage.setItem(DEGER_KEY,JSON.stringify(degerData));
-  if(fbBagli&&fbDb){_fbSelfWrite=true;fbDb.ref('kentbostanlari/degerData').set(degerData).catch(e=>console.warn('değerlendirme yazılamadı',e));}
+/* Puanlar yıl yıl ayrı durur (Bostan_2026, Bostan_2027 …). Tablo aktif yılla açılır; geçmiş yıl
+   görüntülenir ama kilitlidir. Puantör listesi de yıla göredir: bu yılki değişiklik eskiyi bozmaz. */
+let _degerYilElle=null;const _degerAcik=new Set();
+const degerYilNo=()=>_degerYilElle||aktifYil();
+const degerKilitli=()=>degerYilNo()<aktifYil()&&!_degerAcik.has(degerYilNo());
+function degerPT(){const Y=degerYilNo(),p=degerData.puantorlerY||{},y=Object.keys(p).map(k=>+k.slice(1)).filter(k=>k<=Y).sort((a,b)=>b-a)[0];return y?p['y'+y]:degerData.puantorler;}
+const degerP=()=>degerPT().map((p,i)=>({p,i})).filter(x=>x.p); // çıkarılan puantörün yeri boş kalır, sıra kaymaz
+function degerPYaz(l){(degerData.puantorlerY=degerData.puantorlerY||{})['y'+degerYilNo()]=l;saveDeger();}
+function degerYilSec(v){const y=parseInt(v,10);_degerYilElle=y&&y!==aktifYil()?y:null;renderPuantorler();renderDegerTablo();if(document.getElementById('degerFullscreen').style.display==='block'){renderDegerTabloFS();document.getElementById('degerPuantorlerFS').innerHTML=document.getElementById('degerPuantorler').innerHTML;}}
+function degerKilitAc(){if(!confirm(degerYilNo()+' puanlarını düzeltmek üzere kilidi açmak istiyor musunuz?'))return;_degerAcik.add(degerYilNo());degerYilSec(degerYilNo());}
+// O yılın tablosundaki kişiler: o yılın parsel sahipleri ve o yıl puan almış olanlar
+function degerKursiyerler(bostan){
+  const Y=degerYilNo(),pn=degerData.puanlar[bostan+'_'+Y]||{},puanli=id=>pn[id]&&['ilgi','verim','bakim'].some(k=>degerArr(pn[id][k]).some(v=>v!==null));
+  return recs.filter(r=>r.bostan===bostan&&((arYil(r)===Y&&r.parselNo&&r.onceki)||puanli(r.id))).sort((a,b)=>(a.parselNo||'').localeCompare(b.parselNo||'','tr',{numeric:true}));
 }
 function degerAnahtar(){
   const b=(document.getElementById('degerBostan')?.value)||'Mutlukent';
-  const y=(document.getElementById('degerYil')?.value)||'2026';
-  return b+'_'+y;
+  return b+'_'+degerYilNo();
 }
 
 /* ── Güvenli puan kaydı ──────────────────────────────────────────
@@ -5081,6 +5177,7 @@ function degerNormalize(d){
   if(!Array.isArray(p))p=(p&&typeof p==='object')?Object.values(p):[];
   p=p.filter(x=>x!==null&&x!==undefined);
   if(!p.length)p=['Puantör 1','Puantör 2'];
+  const py={};Object.entries(d.puantorlerY||{}).forEach(([y,l])=>{py[y]=degerArr(l).map(x=>x==null?'':String(x));});
   const puanlar={};
   Object.entries(d.puanlar||{}).forEach(([ak,b])=>{
     puanlar[ak]={};
@@ -5088,7 +5185,7 @@ function degerNormalize(d){
       puanlar[ak][rid]={ilgi:degerArr(rd&&rd.ilgi),verim:degerArr(rd&&rd.verim),bakim:degerArr(rd&&rd.bakim)};
     });
   });
-  return {...d,puantorler:p,puanlar};
+  return {...d,puantorler:p,puantorlerY:py,puanlar};
 }
 function degerHucreYaz(o,ak,recId,konu,pIdx,val){
   if(!o.puanlar[ak])o.puanlar[ak]={};
@@ -5153,10 +5250,11 @@ function degerBekleyenGoster(){
   const n=Object.keys(degerBekleyen).length;
   const html=n
     ? `<span style="color:#ffb300">⚠ ${n} puan henüz buluta gitmedi${_fbCevrimici?' — gönderiliyor…':' — internet yok, cihazda saklı, bağlantı gelince otomatik gidecek'}</span>`
-    : `<span style="color:#8fb87a">✓ Tüm puanlar bulutta</span>`;
+    : `<span style="color:#35c3c9">✓ Tüm puanlar bulutta</span>`;
   document.querySelectorAll('.degerBekleyenDurum').forEach(el=>el.innerHTML=html);
 }
 function degerPuanGir(recId,konu,pIdx,val){
+  if(degerKilitUyar()){renderDegerTablo();return;}
   const ak=degerAnahtar();
   const n=parseFloat(String(val).replace(',','.'));
   const v=isNaN(n)?null:Math.max(0,Math.min(10,n));
@@ -5214,7 +5312,7 @@ function degerElleKaydet(){
   const n=Object.keys(degerBekleyen).length;
   const saat=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
   const msg=n?`💾 ${saat} — cihaza kaydedildi. ${n} puan internet gelince buluta gidecek.`:`💾 ${saat} — kaydedildi, tüm puanlar bulutta.`;
-  document.querySelectorAll('.degerSonKayit').forEach(el=>{el.textContent=msg;el.style.color=n?'#ffb300':'#8fb87a';});
+  document.querySelectorAll('.degerSonKayit').forEach(el=>{el.textContent=msg;el.style.color=n?'#ffb300':'#35c3c9';});
   toast(msg,n?'warn':'success');
 }
 function degerBaglantiIzle(){
@@ -5223,35 +5321,35 @@ function degerBaglantiIzle(){
     _fbCevrimici=!!s.val();
     if(_fbCevrimici)degerBekleyenGonder();else degerBekleyenGoster();
     if(_fbCevrimici&&fbYuklendi)mhGonder();else mhDurum();
+    if(_fbCevrimici)setTimeout(esGonder,500);else esGoster();
   });
 }
 function renderPuantorler(){
-  const el=document.getElementById('degerPuantorler');if(!el)return;
-  el.innerHTML=degerData.puantorler.map((p,i)=>`
+  const el=document.getElementById('degerPuantorler');if(!el)return;const K=degerKilitli()?'disabled':'',l=degerP();
+  el.innerHTML=l.map(({p,i})=>`
     <span style="display:inline-flex;align-items:center;gap:3px;background:var(--surf2);border:1px solid var(--brd);border-radius:var(--r);padding:3px 8px;font-size:11px;color:var(--txt)">
-      <input type="text" value="${e(p)}" onchange="puantorGuncelle(${i},this.value)"
+      <input type="text" ${K} value="${e(p)}" onchange="puantorGuncelle(${i},this.value)"
         style="background:none;border:none;color:var(--txt);font-size:11px;width:${Math.max(60,p.length*7)}px;font-family:inherit;padding:0">
-      ${degerData.puantorler.length>1?`<button onclick="puantorSil(${i})" style="background:none;border:none;color:var(--err);cursor:pointer;font-size:10px;padding:0 2px">✕</button>`:''}
+      ${l.length>1&&!K?`<button onclick="puantorSil(${i})" aria-label="${e(p)}, listeden çıkar" style="background:none;border:none;color:var(--err);cursor:pointer;font-size:10px;padding:0 2px">✕</button>`:''}
     </span>`).join('');
 }
+function degerKilitUyar(){if(!degerKilitli())return false;toast(degerYilNo()+' puanları kilitli.','warning');return true;}
 function puantorEkle(){
-  degerData.puantorler.push('Puantör '+(degerData.puantorler.length+1));
-  saveDeger();renderPuantorler();renderDegerTablo();
+  if(degerKilitUyar())return;
+  const l=[...degerPT()];l.push('Puantör '+(degerP().length+1));degerPYaz(l);renderPuantorler();renderDegerTablo();
 }
+// Puanı olan puantör çıkarılmaz; hiçbir puan silinmez
 function puantorSil(i){
-  if(degerData.puantorler.length<=1)return;
-  degerData.puantorler.splice(i,1);
-  // puanlar dizilerinden de sil
-  Object.values(degerData.puanlar).forEach(bData=>{
-    Object.values(bData).forEach(rData=>{
-      ['ilgi','verim','bakim'].forEach(k=>{if(rData[k])rData[k].splice(i,1);});
-    });
-  });
-  saveDegerTam();renderPuantorler();renderDegerTablo();
+  if(degerKilitUyar()||degerP().length<=1)return;
+  const ad_=degerPT()[i],Y='_'+degerYilNo();let n=0;
+  Object.entries(degerData.puanlar).forEach(([ak,b])=>{if(ak.endsWith(Y))Object.values(b).forEach(rd=>['ilgi','verim','bakim'].forEach(k=>{const v=degerArr(rd[k])[i];if(v!==null&&v!==undefined)n++;}));});
+  if(n){alert(`${ad_} bu yıl ${n} puan vermiş. Puanlar silinmesin diye listeden çıkarılamaz; adını değiştirebilirsiniz.`);return;}
+  if(!confirm(`${ad_} ${degerYilNo()} listesinden çıkarılsın mı? Diğer yıllar değişmez.`))return;
+  const l=[...degerPT()];l[i]='';degerPYaz(l);renderPuantorler();renderDegerTablo();
 }
 function puantorGuncelle(i,val){
-  degerData.puantorler[i]=val.trim()||('Puantör '+(i+1));
-  saveDeger();renderPuantorler();
+  if(degerKilitUyar())return;
+  const l=[...degerPT()];l[i]=val.trim()||('Puantör '+(i+1));degerPYaz(l);renderPuantorler();
 }
 function degerOrt(arr){
   const valid=arr.filter(v=>v!==null&&v!==undefined);
@@ -5270,22 +5368,22 @@ function renderDegerOrtalamalar(recId){
   document.querySelectorAll(`[id="dgort_${recId}"]`).forEach(gel=>gel.textContent=genel!==null?genel.toFixed(1):'—');
 }
 function renderDegerTablo(){
-  const wrap=document.getElementById('degerTabloWrap');if(!wrap)return;
+  const wrap=document.getElementById('degerTabloWrap');if(!wrap)return;const DY=degerYilNo(),KL=degerKilitli();
+  ['degerYil','degerYilFS'].forEach(x=>{const el=document.getElementById(x);if(el&&el!==document.activeElement)el.value=DY;});
   const bostan=(document.getElementById('degerBostan')?.value)||'Mutlukent';
   const ak=degerAnahtar();
   if(!degerData.puanlar[ak])degerData.puanlar[ak]={};
   // Bu bostana ait, parseli olan kursiyerler — parsel numarasına göre sıralı
-  const kursiyerler=recs.filter(r=>r.bostan===bostan&&r.parselNo&&r.onceki)
-    .sort((a,b)=>(a.parselNo||'').localeCompare(b.parselNo||'','tr',{numeric:true}));
+  const kursiyerler=degerKursiyerler(bostan);
   if(!kursiyerler.length){
-    wrap.innerHTML='<div style="padding:24px;text-align:center;color:var(--txtd);font-size:13px">Bu bostanda parseli olan kursiyer bulunmuyor.</div>';
+    wrap.innerHTML='<div style="padding:24px;text-align:center;color:var(--txtd);font-size:13px">'+DY+' yılında bu bostanda parseli olan kursiyer yok.<br>Kursiyerler parsel aldıkça tablo kendiliğinden dolar. Önceki yıllar için yılı değiştirin.</div>';
     return;
   }
-  const pCount=degerData.puantorler.length;
+  const PL=degerP(),pCount=PL.length;
   const konular=['ilgi','verim','bakim'];
   const konuLabel={ilgi:'İlgi',verim:'Parsel Verimi',bakim:'Bakım'};
 
-  let html=`<table style="width:100%;border-collapse:collapse;font-size:12px;background:var(--surf)">
+  let html=(KL?`<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surf2)"><span><strong>${DY}</strong> puanları kayıtlı ve kilitli.</span><button class="btn btns" style="min-height:40px" onclick="degerKilitAc()">Düzeltmek için aç</button></div>`:'')+`<table style="width:100%;border-collapse:collapse;font-size:12px;background:var(--surf)">
     <thead>
       <tr style="background:var(--bg2)">
         <th rowspan="2" style="padding:8px 10px;border:1px solid var(--brd);text-align:center;font-weight:600;color:var(--txt);width:30px">#</th>
@@ -5294,14 +5392,14 @@ function renderDegerTablo(){
   konular.forEach(k=>{
     html+=`<th colspan="${pCount+1}" style="padding:6px 8px;border:1px solid var(--brd);text-align:center;font-weight:600;color:var(--txt);background:var(--surf2)">${konuLabel[k]}</th>`;
   });
-  html+=`<th rowspan="2" style="padding:8px 10px;border:1px solid var(--brd);text-align:center;font-weight:700;color:var(--accb);background:rgba(143,184,122,.08);white-space:nowrap">Ort.</th></tr>
+  html+=`<th rowspan="2" style="padding:8px 10px;border:1px solid var(--brd);text-align:center;font-weight:700;color:var(--accb);background:rgba(53,195,201,.08);white-space:nowrap">Ort.</th></tr>
     <tr style="background:var(--bg2)">`;
   konular.forEach(()=>{
-    degerData.puantorler.forEach(p=>{
+    PL.forEach(({p})=>{
       const initials=p.split(/\s+/).map(w=>w.charAt(0).toLocaleUpperCase('tr')).join('');
       html+=`<th style="padding:4px 6px;border:1px solid var(--brd);text-align:center;font-weight:500;color:var(--txtm);font-size:10px;white-space:nowrap" title="${e(p)}">${e(initials)}</th>`;
     });
-    html+=`<th style="padding:4px 6px;border:1px solid var(--brd);text-align:center;font-weight:600;color:var(--txt);font-size:10px;background:rgba(143,184,122,.05)">Ort.</th>`;
+    html+=`<th style="padding:4px 6px;border:1px solid var(--brd);text-align:center;font-weight:600;color:var(--txt);font-size:10px;background:rgba(53,195,201,.05)">Ort.</th>`;
   });
   html+=`</tr></thead><tbody>`;
 
@@ -5314,21 +5412,21 @@ function renderDegerTablo(){
       <td style="padding:6px 10px;border:1px solid var(--brd);color:var(--txt);white-space:nowrap">${e(ad(r))}</td>`;
     konular.forEach(k=>{
       const arr=rd[k]||[];
-      for(let pi=0;pi<pCount;pi++){
+      for(const {i:pi} of PL){
         const val=arr[pi]!==null&&arr[pi]!==undefined?arr[pi]:'';
         html+=`<td style="padding:2px 4px;border:1px solid var(--brd);text-align:center">
-          <input type="number" min="0" max="10" step="0.5" value="${val}"
+          <input type="number" ${KL?'disabled':''} min="0" max="10" step="0.5" value="${val}"
             onchange="degerPuanGir('${r.id}','${k}',${pi},this.value)"
             style="width:42px;background:var(--bg2);color:var(--txt);border:1px solid var(--brd);border-radius:3px;padding:3px 4px;font-size:12px;text-align:center;font-family:'JetBrains Mono',monospace">
         </td>`;
       }
       const ort=degerOrt(arr);
-      html+=`<td id="dort_${r.id}_${k}" style="padding:4px 6px;border:1px solid var(--brd);text-align:center;font-weight:600;color:var(--txt);background:rgba(143,184,122,.05);font-family:'JetBrains Mono',monospace">${ort!==null?ort.toFixed(1):'—'}</td>`;
+      html+=`<td id="dort_${r.id}_${k}" style="padding:4px 6px;border:1px solid var(--brd);text-align:center;font-weight:600;color:var(--txt);background:rgba(53,195,201,.05);font-family:'JetBrains Mono',monospace">${ort!==null?ort.toFixed(1):'—'}</td>`;
     });
     const konuOrtlar=konular.map(k=>degerOrt(rd[k]||[]));
     const validOrt=konuOrtlar.filter(v=>v!==null);
     const genel=validOrt.length?validOrt.reduce((s,v)=>s+v,0)/validOrt.length:null;
-    html+=`<td id="dgort_${r.id}" style="padding:6px 8px;border:1px solid var(--brd);text-align:center;font-weight:700;font-size:14px;color:var(--accb);background:rgba(143,184,122,.08);font-family:'JetBrains Mono',monospace">${genel!==null?genel.toFixed(1):'—'}</td>
+    html+=`<td id="dgort_${r.id}" style="padding:6px 8px;border:1px solid var(--brd);text-align:center;font-weight:700;font-size:14px;color:var(--accb);background:rgba(53,195,201,.08);font-family:'JetBrains Mono',monospace">${genel!==null?genel.toFixed(1):'—'}</td>
     </tr>`;
   });
   html+=`</tbody></table>`;
@@ -5337,9 +5435,9 @@ function renderDegerTablo(){
 
 function degerSiraliData(){
   const bostan=(document.getElementById('degerBostan')?.value)||'Mutlukent';
-  const yil=(document.getElementById('degerYil')?.value)||'2026';
+  const yil=degerYilNo();
   const ak=bostan+'_'+yil;
-  const kursiyerler=recs.filter(r=>r.bostan===bostan&&r.parselNo&&r.onceki);
+  const kursiyerler=degerKursiyerler(bostan);
   const rows=kursiyerler.map(r=>{
     const rd=(degerData.puanlar[ak]||{})[r.id]||{ilgi:[],verim:[],bakim:[]};
     const konuOrtlar=['ilgi','verim','bakim'].map(k=>degerOrt(rd[k]||[]));
@@ -5355,7 +5453,7 @@ function degerBaslikHTML(bostan,yil){
   let bLabel={'Mutlukent':'Mutlukent Bostanı','Ata':'Ata Bostanı','Alacaatli':'Alacaatlı Mahalle Bostanı','Cigdem':'Çiğdem Emekli Kampüsü'}[bostan];
   if(!bLabel&&typeof customBostanlar!=='undefined'){const cb=customBostanlar.find(x=>x.bostanKod===bostan);if(cb)bLabel=cb.ad;}
   if(!bLabel)bLabel=bostan;
-  const puantorInitials=degerData.puantorler.map(p=>p.split(/\s+/).map(w=>w.charAt(0).toLocaleUpperCase('tr')).join('.')).join(', ');
+  const puantorInitials=degerP().map(({p})=>p.split(/\s+/).map(w=>w.charAt(0).toLocaleUpperCase('tr')).join('.')).join(', ');
   return`<div style="text-align:center;margin-bottom:16px">
     <div style="font-size:11px;color:#666;margin-bottom:4px">T.C. Çankaya Belediyesi · Kent Tarım Birimi</div>
     <div style="font-size:18px;font-weight:700;color:#222">${bLabel} — ${yil} Yılı</div>
@@ -5366,7 +5464,7 @@ function degerBaslikHTML(bostan,yil){
 
 function degerTabloHTML(data,forPrint){
   const {bostan,yil,rows}=data;
-  const pCount=degerData.puantorler.length;
+  const PL=degerP(),pCount=PL.length;
   const konular=['ilgi','verim','bakim'];
   const konuLabel={ilgi:'İlgi',verim:'Parsel Verimi',bakim:'Bakım'};
   const c=forPrint?'color:#222;':'color:var(--txt);';
@@ -5383,7 +5481,7 @@ function degerTabloHTML(data,forPrint){
   html+=`<th style="padding:6px;${brd}text-align:center;font-weight:700;${forPrint?'color:#2e7d32;':'color:var(--accb);'}">Ort.</th>
     </tr><tr style="${bg}"><th style="${brd}"></th><th style="${brd}"></th><th style="${brd}"></th>`;
   konular.forEach(()=>{
-    degerData.puantorler.forEach(p=>{
+    PL.forEach(({p})=>{
       const ini=p.split(/\s+/).map(w=>w.charAt(0).toLocaleUpperCase('tr')).join('');
       html+=`<th style="padding:3px 4px;${brd}text-align:center;font-weight:500;font-size:9px;${forPrint?'color:#666;':'color:var(--txtm);'}" title="${e(p)}">${e(ini)}</th>`;
     });
@@ -5399,14 +5497,14 @@ function degerTabloHTML(data,forPrint){
       <td style="padding:5px 6px;${brd}${c}">${e(ad(r))}</td>`;
     konular.forEach((k,ki)=>{
       const arr=rd[k]||[];
-      for(let pi=0;pi<pCount;pi++){
+      for(const {i:pi} of PL){
         const val=arr[pi];
         html+=`<td style="padding:4px;${brd}text-align:center;font-family:monospace;${c}">${val!==null&&val!==undefined?val:'—'}</td>`;
       }
       const ort=konuOrtlar[ki];
       html+=`<td style="padding:4px;${brd}text-align:center;font-weight:600;font-family:monospace;${c}">${ort!==null?ort.toFixed(1):'—'}</td>`;
     });
-    html+=`<td style="padding:5px 8px;${brd}text-align:center;font-weight:700;font-size:13px;${forPrint?'color:#2e7d32;background:#e8f5e9;':'color:var(--accb);background:rgba(143,184,122,.08);'}font-family:monospace">${genel!==null?genel.toFixed(1):'—'}</td></tr>`;
+    html+=`<td style="padding:5px 8px;${brd}text-align:center;font-weight:700;font-size:13px;${forPrint?'color:#2e7d32;background:#e8f5e9;':'color:var(--accb);background:rgba(53,195,201,.08);'}font-family:monospace">${genel!==null?genel.toFixed(1):'—'}</td></tr>`;
   });
   html+=`</tbody></table>`;
   return html;
@@ -5416,7 +5514,7 @@ function degerTamSayfa(){
   const fs=document.getElementById('degerFullscreen');
   fs.style.display='block';
   document.getElementById('degerBostanFS').value=document.getElementById('degerBostan').value;
-  document.getElementById('degerYilFS').value=document.getElementById('degerYil').value;
+  document.getElementById('degerYilFS').value=degerYilNo();
   renderDegerTabloFS();
   // Puantör chips'lerini kopyala
   const src=document.getElementById('degerPuantorler');
@@ -5456,12 +5554,12 @@ function degerYazdir(){
 
 function degerCSV(){
   const data=degerSiraliData();
-  const pCount=degerData.puantorler.length;
+  const PL=degerP();
   const konular=['ilgi','verim','bakim'];
   const konuLabel={ilgi:'İlgi',verim:'Parsel Verimi',bakim:'Bakım'};
   let csv='Sıra;Parsel No;Ad Soyad';
   konular.forEach(k=>{
-    degerData.puantorler.forEach(p=>csv+=';'+konuLabel[k]+' ('+p+')');
+    PL.forEach(({p})=>csv+=';'+konuLabel[k]+' ('+p+')');
     csv+=';'+konuLabel[k]+' Ort.';
   });
   csv+=';Ortalama\n';
@@ -5469,7 +5567,7 @@ function degerCSV(){
     csv+=(idx+1)+';'+row.r.parselNo+';'+ad(row.r);
     konular.forEach((k,ki)=>{
       const arr=row.rd[k]||[];
-      for(let pi=0;pi<pCount;pi++)csv+=';'+(arr[pi]!==null&&arr[pi]!==undefined?String(arr[pi]).replace('.',','):'');
+      for(const {i:pi} of PL)csv+=';'+(arr[pi]!==null&&arr[pi]!==undefined?String(arr[pi]).replace('.',','):'');
       const ort=row.konuOrtlar[ki];
       csv+=';'+(ort!==null?ort.toFixed(1).replace('.',','):'');
     });
@@ -5485,12 +5583,12 @@ function parselNoOfAta(parselId){ return'P'+parselId; }
 function kurByParselNo(no){
   if(!no)return null;
   const n=String(no).trim().toUpperCase();
-  return recs.find(r=>r.parselNo&&r.parselNo.trim().toUpperCase()===n)||null;
+  return kursiyerlerByParselNo(n)[0]||null;
 }
 function kursiyerlerByParselNo(no){
   if(!no)return[];
   const n=String(no).trim().toUpperCase();
-  return recs.filter(r=>r.parselNo&&r.parselNo.trim().toUpperCase()===n);
+  return parselSonYil(recs.filter(r=>r.parselNo&&r.parselNo.trim().toUpperCase()===n));
 }
 function parselMatches(parselNo,q){
   if(!q)return false;
@@ -5505,7 +5603,7 @@ function switchPTab(tab){
     const btn=document.getElementById('ptab_'+t);if(!btn)return;
     const active=t===tab;
     btn.style.background=active?'var(--acc)':'var(--surf)';
-    btn.style.color=active?'#0d1410':'var(--txtm)';
+    btn.style.color=active?'#081224':'var(--txtm)';
     btn.style.borderColor=active?'var(--acc)':'var(--brdl)';
     btn.style.fontWeight=active?'600':'500';
   });
@@ -5567,8 +5665,8 @@ function renderMutPlan(){
   }
   function kasaU(k){
     const isBati=k.kol==='bati';
-    const kasaRenk=isBati?'rgba(143,184,122,.6)':'rgba(122,163,197,.6)';
-    const kasaBg=isBati?'rgba(143,184,122,.07)':'rgba(122,163,197,.07)';
+    const kasaRenk=isBati?'rgba(53,195,201,.6)':'rgba(143,176,255,.6)';
+    const kasaBg=isBati?'rgba(53,195,201,.07)':'rgba(143,176,255,.07)';
     const txtRenk=isBati?'var(--accb)':'var(--info)';
     if(isBati){
       return`<div style="display:flex;flex-direction:column">
@@ -5623,7 +5721,7 @@ function renderMutPlan(){
     const ortaTd = ortaNo
       ? `<td rowspan="1" style="padding:0 12px;vertical-align:middle;text-align:center">${ortaKasaCell(ortaNo)}</td>`
       : `<td style="padding:0 12px;vertical-align:middle;text-align:center">
-          <div style="width:3px;height:50px;background:linear-gradient(to bottom,rgba(143,184,122,.2),rgba(122,163,197,.2));margin:0 auto;border-radius:2px"></div>
+          <div style="width:3px;height:50px;background:linear-gradient(to bottom,rgba(53,195,201,.2),rgba(143,176,255,.2));margin:0 auto;border-radius:2px"></div>
         </td>`;
     return`<tr>
       <td style="padding:6px 0;vertical-align:middle;width:42%">${kasaU(kb)}</td>
@@ -5635,9 +5733,9 @@ function renderMutPlan(){
   el.innerHTML=`
   <div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:16px 20px">
     <div style="display:grid;grid-template-columns:1fr 110px 1fr;margin-bottom:12px;gap:6px">
-      <div style="text-align:center;padding:6px;background:rgba(143,184,122,.08);border-radius:var(--r);border:1px solid rgba(143,184,122,.2);font-size:11px;font-weight:700;color:var(--accb)">⊏ BATI (Çift: 2,4…18)</div>
+      <div style="text-align:center;padding:6px;background:rgba(53,195,201,.08);border-radius:var(--r);border:1px solid rgba(53,195,201,.2);font-size:11px;font-weight:700;color:var(--accb)">⊏ BATI (Çift: 2,4…18)</div>
       <div style="text-align:center;padding:6px;background:rgba(212,167,106,.08);border-radius:var(--r);border:1px solid rgba(212,167,106,.25);font-size:11px;font-weight:700;color:var(--warn)">⚘ ORTA (O1—O5)</div>
-      <div style="text-align:center;padding:6px;background:rgba(122,163,197,.08);border-radius:var(--r);border:1px solid rgba(122,163,197,.2);font-size:11px;font-weight:700;color:var(--info)">DOĞU (Tek: 1,3…17) ⊐</div>
+      <div style="text-align:center;padding:6px;background:rgba(143,176,255,.08);border-radius:var(--r);border:1px solid rgba(143,176,255,.2);font-size:11px;font-weight:700;color:var(--info)">DOĞU (Tek: 1,3…17) ⊐</div>
     </div>
     <div style="overflow-x:auto"><div style="min-width:420px">
       <table style="margin:0 auto;border-collapse:separate;border-spacing:0 2px"><tbody>${satirlar}</tbody></table>
@@ -5767,7 +5865,7 @@ function openParselEdit(tip,id,taraf){
           <div style="font-size:13px;font-weight:600;color:${isB?'var(--warn)':'var(--txt)'}">${isB?'🌿':''} ${e(isB?'Bostan Yönetimi':ad(r))}</div>
           <div style="font-size:11px;color:var(--txtm)">${isB?'Yönetim parseli':e(r.telefon||'')+' '+(r.donem?'· '+e(r.donem):'')}</div>
         </div>
-        <span style="font-size:11px;padding:2px 8px;border-radius:8px;background:${isB?'rgba(212,167,106,.2)':'rgba(143,184,122,.2)'};color:${isB?'var(--warn)':'var(--accb)'};font-family:'JetBrains Mono',monospace">${e(pNo)}</span>
+        <span style="font-size:11px;padding:2px 8px;border-radius:8px;background:${isB?'rgba(212,167,106,.2)':'rgba(53,195,201,.2)'};color:${isB?'var(--warn)':'var(--accb)'};font-family:'JetBrains Mono',monospace">${e(pNo)}</span>
         <button onclick="kurParselSil('${r.id}')" style="background:none;border:1px solid rgba(200,112,96,.3);color:var(--err);border-radius:4px;padding:3px 8px;cursor:pointer">✕</button>
       </div>`;
     }
@@ -5779,7 +5877,7 @@ function openParselEdit(tip,id,taraf){
     }
 
     body.innerHTML=`
-      <div style="background:rgba(143,184,122,.08);border:1px solid rgba(143,184,122,.2);border-radius:var(--r);padding:8px 12px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accb)">
+      <div style="background:rgba(53,195,201,.08);border:1px solid rgba(53,195,201,.2);border-radius:var(--r);padding:8px 12px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accb)">
         Parsel No: <strong>${pNo}</strong>
       </div>
       <div style="font-size:12px;color:var(--txtm);margin-bottom:8px;font-weight:600">Bu parsele atanmış kursiyerler:</div>
@@ -5814,12 +5912,12 @@ function openParselEdit(tip,id,taraf){
     function kurRowAta(r){
       const isB=isBostanRec(r);
       return`<div class="prs-kur-row" data-id="${r.id}"
-        style="display:flex;gap:8px;align-items:center;padding:8px 10px;background:${isB?'rgba(212,167,106,.12)':'rgba(122,163,197,.1)'};border:1px solid ${isB?'rgba(212,167,106,.5)':'rgba(122,163,197,.3)'};border-radius:var(--r);margin-bottom:6px">
+        style="display:flex;gap:8px;align-items:center;padding:8px 10px;background:${isB?'rgba(212,167,106,.12)':'rgba(143,176,255,.1)'};border:1px solid ${isB?'rgba(212,167,106,.5)':'rgba(143,176,255,.3)'};border-radius:var(--r);margin-bottom:6px">
         <div style="flex:1">
           <div style="font-size:13px;font-weight:600;color:${isB?'var(--warn)':'var(--txt)'}">${isB?'🌿':''} ${e(isB?'Bostan Yönetimi':ad(r))}</div>
           <div style="font-size:11px;color:var(--txtm)">${isB?'Yönetim parseli':e(r.telefon||'')+' '+(r.donem?'· '+e(r.donem):'')}</div>
         </div>
-        <span style="font-size:11px;padding:2px 8px;border-radius:8px;background:${isB?'rgba(212,167,106,.2)':'rgba(122,163,197,.2)'};color:${isB?'var(--warn)':bColor};font-family:'JetBrains Mono',monospace">${e(pNo)}</span>
+        <span style="font-size:11px;padding:2px 8px;border-radius:8px;background:${isB?'rgba(212,167,106,.2)':'rgba(143,176,255,.2)'};color:${isB?'var(--warn)':bColor};font-family:'JetBrains Mono',monospace">${e(pNo)}</span>
         <button onclick="kurParselSil('${r.id}')" style="background:none;border:1px solid rgba(200,112,96,.3);color:var(--err);border-radius:4px;padding:3px 8px;cursor:pointer">✕</button>
       </div>`;
     }
@@ -5831,7 +5929,7 @@ function openParselEdit(tip,id,taraf){
     }
 
     body.innerHTML=`
-      <div style="background:rgba(122,163,197,.08);border:1px solid rgba(122,163,197,.2);border-radius:var(--r);padding:8px 12px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:${bColor}">
+      <div style="background:rgba(143,176,255,.08);border:1px solid rgba(143,176,255,.2);border-radius:var(--r);padding:8px 12px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:${bColor}">
         Parsel No: <strong>${pNo}</strong>
       </div>
       <div style="font-size:12px;color:var(--txtm);margin-bottom:8px;font-weight:600">Bu parsele atanmış kursiyerler:</div>
@@ -6047,7 +6145,7 @@ function setMutView(v){
   document.getElementById('mutPlan').style.display=v==='2d'?'block':'none';
   document.getElementById('mut3D').style.display=v==='3d'?'block':'none';
   const btn2=document.getElementById('btn2D'),btn3=document.getElementById('btn3D');
-  if(btn2){btn2.style.background=v==='2d'?'var(--acc)':'var(--surf)';btn2.style.color=v==='2d'?'#0d1410':'var(--txtm)';btn2.style.borderColor=v==='2d'?'var(--acc)':'var(--brdl)';btn2.style.fontWeight=v==='2d'?'700':'500';}
+  if(btn2){btn2.style.background=v==='2d'?'var(--acc)':'var(--surf)';btn2.style.color=v==='2d'?'#081224':'var(--txtm)';btn2.style.borderColor=v==='2d'?'var(--acc)':'var(--brdl)';btn2.style.fontWeight=v==='2d'?'700':'500';}
   if(btn3){btn3.style.background=v==='3d'?'var(--warn)':'var(--surf)';btn3.style.color=v==='3d'?'#1a1000':'var(--txtm)';btn3.style.borderColor=v==='3d'?'var(--warn)':'var(--brdl)';btn3.style.fontWeight=v==='3d'?'700':'500';}
   if(v==='3d')m3Ac();
 }
@@ -6063,7 +6161,7 @@ const m3Ad=r=>ad(r).replace(/\s+/g,' ').toLocaleLowerCase('tr').replace(/(^|[\s\
 // "Parsel Verilenler" listesindeki Mutlukent satırları; aynı parseldekiler alfabetik
 function m3Liste(){
   const q=(document.getElementById('parselArama')?.value||'').toLocaleLowerCase('tr').trim(),m=new Map(),no=r=>(r.parselNo||'').trim().toUpperCase().replace(/^K(?=\d)/,'');
-  recs.filter(r=>r&&r.onceki&&r.bostan==='Mutlukent'&&!isBostanRec(r)&&no(r)).forEach(r=>{const n=no(r);if(!m.has(n))m.set(n,{no:n,ad:[],vur:false});const o=m.get(n);o.ad.push(m3Ad(r));if(q&&(n.toLocaleLowerCase('tr')===q||ad(r).toLocaleLowerCase('tr').includes(q)))o.vur=true;});
+  parselSonYil(recs.filter(r=>r&&r.onceki&&r.bostan==='Mutlukent'&&!isBostanRec(r)&&no(r))).forEach(r=>{const n=no(r);if(!m.has(n))m.set(n,{no:n,ad:[],vur:false});const o=m.get(n);o.ad.push(m3Ad(r));if(q&&(n.toLocaleLowerCase('tr')===q||ad(r).toLocaleLowerCase('tr').includes(q)))o.vur=true;});
   m.forEach(o=>o.ad.sort((a,b)=>a.localeCompare(b,'tr')));
   recs.filter(r=>isBostanRec(r)&&/^\d+[AB]$/.test(no(r))).forEach(r=>{const n=no(r);if(!m.has(n))m.set(n,{no:n,ad:['Bostan Yönetimi'],birim:true,vur:!!q&&n.toLocaleLowerCase('tr')===q});});
   return[...m.values()];
@@ -6088,13 +6186,13 @@ window.addEventListener('message',ev=>{
 let _ataView='2d',a3Hazir=false;
 function setAtaView(v){
   _ataView=v;document.getElementById('ataPlan').style.display=v==='2d'?'block':'none';document.getElementById('ata3D').style.display=v==='3d'?'block':'none';
-  [['btnAta2D','2d','var(--acc)','#0d1410'],['btnAta3D','3d','var(--warn)','#1a1000']].forEach(([i,k,b,c])=>{const x=document.getElementById(i),o=v===k;x.style.background=o?b:'';x.style.color=o?c:'';x.style.fontWeight=o?'700':'';x.setAttribute('aria-pressed',o);});
+  [['btnAta2D','2d','var(--acc)','#081224'],['btnAta3D','3d','var(--warn)','#1a1000']].forEach(([i,k,b,c])=>{const x=document.getElementById(i),o=v===k;x.style.background=o?b:'';x.style.color=o?c:'';x.style.fontWeight=o?'700':'';x.setAttribute('aria-pressed',o);});
   if(v==='3d'){const k=document.getElementById('a3Kap');if(!k.firstChild){const f=document.createElement('iframe');f.src='./ata3d/?v=2';f.title='Ata Bostanı 3D gezinti';f.allow='fullscreen';k.appendChild(f);}a3Guncelle();}
 }
 function a3Gonder(m){const f=document.querySelector('#a3Kap iframe');if(f&&a3Hazir)f.contentWindow.postMessage(m,location.origin);}
 function a3Liste(){
   const q=(document.getElementById('parselArama')?.value||'').toLocaleLowerCase('tr').trim(),m=new Map(),no=r=>{const x=/^P?\s*([1-8])$/.exec((r.parselNo||'').trim().toUpperCase());return x?'P'+x[1]:'';};
-  recs.filter(r=>r&&r.onceki&&r.bostan==='Ata'&&!isBostanRec(r)&&no(r)).forEach(r=>{const n=no(r);if(!m.has(n))m.set(n,{no:n,ad:[],vur:false});const o=m.get(n);o.ad.push(m3Ad(r));if(q&&(n.toLocaleLowerCase('tr')===q||ad(r).toLocaleLowerCase('tr').includes(q)))o.vur=true;});
+  parselSonYil(recs.filter(r=>r&&r.onceki&&r.bostan==='Ata'&&!isBostanRec(r)&&no(r))).forEach(r=>{const n=no(r);if(!m.has(n))m.set(n,{no:n,ad:[],vur:false});const o=m.get(n);o.ad.push(m3Ad(r));if(q&&(n.toLocaleLowerCase('tr')===q||ad(r).toLocaleLowerCase('tr').includes(q)))o.vur=true;});
   m.forEach(o=>o.ad.sort((a,b)=>a.localeCompare(b,'tr')));
   recs.filter(r=>isBostanRec(r)&&/^P[1-8]$/i.test((r.parselNo||'').trim())).forEach(r=>{const n=no(r);if(!m.has(n))m.set(n,{no:n,ad:['Bostan Yönetimi'],birim:true,vur:!!q&&n.toLocaleLowerCase('tr')===q});});
   return[...m.values()];
@@ -6130,22 +6228,29 @@ function updateDonemToggleUI(){
   const aktif=cfg.aktifDonemFiltre&&cfg.donem;
   label.textContent=aktif?cfg.donem:'Tüm dönemler';
   badge.textContent=aktif?'AKTİF':'TÜMÜ';
-  badge.style.background=aktif?'rgba(143,184,122,.15)':'rgba(122,163,197,.15)';
+  badge.style.background=aktif?'rgba(53,195,201,.15)':'rgba(143,176,255,.15)';
   badge.style.color=aktif?'var(--accb)':'var(--info)';
   label.style.color=aktif?'var(--accb)':'var(--info)';
-  if(pill)pill.style.borderColor=aktif?'var(--accd)':'rgba(122,163,197,.4)';
+  if(pill)pill.style.borderColor=aktif?'var(--accd)':'rgba(143,176,255,.4)';
 }
 const DONEM_ACIKLAMA={
   tasi:'Parsel almamış kursiyerlerin yeni döneme birer kopyasını açar. Eski kayıtlar kendi döneminde, ders sayılarıyla kalır.',
   temiz:'Sadece aktif dönem adını değiştirir. Eski kayıtlar kendi döneminde kalır.'
 };
 document.addEventListener('change',ev=>{if(ev.target.id==='yeniDonemMod'){const el=document.getElementById('yeniDonemAciklama');if(el)el.textContent=DONEM_ACIKLAMA[ev.target.value]||'';}});
+// Kopyalanacak kursiyerler: biten dönemin parsel almamışları; yeni dönemde zaten kaydı olan atlanır
+function donemKopyaListe(ad_){
+  const uy=dn=>dn?recs.filter(r=>!r.onceki&&!isBostanRec(r)&&hrtDonemUy(r,dn)):[];let l=uy(cfg.donem);if(!l.length||cfg.donem===ad_)l=uy(cfg.donemOnceki);
+  const v=new Set();recs.filter(r=>(r.donem||'')===ad_).forEach(r=>{v.add(adNorm(r));tlNo(r).forEach(t=>v.add(adNorm(r)+t));});
+  return l.filter(r=>(r.donem||'')!==ad_&&!v.has(adNorm(r)));
+}
 function previewYeniDonem(){
   const ad=(document.getElementById('yeniDonemAd').value||'').trim();
   const mod=document.getElementById('yeniDonemMod').value;
   const el=document.getElementById('yeniDonemPreview');
   if(!ad){el.innerHTML='<p style="color:var(--err);font-size:13px">⚠ Yeni dönem adı girin.</p>';return;}
-  const aktif=recs.filter(r=>!r.onceki&&!isBostanRec(r)&&hrtDonemUy(r,cfg.donem));
+  if(!yilOf(ad)){el.innerHTML='<p style="color:var(--err);font-size:13px">⚠ Dönem adında yıl olmalı, örneğin 2027.</p>';return;}
+  const aktif=donemKopyaListe(ad);
   let html=`<div style="background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);padding:14px;font-size:13px"><strong>Önizleme: "${ad}"</strong><br><br>`;
   if(mod==='tasi')html+=`• <strong>${aktif.length}</strong> kursiyerin yeni döneme kopyası açılır<br>• Eski kayıtların hepsi kendi döneminde kalır`;
   else html+=`• Dönem adı değişir, veri dokunulmaz`;
@@ -6155,15 +6260,17 @@ function baslatYeniDonem(){
   const ad=(document.getElementById('yeniDonemAd').value||'').trim();
   const mod=document.getElementById('yeniDonemMod').value;
   if(!ad){toast('Yeni dönem adı girin.','error');return;}
-  if(!confirm('"'+ad+'" dönemini başlatmak istiyor musun?'))return;
-  if(ad===cfg.donem){toast('Bu dönem zaten aktif.','warning');return;}
+  if(!yilOf(ad)){toast('Dönem adında yıl olmalı, örneğin 2027.','error');return;}
+  if(ad===cfg.donem&&mod!=='tasi'){toast('Bu dönem zaten aktif.','warning');return;}
+  const kop=mod==='tasi'?donemKopyaListe(ad):[];
+  if(!confirm('"'+ad+'" dönemi başlatılsın mı?'+(kop.length?'\n'+kop.length+' kursiyerin bu döneme kopyası açılacak.':'')+'\n\nEski kayıtlar ve puanlar kendi yılında kalır.'))return;
   dyAl('yeni-donem-oncesi');gyAl('Yeni dönemden önce');
   let n=0;
   if(mod==='tasi'){ // yalnız biten dönemin kursiyerleri kopyalanır; eski kayıtlara dokunulmaz
-    const yeni=recs.filter(r=>!r.onceki&&!isBostanRec(r)&&hrtDonemUy(r,cfg.donem)).map(r=>{const y={...r,id:uid(),donem:ad,ders:0,parsel:false,parselNo:'',durum:'',aciklama:'',ts:new Date().toISOString()};delete y.dz;return y;});
+    const yeni=kop.map(r=>{const y={...r,id:uid(),donem:ad,ders:0,parsel:false,parselNo:'',durum:'',aciklama:'',ts:new Date().toISOString()};delete y.dz;return y;});
     n=yeni.length;recs=recs.concat(yeni);
   }
-  cfg.donem=ad;cfg.aktifDonemFiltre=true;
+  if(cfg.donem!==ad){cfg.donemOnceki=cfg.donem;cfg.donem=ad;}cfg.aktifDonemFiltre=true;
   localStorage.setItem(SET_K,JSON.stringify(cfg));
   donemFiltreUygula();updateDonemToggleUI();saveData();
   toast(mod==='tasi'?n+' kursiyer yeni döneme kopyalandı.':'Aktif dönem: '+ad);
@@ -6464,7 +6571,7 @@ switchPTab=function(tab){
     const btn=document.getElementById('ptab_'+t);if(!btn)return;
     const active=t===tab;
     btn.style.background=active?'var(--acc)':'var(--surf)';
-    btn.style.color=active?'#0d1410':'var(--txtm)';
+    btn.style.color=active?'#081224':'var(--txtm)';
     btn.style.borderColor=active?'var(--acc)':'var(--brdl)';
     btn.style.fontWeight=active?'600':'500';
   });
@@ -6588,7 +6695,7 @@ updateParselBadge=function(){
 //═══════════════════════════════════════════════
 let hrtV=null,hrtMap=null,hrtKat=null,hrtSecili=null,hrtSonuc=null,hrtYukleniyor=null,hrtSigdir=true;
 const hrtF={bostan:'',donem:null,parsel:''};
-const HRT_RENK=['#c7e5bd','#8fca88','#4fa55c','#237a3d','#0b4a22'];
+const HRT_RENK=['#c3e6f0','#7cc6dc','#3498bd','#17659a','#0b2f66'];
 const HRT_BOSTAN={Mutlukent:'Mutlukent',Ata:'Ata',Alacaatli:'Alacaatlı',Cigdem:'Çiğdem'};
 const hrtNorm=s=>String(s||'').toLocaleLowerCase('tr').replace(/[âîû]/g,c=>({'â':'a','î':'i','û':'u'}[c]))
   .replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'}[c])).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -6811,7 +6918,7 @@ function renderHarita(){
   });
   S.g.forEach(x=>{
     const sec=hrtSecili===x.m.i,n=x.r.length,tik=()=>hrtMahalleSec(x.m.i);
-    L.polygon(x.m.poly,{color:sec?'#d9480f':'#1b4d29',weight:sec?4:1.5,fillColor:renk(n),fillOpacity:hrt3d?.38:.68}).bindTooltip(`${e(x.m.et)}: ${n} kursiyer`,{sticky:true}).on('click',tik).addTo(hrtKat);
+    L.polygon(x.m.poly,{color:sec?'#d9480f':'#0f4a80',weight:sec?4:1.5,fillColor:renk(n),fillOpacity:hrt3d?.38:.68}).bindTooltip(`${e(x.m.et)}: ${n} kursiyer`,{sticky:true}).on('click',tik).addTo(hrtKat);
     if(hrt3d){hrtSutun(x,n,mx,sec?'#e8590c':renk(n),tik);return;}
     const b=Math.min(40,24+Math.round(Math.sqrt(n)*2));
     L.marker(x.m.c,{icon:L.divIcon({className:'',html:`<div class="hrt-say" style="width:${b}px;height:${b}px">${n}</div>`,iconSize:[b,b]}),title:`${x.m.et}: ${n} kursiyer`,zIndexOffset:n}).on('click',tik).addTo(hrtKat);
@@ -7469,7 +7576,7 @@ try{arVeri=JSON.parse(localStorage.getItem(AR_KEY)||'{}')||{};arBek=JSON.parse(l
 const AR_NOT={B:'Bahçıvanlık eğitimi başvurusu',G:'Grup listesinden; iletişim bilgisi yok'};
 const arSakla=()=>{try{localStorage.setItem(AR_KEY,JSON.stringify(arVeri));localStorage.setItem(ARB_KEY,JSON.stringify(arBek));}catch(ex){console.warn('arşiv saklanamadı',ex);}};
 const arListe=()=>Object.values(arVeri).filter(r=>r&&r.id);
-const arYil=r=>{const y=x=>{const m=/^(20\d\d)/.exec(String(x||''));return m?+m[1]:0;};return y(r.donem)||y(r.tarih);};
+const arYil=r=>yilOf(r.donem)||yilOf(r.tarih);
 // Bulunulan yıl; o yıla henüz kayıt girilmediyse kaydı olan son yıl
 function arBuYil(){const y=new Date().getFullYear(),l=recs.filter(r=>!isBostanRec(r)).map(arYil).filter(x=>x&&x<=y);return l.length?Math.max(...l):y;}
 const arYillar=()=>{const m={};recs.filter(r=>!isBostanRec(r)).concat(arListe()).forEach(r=>{const y=arYil(r);m[y]=(m[y]||0)+1;});return Object.entries(m).map(([y,n])=>[+y,n]).sort((a,b)=>b[0]-a[0]);};
@@ -7605,6 +7712,7 @@ function safeInit(){
   try{loadKaraListe();}catch(e){console.error('loadKaraListe:',e);}
   try{takYukle();}catch(e){console.error('takYukle:',e);}
   if(cfg.donem&&cfg.aktifDonemFiltre){['all','mut','ata','alc','cig',...(typeof customBostanlar!=='undefined'?customBostanlar:[]).map(b=>b.tabId)].forEach(sc=>{if(F[sc])F[sc].donem=cfg.donem;});}
+  try{donemYilGec();esTabanHepsi();}catch(e){console.error('esTaban:',e);}
   try{updateDonemToggleUI();}catch(e){console.error('updateDonemToggleUI:',e);}
   try{renderAll();}catch(e){console.error('renderAll:',e);}
   try{updSync();}catch(e){console.error('updSync:',e);}
@@ -7638,7 +7746,7 @@ function safeInit(){
       } else {
         fbDurumGoster('bos');
         // Bulutta veri yok — mevcut veriyi buluta ilk kez yükle
-        fbKaydet();
+        fbAcilYukle();
         toast('☁ Veriler buluta yüklendi (ilk kurulum)');
       }
     });

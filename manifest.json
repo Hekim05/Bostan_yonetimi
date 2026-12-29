@@ -4,8 +4,8 @@
   "description": "Çankaya Belediyesi Kent Tarım Birimi - Bostan Yönetim Paneli",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#0d1410",
-  "theme_color": "#0d1410",
+  "background_color": "#081224",
+  "theme_color": "#081224",
   "orientation": "any",
   "lang": "tr",
   "icons": [

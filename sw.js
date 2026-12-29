@@ -1,7 +1,9 @@
-const CACHE_NAME = 'kbys-v32';
+const CACHE_NAME = 'kbys-v33';
 // Ata 3D modeli: dosya adı değişmedikçe yeniden inmez
 const MODEL = 'kbys3d-ata-2';
 const modelMi = u => /\/ata3d\/ata-\d+\.(glb|json)$/.test(u) || u.startsWith('https://cdn.jsdelivr.net/npm/three@0.180.0/');
+// Firebase kütüphanesi: sürümü adresinde yazılı, değişmez; internetsiz açılışta da çalışsın
+const KUTUP = 'kbys3d-kutup-1';
 const STATIC_ASSETS = [
   'index.html',
   'manifest.json',
@@ -25,7 +27,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k.startsWith('kbys') && k !== CACHE_NAME && k !== MODEL).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k.startsWith('kbys') && k !== CACHE_NAME && k !== MODEL && k !== KUTUP).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -35,6 +37,10 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   // Firebase ve API isteklerini bypass et (her zaman ağdan)
   const url = event.request.url;
+  if (event.request.method === 'GET' && url.startsWith('https://www.gstatic.com/firebasejs/')) {
+    event.respondWith(caches.open(KUTUP).then(c => c.match(event.request, { ignoreVary: true }).then(h => h || fetch(event.request).then(r => { event.waitUntil(c.put(event.request, r.clone())); return r; }))));
+    return;
+  }
   if (
     url.includes('firebase') ||
     url.includes('googleapis') ||
