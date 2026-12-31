@@ -346,6 +346,14 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 .sr-ac{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){.ac-led.yan,.acil .ac-y{animation:none}}
 
+.gy-b{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;text-align:left;font:inherit;color:var(--txt);cursor:pointer}.gy-b>span{display:block}.gy-b:hover{border-color:var(--acc)}.gy-b:active{transform:translateY(2px)}
+.gy-top{margin:4px 0 12px;color:var(--txtm);font-size:15px}.gy-top b{font:600 40px/1.1 Fraunces,serif;color:var(--accb);margin-right:4px}
+.gy-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}.gy-y{display:flex;flex-wrap:wrap;gap:9px}.gy-y .gy-d{flex:1 1 88px}
+.gy-k,.gy-d{padding:10px 12px;border:1px solid var(--brd);border-radius:var(--rl);background:var(--bg2);color:var(--txt);box-shadow:var(--kb1)}.gy-k small,.gy-d small{display:block;font-size:12px;color:var(--txtm)}.gy-k b,.gy-d b{display:block;font-size:20px;line-height:1.3}
+.gy-d{min-height:58px;font:inherit;text-align:center;cursor:pointer}.gy-d.sec{border-color:var(--acc);background:var(--accd)}.gy-d.sec small{color:#fff}.gy-d:active{transform:translateY(2px);box-shadow:var(--kb0)}.gy-d:focus-visible,.gy-b:focus-visible{outline:2px solid var(--accb);outline-offset:2px}
+
+@media(max-width:480px){.ptabs{width:100%}.ptabs button{flex:1 1 auto;padding:8px 4px!important;font-size:12px!important}}
+
 /* ── KABARTMA: ışık üstten; kutular ve düğmeler yüzeyden kalkık, yazı kutuları içe gömük ── */
 :root{--kb1:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.5),0 4px 8px rgba(0,0,0,.32);
 --kb2:inset 0 1px 0 rgba(255,255,255,.1),inset 1px 0 0 rgba(255,255,255,.03),inset 0 -2px 0 rgba(0,0,0,.24),0 2px 3px rgba(0,0,0,.4),0 10px 22px rgba(0,0,0,.34);
@@ -452,11 +460,12 @@ input[type=date],input[type=time],input[type=month]{color-scheme:dark}
     <div class="sc blue"><div class="sl">Ata Bostanı</div><div class="sv" id="sA">0</div><div class="sm" id="sAp">parsel isteyen: 0</div></div>
     <div class="sc" style="border-top-color:#e65100"><div class="sl">Alacaatlı</div><div class="sv" id="sAlc" style="color:#e65100">0</div><div class="sm" id="sAlcp">parsel isteyen: 0</div></div>
     <div class="sc" style="border-top-color:#9c27b0"><div class="sl">Çiğdem</div><div class="sv" id="sCig" style="color:#9c27b0">0</div><div class="sm" id="sCigp">parsel isteyen: 0</div></div>
-    <div class="sc amber"><div class="sl">Parsel Adayı (uygun)</div><div class="sv" id="sPc">0</div><div class="sm">≥3 ders · ilk kez · bostan ayrımlı</div></div>
+    <div class="sc amber"><div class="sl">Parsel Adayı (uygun)</div><div class="sv" id="sPc">0</div><div class="sm"><span id="sThr">≥3</span> ders · ilk kez · bostan ayrımlı</div></div>
     <div class="sc red"><div class="sl">Önceki Parsel Sahibi</div><div class="sv" id="sPr">0</div><div class="sm">elenir</div></div>
     <div class="sc purple"><div class="sl">Parsel İsteyen</div><div class="sv" id="sW">0</div><div class="sm" id="sWs">toplam talep</div></div>
     <div class="sc"><div class="sl">Kadın / Erkek</div><div class="sv" id="sG">— / —</div><div class="sm">cinsiyet dağılımı</div></div>
     <div class="sc"><div class="sl">Ortalama Yaş</div><div class="sv" id="sY">—</div><div class="sm">kayıtlı kursiyerler</div></div>
+    <button type="button" class="sc gy-b" id="gyBalon" onclick="gyPencere()"></button>
   </div>
   <button type="button" id="arSerit" class="ar-serit" style="display:none" onclick="arAc('eski')"></button>
   <!-- BOSTAN GÜNDEMİ -->
@@ -585,7 +594,7 @@ input[type=date],input[type=time],input[type=month]{color-scheme:dark}
     <div id="quickList"></div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:13px">
     <div class="as">
       <h3>Hızlı İşlemler</h3><p class="dsc"></p>
       <div class="row">
@@ -944,7 +953,7 @@ input[type=date],input[type=time],input[type=month]{color-scheme:dark}
 
   <!-- Arama + alt sekmeler -->
   <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
-    <div style="display:flex;gap:0">
+    <div class="ptabs" style="display:flex;gap:0">
       <button id="ptab_mut" onclick="switchPTab('mut')"
         style="padding:8px 18px;border:1px solid var(--acc);border-radius:var(--r) 0 0 var(--r);background:var(--acc);color:var(--bg);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">
         ⚘ Mutlukent
@@ -2310,7 +2319,8 @@ function donemYilGec(){
   try{donemFiltreUygula();const el=document.getElementById('defDonem');if(el)el.value=cfg.donem;}catch(ex){}
   return true;
 }
-setInterval(()=>{try{if(donemYilGec()){updateDonemToggleUI();renderAll();}}catch(ex){}},60000);
+let _ekranYil=new Date().getFullYear();
+setInterval(()=>{try{const y=new Date().getFullYear(),g=donemYilGec();if(g||y!==_ekranYil){_ekranYil=y;updateDonemToggleUI();renderAll();}}catch(ex){}},60000);
 const adNorm=r=>ad(r).toLocaleLowerCase('tr').replace(/\s+/g,' ').trim();
 /* ── GEÇMİŞ KAYIT TANIMA ──────────────────────────────────────────
    Ad soyad ya da telefon eşleşirse kişinin eski yılları ve aldığı parsel gösterilir.
@@ -3264,14 +3274,15 @@ function renderDash(){
   document.getElementById('sA').textContent=at.length;
   const sAlcEl=document.getElementById('sAlc');if(sAlcEl)sAlcEl.textContent=alc.length;
   const sCigEl=document.getElementById('sCig');if(sCigEl)sCigEl.textContent=cig.length;
-  document.getElementById('sPc').textContent=cn.length;
+  document.getElementById('sPc').textContent=cn.length;document.getElementById('sThr').textContent='≥'+cfg.thr;
+  gyBalon();
   document.getElementById('sPr').textContent=pr.length;
   document.getElementById('sW').textContent=wn.length;
   document.getElementById('sMp').textContent=`parsel isteyen: ${mt.filter(r=>r.parsel).length}`;
   document.getElementById('sAp').textContent=`parsel isteyen: ${at.filter(r=>r.parsel).length}`;
   const sAlcpEl=document.getElementById('sAlcp');if(sAlcpEl)sAlcpEl.textContent=`parsel isteyen: ${alc.filter(r=>r.parsel).length}`;
   const sCigpEl=document.getElementById('sCigp');if(sCigpEl)sCigpEl.textContent=`parsel isteyen: ${cig.filter(r=>r.parsel).length}`;
-  document.getElementById('sMeta').textContent=(cfg.donem||'').startsWith(String(yilB))||!recsN.length?cfg.donem||'— dönem —':yilB;
+  document.getElementById('sMeta').textContent=(cfg.donem||'').startsWith(String(yilB))?cfg.donem:yilB;
   document.getElementById('sWs').textContent=`mut: ${mt.filter(r=>r.parsel).length} · ata: ${at.filter(r=>r.parsel).length} · alc: ${alc.filter(r=>r.parsel).length} · çiğ: ${cig.filter(r=>r.parsel).length}`;
   document.getElementById('sG').textContent=`${kd} / ${ek}`;
   document.getElementById('sY').textContent=ay||'—';
@@ -3286,7 +3297,7 @@ function renderDash(){
   const bAtaEl=document.getElementById('bAta');if(bAtaEl)bAtaEl.textContent=at.length;
   const bAlcEl=document.getElementById('bAlc');if(bAlcEl)bAlcEl.textContent=alc.length;
   const bCigEl=document.getElementById('bCig');if(bCigEl)bCigEl.textContent=cig.length;
-  document.getElementById('bParcel').textContent=recs.filter(r=>!isBostanRec(r)&&!r.onceki&&(r.ders||0)>=cfg.thr).length;
+  document.getElementById('bParcel').textContent=recs.filter(r=>!isBostanRec(r)&&!r.onceki&&(r.ders||0)>=cfg.thr&&arYil(r)===aktifYil()).length;
   const rc=recs.slice().sort((a,b)=>{
     const ta=a.tarih||'0000-00-00', tb=b.tarih||'0000-00-00';
     if(tb>ta) return 1; if(ta>tb) return -1;
@@ -7727,6 +7738,8 @@ document.getElementById('mhDlg').addEventListener('click',ev=>{if(ev.target===ev
     const h={tur:'kapat',kalemId:o.k.id,ad:o.k.ad,birim:o.k.birim,miktar:n,tarih:mhBugun()};if(d.d)h.depo=d.d;mhYaz(h);return toast(`${o.k.ad} listeden çıkarıldı.`);
   }
   if(d.iptal){const h=mhVeri[d.iptal];if(h){const y={...h};if(h.iptal)delete y.iptal;else y.iptal=1;mhYaz(y);toast(h.iptal?'Kayıt geri getirildi.':'Kayıt iptal edildi.');}return;}
+  if(d.gy){gyPencere(d.gy);mhEl('mhDlg').querySelector('.gy-d.sec')?.focus({preventScroll:true});return;}
+  if(d.gyac){mhKapa();return arAc(d.gyac);}
   if(d.acil)return mhAcilDegis(d.acil,d.d||'');
   if(d.arsiv||d.geri){const k=mhKalemler().get(d.arsiv||d.geri);if(!k)return;mhKalemYaz(k,{arsiv:k.arsiv?0:1});mhKapa();return toast(k.arsiv?k.ad+' geri alındı.':k.ad+' arşivlendi; geçmişi duruyor.');}
 }));
@@ -7744,7 +7757,8 @@ const arSakla=()=>{try{localStorage.setItem(AR_KEY,JSON.stringify(arVeri));local
 const arListe=()=>Object.values(arVeri).filter(r=>r&&r.id);
 const arYil=r=>yilOf(r.donem)||yilOf(r.tarih);
 // Bulunulan yıl; o yıla henüz kayıt girilmediyse kaydı olan son yıl
-function arBuYil(){const y=new Date().getFullYear(),l=recs.filter(r=>!isBostanRec(r)).map(arYil).filter(x=>x&&x<=y);return l.length?Math.max(...l):y;}
+// Bulunulan takvim yılı: yıl dönünce Genel Durum kayıt olmasa da yeni yıla geçer, sıfırdan başlar
+function arBuYil(){return new Date().getFullYear();}
 const arYillar=()=>{const m={};recs.filter(r=>!isBostanRec(r)).concat(arListe()).forEach(r=>{const y=arYil(r);m[y]=(m[y]||0)+1;});return Object.entries(m).map(([y,n])=>[+y,n]).sort((a,b)=>b[0]-a[0]);};
 function arYilSuz(l,y){if(!y||y==='hepsi')return l;if(y==='eski'){const b=arBuYil();return l.filter(r=>arYil(r)<b);}return l.filter(r=>String(arYil(r))===String(y));}
 function arBuluttan(b){
@@ -7760,6 +7774,32 @@ function arEkle(l){let n=0;l.forEach(r=>{if(r&&r.id&&!arVeri[r.id]){arVeri[r.id]
 function arSerit(){
   const el=document.getElementById('arSerit');if(!el)return;const b=arBuYil(),l=arYillar().filter(([y])=>y<b),t=l.reduce((a,x)=>a+x[1],0);
   el.style.display=t?'':'none';el.innerHTML=`<span>🗂</span><span>Eski yılların kayıtları: <b>${t}</b>${l.length>3?` · ${l[l.length-1][0]||'Tarihsiz'}–${l[0][0]}`:l.length?' · '+l.map(([y,n])=>`${y||'Tarihsiz'}: ${n}`).join(' · '):''}</span><span>›</span>`;
+}
+// ── ÖNCEKİ YIL BALONU ve YILLAR PENCERESİ ── yalnız okur, kayıtlara dokunmaz
+const gySayi=y=>(arYillar().find(x=>x[0]===y)||[0,0])[1];
+function gyBalon(){
+  const el=document.getElementById('gyBalon');if(!el)return;const y=arBuYil()-1,n=gySayi(y);
+  el.innerHTML=`<span class="sl">Önceki yıl · ${y}</span><span class="sv">${n}</span><span class="sm">kursiyer · eski yıllar için dokunun ›</span>`;el.setAttribute('aria-label',`Önceki yıl ${y}: ${n} kursiyer. Eski yılları aç`);
+  gyYay();
+}
+// Balon son satırda kalan boşluğu doldurur
+function gyYay(){const g=document.querySelector('#panel-dash .sgrid'),el=document.getElementById('gyBalon');if(!g||!el||!g.offsetWidth)return;const c=getComputedStyle(g).gridTemplateColumns.split(' ').length,x='span '+(c-(g.children.length-1)%c);if(el.style.gridColumn!==x)el.style.gridColumn=x;}
+try{new ResizeObserver(()=>requestAnimationFrame(gyYay)).observe(document.querySelector('#panel-dash .sgrid'));}catch(ex){}
+function gyPencere(y){
+  mhF=null;const b=arBuYil(),Y=arYillar().filter(([v])=>v<b);y=y===undefined?b-1:+y;
+  const R=recs.concat(arListe()).filter(r=>!isBostanRec(r)&&arYil(r)===y),n=R.length,say=f=>R.filter(f).length;
+  const kutu=(a,v,alt='')=>`<div class="gy-k"><small>${a}</small><b>${v}</b>${alt?`<small class="dim">${alt}</small>`:''}</div>`,eksik=k=>k<n?`${n-k} kişide yazılmamış`:'';
+  const K=say(r=>r.cinsiyet==='Kadın'),E=say(r=>r.cinsiyet==='Erkek'),ya=R.filter(r=>r.yas>0).map(r=>+r.yas),m=new Set(R.map(r=>tnSade(r.mahalle)).filter(Boolean)),mh=say(r=>tnSade(r.mahalle)),ps=say(r=>!r.arsiv&&r.onceki);
+  const B=[['Mutlukent','Mutlukent'],['Ata','Ata Bostanı'],['Alacaatli','Alacaatlı'],['Cigdem','Çiğdem']].map(([k,a])=>[a,say(r=>r.bostan===k)]).filter(x=>x[1]);
+  const G={};R.forEach(r=>{if(!r.bostan&&r.grup)G[r.grup]=(G[r.grup]||0)+1;});const gl=Object.entries(G).sort((a,c)=>c[1]-a[1]),gs=gl.reduce((a,x)=>a+x[1],0),bs=say(r=>!r.bostan&&!r.grup);
+  const ek=[...B.map(([a,v])=>kutu(a,v)),K+E?kutu('Kadın / Erkek',`${K} / ${E}`,eksik(K+E)):'',ya.length?kutu('Ortalama yaş',Math.round(ya.reduce((a,c)=>a+c,0)/ya.length),eksik(ya.length)):'',m.size?kutu('Mahalle',m.size,eksik(mh)):'',ps?kutu('Önceki parsel sahibi',ps):''].join('');
+  mhPencere(`<h2 id="mhDlgB">${y||'Tarihsiz'} yılı</h2>
+    <div class="gy-top"><b>${n}</b> kursiyer</div>
+    ${ek?`<div class="gy-g">${ek}</div>`:n?'<p class="dim" style="font-size:13px">Bu yılın listesinde yalnız ad ve telefon gibi temel bilgiler var.</p>':'<p class="dim" style="font-size:13px">Bu yıla ait kayıt yok.</p>'}
+    ${gs?`<p class="dim" style="font-size:13px;margin-top:9px">Gruplar: ${gl.map(([a,v])=>`${e(a)} ${v}`).join(' · ')}${bs?` · yazılmamış ${bs}`:''}</p>`:''}
+    ${n?`<button type="button" class="btn btnp mh-son" style="margin-top:14px" data-gyac="${y}">${y||'Tarihsiz'} kayıtlarını aç</button>`:''}
+    <h4 style="margin:18px 0 8px">Eski yıllar <span class="dim" style="font-weight:400">· toplam ${Y.reduce((a,x)=>a+x[1],0)}</span></h4>
+    <div class="gy-y">${Y.map(([v,c])=>`<button type="button" class="gy-d${v===y?' sec':''}" data-gy="${v}" aria-pressed="${v===y}"><small>${v||'Tarihsiz'}</small><b>${c}</b></button>`).join('')}</div>`);
 }
 function arAc(y){F.all.yil=y;clrF('all');switchTab('all');window.scrollTo(0,0);}
 function arDugmeler(){
