@@ -7784,7 +7784,10 @@ function arSerit(){
   el.style.display=t?'':'none';el.innerHTML=`<span>🗂</span><span>Eski yılların kayıtları: <b>${t}</b>${l.length>3?` · ${l[l.length-1][0]||'Tarihsiz'}–${l[0][0]}`:l.length?' · '+l.map(([y,n])=>`${y||'Tarihsiz'}: ${n}`).join(' · '):''}</span><span>›</span>`;
 }
 // ── ÖNCEKİ YIL BALONU ve YILLAR PENCERESİ ── yalnız okur, kayıtlara dokunmaz
-const gySayi=y=>(arYillar().find(x=>x[0]===y)||[0,0])[1];
+// Kursiyer sayıları: Bahçıvanlık Eğitimi başvuruları sayılmaz (kayıtları Tüm Kayıtlar'da durur)
+const gyListe=()=>recs.concat(arListe()).filter(r=>!isBostanRec(r)&&gyYer(r)!=='bahce');
+const gyYillar=()=>{const m={};gyListe().forEach(r=>{const y=arYil(r);m[y]=(m[y]||0)+1;});return Object.entries(m).map(([y,n])=>[+y,n]).sort((a,b)=>b[0]-a[0]);};
+const gySayi=y=>(gyYillar().find(x=>x[0]===y)||[0,0])[1];
 function gyBalon(){
   const el=document.getElementById('gyBalon');if(!el)return;const y=arBuYil()-1,n=gySayi(y);
   el.innerHTML=`<span class="sl">Önceki yıl · ${y}</span><span class="sv">${n}</span><span class="sm">kursiyer · grafik ve eski yıllar için dokunun ›</span>`;el.setAttribute('aria-label',`Önceki yıl ${y}: ${n} kursiyer. Eski yılları aç`);
@@ -7800,24 +7803,24 @@ function gyYer(r){
   if(/^Bahçıvanlık eğitimi başvurusu/.test(n)||(arYil(r)===2024&&!g&&!n))return'bahce';
   return g==='Ata'||g==='Karapınar'?'Ata':'Mutlukent';
 }
-const GY_B=[['hepsi','Hepsi','var(--acc)'],['Mutlukent','Mutlukent','var(--accb)'],['Ata','Ata Bostanı','#7f9dff'],['Alacaatli','Alacaatlı','#ff8a3d'],['Cigdem','Çiğdem','#c77dff'],['bahce','Bahçıvanlık Eğitimi','#e0b84d'],['yok','Bostanı yazılmamış','#9fb0c6']];
+const GY_B=[['hepsi','Hepsi','var(--acc)'],['Mutlukent','Mutlukent','var(--accb)'],['Ata','Ata Bostanı','#7f9dff'],['Alacaatli','Alacaatlı','#ff8a3d'],['Cigdem','Çiğdem','#c77dff'],['yok','Bostanı yazılmamış','#9fb0c6']];
 let gyB='hepsi',gyY=0;
 function gyGrafik(){
-  const H={};recs.concat(arListe()).forEach(r=>{const y=arYil(r);if(isBostanRec(r)||!y||y>arBuYil())return;const o=H[y]=H[y]||{hepsi:0},k=gyYer(r)||'yok';o.hepsi++;o[k]=(o[k]||0)+1;});
+  const H={};gyListe().forEach(r=>{const y=arYil(r);if(!y||y>arBuYil())return;const o=H[y]=H[y]||{hepsi:0},k=gyYer(r)||'yok';o.hepsi++;o[k]=(o[k]||0)+1;});
   const ys=Object.keys(H).map(Number);if(!ys.length)return'';const top=k=>ys.reduce((a,y)=>a+(H[y][k]||0),0);if(gyB==='yok'&&!top('yok'))gyB='hepsi';
   const [,ad_,renk]=GY_B.find(x=>x[0]===gyB),mx=Math.max(...ys.map(y=>H[y].hepsi)),bas=Math.min(...ys),son=arBuYil(),hep=gyB==='hepsi',px=n=>n?Math.max(3,Math.round(n/mx*130)):0;
-  let c='';for(let y=bas;y<=son;y++){const o=H[y],t=o?o.hepsi:0,n=o?o[gyB]||0:0,bel=o&&!hep&&gyB!=='yok'&&gyB!=='bahce'&&!n&&o.yok;
+  let c='';for(let y=bas;y<=son;y++){const o=H[y],t=o?o.hepsi:0,n=o?o[gyB]||0:0,bel=o&&!hep&&gyB!=='yok'&&!n&&o.yok;
     c+=`<button type="button" class="gy-c${y===gyY?' sec':''}" data-gy="${y}" aria-pressed="${y===gyY}" title="${y}: ${t?`${hep?t:`${ad_} ${n}, toplam ${t}`} kursiyer`:'kayıt yok'}" aria-label="${y}: ${t?`${ad_} ${n}, toplam ${t} kursiyer${bel?', bostanı yazılmamış kayıtlar var':''}`:'kayıt yok'}"><span class="gy-al">${hep?'':`<i class="gy-t" style="height:${px(t)}px"></i>`}<b style="bottom:${px(n)}px">${t?bel?'?':n:'–'}</b><i class="gy-n" style="height:${px(n)}px;background:${renk}"></i></span><small>${y}</small></button>`;}
-  const bos=ys.filter(y=>H[y].yok).map(y=>`${y}: ${H[y].yok}`).join(' · '),sorulu=!hep&&gyB!=='yok'&&gyB!=='bahce'&&bos;
+  const bos=ys.filter(y=>H[y].yok).map(y=>`${y}: ${H[y].yok}`).join(' · '),sorulu=!hep&&gyB!=='yok'&&bos;
   return`<h4 style="margin:20px 0 8px">Yıllara göre kursiyer</h4>
-    <div class="mh-cipler" role="group" aria-label="Bostan" style="margin:0 0 8px">${GY_B.filter(([k])=>!['bahce','yok'].includes(k)||top(k)).map(([k,a])=>`<button type="button" class="mh-cip${k===gyB?' sec':''}" aria-pressed="${k===gyB}" data-gyb="${k}">${a} <b>${top(k)}</b></button>`).join('')}</div>
+    <div class="mh-cipler" role="group" aria-label="Bostan" style="margin:0 0 8px">${GY_B.filter(([k])=>k!=='yok'||top(k)).map(([k,a])=>`<button type="button" class="mh-cip${k===gyB?' sec':''}" aria-pressed="${k===gyB}" data-gyb="${k}">${a} <b>${top(k)}</b></button>`).join('')}</div>
     <div class="gy-gr" role="group" aria-label="${ad_}: yıllara göre kursiyer sayısı">${c}</div>
     <p class="dim" style="font-size:12.5px;margin-top:8px">${hep?'Ayrıntısı için bir yıla dokunun.':`Renkli çubuk ${ad_}, soluk çubuk o yılın toplamı.`}${sorulu?` Bostanı yazılmamış olanlar burada sayılmadı (${bos}).`:''}</p>`;
 }
 function gyPencere(y,koru){
   const dl=mhEl('mhDlg'),kay=koru&&dl.open?dl.scrollTop:0;
-  mhF=null;const b=arBuYil(),Y=arYillar().filter(([v])=>v<b);y=y===undefined?b-1:+y;gyY=y;
-  const R=recs.concat(arListe()).filter(r=>!isBostanRec(r)&&arYil(r)===y),n=R.length,say=f=>R.filter(f).length;
+  mhF=null;const b=arBuYil(),Y=gyYillar().filter(([v])=>v<b);y=y===undefined?b-1:+y;gyY=y;
+  const R=gyListe().filter(r=>arYil(r)===y),n=R.length,say=f=>R.filter(f).length;
   const kutu=(a,v,alt='')=>`<div class="gy-k"><small>${a}</small><b>${v}</b>${alt?`<small class="dim">${alt}</small>`:''}</div>`,eksik=k=>k<n?`${n-k} kişide yazılmamış`:'';
   const K=say(r=>r.cinsiyet==='Kadın'),E=say(r=>r.cinsiyet==='Erkek'),ya=R.filter(r=>r.yas>0).map(r=>+r.yas),m=new Set(R.map(r=>tnSade(r.mahalle)).filter(Boolean)),mh=say(r=>tnSade(r.mahalle)),ps=say(r=>!r.arsiv&&r.onceki);
   const B=GY_B.slice(1).map(([k,a])=>[a,say(r=>(gyYer(r)||'yok')===k)]).filter(x=>x[1]&&x[1]+x[0]!==n+'Bostanı yazılmamış');
