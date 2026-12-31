@@ -7793,15 +7793,12 @@ function gyBalon(){
 // Balon son satırda kalan boşluğu doldurur
 function gyYay(){const g=document.querySelector('#panel-dash .sgrid'),el=document.getElementById('gyBalon');if(!g||!el||!g.offsetWidth)return;const c=getComputedStyle(g).gridTemplateColumns.split(' ').length,x='span '+(c-(g.children.length-1)%c);if(el.style.gridColumn!==x)el.style.gridColumn=x;}
 try{new ResizeObserver(()=>requestAnimationFrame(gyYay)).observe(document.querySelector('#panel-dash .sgrid'));}catch(ex){}
-// Kaydın bostanı. Eski listelerde bostan sütunu yok; yalnız kaynağı kesin olanlar yazılır, gerisi boş kalır:
-// 2018'e kadar tek bostan Mutlukent'ti; 2024 telefon kayıt listesi Mutlukent'in; 2025 "Ata" listesi Ata'nın;
-// 2024'ün grupsuz ve notsuz satırları ile notunda yazanlar Bahçıvanlık Eğitimi başvurusudur.
+// Kaydın bostanı. Eski listelerde bostan sütunu yok; ayrım ekip kararıyla (31.12.2026):
+// Bahçıvanlık Eğitimi başvuruları ayrı, 2025 "Ata" listesi ve 2024 Karapınar grubu Ata, kalan hepsi Mutlukent.
 function gyYer(r){
-  if(r.bostan)return r.bostan;if(!r.arsiv)return'';const y=arYil(r),n=r.notlar||'',g=r.grup||'';
-  if(/^Bahçıvanlık eğitimi başvurusu/.test(n)||(y===2024&&!g&&!n))return'bahce';
-  if(y>=2015&&y<2018)return'Mutlukent';if(g==='Ata')return'Ata';
-  if(y===2024&&(!g||g==='Salı'||g==='Çarşamba'))return'Mutlukent';
-  return'';
+  if(r.bostan)return r.bostan;if(!r.arsiv)return'';const n=r.notlar||'',g=r.grup||'';
+  if(/^Bahçıvanlık eğitimi başvurusu/.test(n)||(arYil(r)===2024&&!g&&!n))return'bahce';
+  return g==='Ata'||g==='Karapınar'?'Ata':'Mutlukent';
 }
 const GY_B=[['hepsi','Hepsi','var(--acc)'],['Mutlukent','Mutlukent','var(--accb)'],['Ata','Ata Bostanı','#7f9dff'],['Alacaatli','Alacaatlı','#ff8a3d'],['Cigdem','Çiğdem','#c77dff'],['bahce','Bahçıvanlık Eğitimi','#e0b84d'],['yok','Bostanı yazılmamış','#9fb0c6']];
 let gyB='hepsi',gyY=0;
