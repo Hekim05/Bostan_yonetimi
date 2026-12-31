@@ -348,11 +348,18 @@ tbody tr:hover{background:var(--bg2)}tbody tr:last-child td{border-bottom:none}
 
 .gy-b{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;text-align:left;font:inherit;color:var(--txt);cursor:pointer}.gy-b>span{display:block}.gy-b:hover{border-color:var(--acc)}.gy-b:active{transform:translateY(2px)}
 .gy-top{margin:4px 0 12px;color:var(--txtm);font-size:15px}.gy-top b{font:600 40px/1.1 Fraunces,serif;color:var(--accb);margin-right:4px}
-.gy-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}.gy-y{display:flex;flex-wrap:wrap;gap:9px}.gy-y .gy-d{flex:1 1 88px}
+.gy-g{display:flex;flex-wrap:wrap;gap:9px}.gy-g .gy-k{flex:1 1 125px}.gy-y{display:flex;flex-wrap:wrap;gap:9px}.gy-y .gy-d{flex:1 1 88px}
 .gy-k,.gy-d{padding:10px 12px;border:1px solid var(--brd);border-radius:var(--rl);background:var(--bg2);color:var(--txt);box-shadow:var(--kb1)}.gy-k small,.gy-d small{display:block;font-size:12px;color:var(--txtm)}.gy-k b,.gy-d b{display:block;font-size:20px;line-height:1.3}
 .gy-d{min-height:58px;font:inherit;text-align:center;cursor:pointer}.gy-d.sec{border-color:var(--acc);background:var(--accd)}.gy-d.sec small{color:#fff}.gy-d:active{transform:translateY(2px);box-shadow:var(--kb0)}.gy-d:focus-visible,.gy-b:focus-visible{outline:2px solid var(--accb);outline-offset:2px}
 
 @media(max-width:480px){.ptabs{width:100%}.ptabs button{flex:1 1 auto;padding:8px 4px!important;font-size:12px!important}}
+
+.gy-gr{display:flex;gap:2px;padding:10px 8px 6px;border:1px solid var(--brd);border-radius:var(--rl);background:var(--bg2);box-shadow:var(--kb0)}
+.gy-c{flex:1 1 0;min-width:0;padding:0 0 4px;border:0;border-radius:6px;background:none;color:var(--txt);font:inherit;cursor:pointer}.gy-c:hover,.gy-c.sec{background:rgba(var(--ar),.14)}.gy-c:focus-visible{outline:2px solid var(--accb)}
+.gy-al{display:block;position:relative;height:152px;border-bottom:1px solid var(--brdl)}.gy-al i{position:absolute;bottom:0;left:50%;width:min(24px,82%);transform:translateX(-50%);border-radius:4px 4px 0 0}.gy-t{background:rgba(var(--ir),.2)}
+.gy-al b{position:absolute;left:-3px;right:-3px;z-index:1;padding-bottom:2px;font-size:12px;font-weight:600;text-align:center;text-shadow:0 0 3px var(--bg2),0 0 3px var(--bg2)}
+.gy-c small{display:block;margin-top:4px;font-size:11.5px;color:var(--txtm)}.gy-c.sec small{color:var(--txt);font-weight:700}
+@media(max-width:480px){.gy-gr{padding:10px 3px 6px;gap:1px}.gy-c small{font-size:10px;letter-spacing:-.3px}.gy-al b{font-size:11px}}
 
 /* ── KABARTMA: ışık üstten; kutular ve düğmeler yüzeyden kalkık, yazı kutuları içe gömük ── */
 :root{--kb1:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.5),0 4px 8px rgba(0,0,0,.32);
@@ -7738,7 +7745,8 @@ document.getElementById('mhDlg').addEventListener('click',ev=>{if(ev.target===ev
     const h={tur:'kapat',kalemId:o.k.id,ad:o.k.ad,birim:o.k.birim,miktar:n,tarih:mhBugun()};if(d.d)h.depo=d.d;mhYaz(h);return toast(`${o.k.ad} listeden çıkarıldı.`);
   }
   if(d.iptal){const h=mhVeri[d.iptal];if(h){const y={...h};if(h.iptal)delete y.iptal;else y.iptal=1;mhYaz(y);toast(h.iptal?'Kayıt geri getirildi.':'Kayıt iptal edildi.');}return;}
-  if(d.gy){gyPencere(d.gy);mhEl('mhDlg').querySelector('.gy-d.sec')?.focus({preventScroll:true});return;}
+  if(d.gy||d.gyb){const c=d.gyb?'[data-gyb].sec':b.classList.contains('gy-c')?'.gy-c.sec':'.gy-d.sec',ust=b.getBoundingClientRect().top;if(d.gyb)gyB=d.gyb;gyPencere(d.gy||gyY,1);
+    const y=mhEl('mhDlg').querySelector(c);if(y){y.focus({preventScroll:true});mhEl('mhDlg').scrollTop+=y.getBoundingClientRect().top-ust;}return;}
   if(d.gyac){mhKapa();return arAc(d.gyac);}
   if(d.acil)return mhAcilDegis(d.acil,d.d||'');
   if(d.arsiv||d.geri){const k=mhKalemler().get(d.arsiv||d.geri);if(!k)return;mhKalemYaz(k,{arsiv:k.arsiv?0:1});mhKapa();return toast(k.arsiv?k.ad+' geri alındı.':k.ad+' arşivlendi; geçmişi duruyor.');}
@@ -7779,27 +7787,54 @@ function arSerit(){
 const gySayi=y=>(arYillar().find(x=>x[0]===y)||[0,0])[1];
 function gyBalon(){
   const el=document.getElementById('gyBalon');if(!el)return;const y=arBuYil()-1,n=gySayi(y);
-  el.innerHTML=`<span class="sl">Önceki yıl · ${y}</span><span class="sv">${n}</span><span class="sm">kursiyer · eski yıllar için dokunun ›</span>`;el.setAttribute('aria-label',`Önceki yıl ${y}: ${n} kursiyer. Eski yılları aç`);
+  el.innerHTML=`<span class="sl">Önceki yıl · ${y}</span><span class="sv">${n}</span><span class="sm">kursiyer · grafik ve eski yıllar için dokunun ›</span>`;el.setAttribute('aria-label',`Önceki yıl ${y}: ${n} kursiyer. Eski yılları aç`);
   gyYay();
 }
 // Balon son satırda kalan boşluğu doldurur
 function gyYay(){const g=document.querySelector('#panel-dash .sgrid'),el=document.getElementById('gyBalon');if(!g||!el||!g.offsetWidth)return;const c=getComputedStyle(g).gridTemplateColumns.split(' ').length,x='span '+(c-(g.children.length-1)%c);if(el.style.gridColumn!==x)el.style.gridColumn=x;}
 try{new ResizeObserver(()=>requestAnimationFrame(gyYay)).observe(document.querySelector('#panel-dash .sgrid'));}catch(ex){}
-function gyPencere(y){
-  mhF=null;const b=arBuYil(),Y=arYillar().filter(([v])=>v<b);y=y===undefined?b-1:+y;
+// Kaydın bostanı. Eski listelerde bostan sütunu yok; yalnız kaynağı kesin olanlar yazılır, gerisi boş kalır:
+// 2018'e kadar tek bostan Mutlukent'ti; 2024 telefon kayıt listesi Mutlukent'in; 2025 "Ata" listesi Ata'nın;
+// 2024'ün grupsuz ve notsuz satırları ile notunda yazanlar Bahçıvanlık Eğitimi başvurusudur.
+function gyYer(r){
+  if(r.bostan)return r.bostan;if(!r.arsiv)return'';const y=arYil(r),n=r.notlar||'',g=r.grup||'';
+  if(/^Bahçıvanlık eğitimi başvurusu/.test(n)||(y===2024&&!g&&!n))return'bahce';
+  if(y>=2015&&y<2018)return'Mutlukent';if(g==='Ata')return'Ata';
+  if(y===2024&&(!g||g==='Salı'||g==='Çarşamba'))return'Mutlukent';
+  return'';
+}
+const GY_B=[['hepsi','Hepsi','var(--acc)'],['Mutlukent','Mutlukent','var(--accb)'],['Ata','Ata Bostanı','#7f9dff'],['Alacaatli','Alacaatlı','#ff8a3d'],['Cigdem','Çiğdem','#c77dff'],['bahce','Bahçıvanlık Eğitimi','#e0b84d'],['yok','Bostanı yazılmamış','#9fb0c6']];
+let gyB='hepsi',gyY=0;
+function gyGrafik(){
+  const H={};recs.concat(arListe()).forEach(r=>{const y=arYil(r);if(isBostanRec(r)||!y||y>arBuYil())return;const o=H[y]=H[y]||{hepsi:0},k=gyYer(r)||'yok';o.hepsi++;o[k]=(o[k]||0)+1;});
+  const ys=Object.keys(H).map(Number);if(!ys.length)return'';const top=k=>ys.reduce((a,y)=>a+(H[y][k]||0),0);if(gyB==='yok'&&!top('yok'))gyB='hepsi';
+  const [,ad_,renk]=GY_B.find(x=>x[0]===gyB),mx=Math.max(...ys.map(y=>H[y].hepsi)),bas=Math.min(...ys),son=arBuYil(),hep=gyB==='hepsi',px=n=>n?Math.max(3,Math.round(n/mx*130)):0;
+  let c='';for(let y=bas;y<=son;y++){const o=H[y],t=o?o.hepsi:0,n=o?o[gyB]||0:0,bel=o&&!hep&&gyB!=='yok'&&gyB!=='bahce'&&!n&&o.yok;
+    c+=`<button type="button" class="gy-c${y===gyY?' sec':''}" data-gy="${y}" aria-pressed="${y===gyY}" title="${y}: ${t?`${hep?t:`${ad_} ${n}, toplam ${t}`} kursiyer`:'kayıt yok'}" aria-label="${y}: ${t?`${ad_} ${n}, toplam ${t} kursiyer${bel?', bostanı yazılmamış kayıtlar var':''}`:'kayıt yok'}"><span class="gy-al">${hep?'':`<i class="gy-t" style="height:${px(t)}px"></i>`}<b style="bottom:${px(n)}px">${t?bel?'?':n:'–'}</b><i class="gy-n" style="height:${px(n)}px;background:${renk}"></i></span><small>${y}</small></button>`;}
+  const bos=ys.filter(y=>H[y].yok).map(y=>`${y}: ${H[y].yok}`).join(' · '),sorulu=!hep&&gyB!=='yok'&&gyB!=='bahce'&&bos;
+  return`<h4 style="margin:20px 0 8px">Yıllara göre kursiyer</h4>
+    <div class="mh-cipler" role="group" aria-label="Bostan" style="margin:0 0 8px">${GY_B.filter(([k])=>!['bahce','yok'].includes(k)||top(k)).map(([k,a])=>`<button type="button" class="mh-cip${k===gyB?' sec':''}" aria-pressed="${k===gyB}" data-gyb="${k}">${a} <b>${top(k)}</b></button>`).join('')}</div>
+    <div class="gy-gr" role="group" aria-label="${ad_}: yıllara göre kursiyer sayısı">${c}</div>
+    <p class="dim" style="font-size:12.5px;margin-top:8px">${hep?'Ayrıntısı için bir yıla dokunun.':`Renkli çubuk ${ad_}, soluk çubuk o yılın toplamı.`}${sorulu?` Bostanı yazılmamış olanlar burada sayılmadı (${bos}).`:''}</p>`;
+}
+function gyPencere(y,koru){
+  const dl=mhEl('mhDlg'),kay=koru&&dl.open?dl.scrollTop:0;
+  mhF=null;const b=arBuYil(),Y=arYillar().filter(([v])=>v<b);y=y===undefined?b-1:+y;gyY=y;
   const R=recs.concat(arListe()).filter(r=>!isBostanRec(r)&&arYil(r)===y),n=R.length,say=f=>R.filter(f).length;
   const kutu=(a,v,alt='')=>`<div class="gy-k"><small>${a}</small><b>${v}</b>${alt?`<small class="dim">${alt}</small>`:''}</div>`,eksik=k=>k<n?`${n-k} kişide yazılmamış`:'';
   const K=say(r=>r.cinsiyet==='Kadın'),E=say(r=>r.cinsiyet==='Erkek'),ya=R.filter(r=>r.yas>0).map(r=>+r.yas),m=new Set(R.map(r=>tnSade(r.mahalle)).filter(Boolean)),mh=say(r=>tnSade(r.mahalle)),ps=say(r=>!r.arsiv&&r.onceki);
-  const B=[['Mutlukent','Mutlukent'],['Ata','Ata Bostanı'],['Alacaatli','Alacaatlı'],['Cigdem','Çiğdem']].map(([k,a])=>[a,say(r=>r.bostan===k)]).filter(x=>x[1]);
-  const G={};R.forEach(r=>{if(!r.bostan&&r.grup)G[r.grup]=(G[r.grup]||0)+1;});const gl=Object.entries(G).sort((a,c)=>c[1]-a[1]),gs=gl.reduce((a,x)=>a+x[1],0),bs=say(r=>!r.bostan&&!r.grup);
+  const B=GY_B.slice(1).map(([k,a])=>[a,say(r=>(gyYer(r)||'yok')===k)]).filter(x=>x[1]&&x[1]+x[0]!==n+'Bostanı yazılmamış');
+  const G={};R.forEach(r=>{if(!r.bostan&&r.grup&&r.grup!=='Ata')G[r.grup]=(G[r.grup]||0)+1;});const gl=Object.entries(G).sort((a,c)=>c[1]-a[1]);
   const ek=[...B.map(([a,v])=>kutu(a,v)),K+E?kutu('Kadın / Erkek',`${K} / ${E}`,eksik(K+E)):'',ya.length?kutu('Ortalama yaş',Math.round(ya.reduce((a,c)=>a+c,0)/ya.length),eksik(ya.length)):'',m.size?kutu('Mahalle',m.size,eksik(mh)):'',ps?kutu('Önceki parsel sahibi',ps):''].join('');
   mhPencere(`<h2 id="mhDlgB">${y||'Tarihsiz'} yılı</h2>
     <div class="gy-top"><b>${n}</b> kursiyer</div>
     ${ek?`<div class="gy-g">${ek}</div>`:n?'<p class="dim" style="font-size:13px">Bu yılın listesinde yalnız ad ve telefon gibi temel bilgiler var.</p>':'<p class="dim" style="font-size:13px">Bu yıla ait kayıt yok.</p>'}
-    ${gs?`<p class="dim" style="font-size:13px;margin-top:9px">Gruplar: ${gl.map(([a,v])=>`${e(a)} ${v}`).join(' · ')}${bs?` · yazılmamış ${bs}`:''}</p>`:''}
-    ${n?`<button type="button" class="btn btnp mh-son" style="margin-top:14px" data-gyac="${y}">${y||'Tarihsiz'} kayıtlarını aç</button>`:''}
+    ${gl.length?`<p class="dim" style="font-size:13px;margin-top:9px">Gruplar: ${gl.map(([a,v])=>`${e(a)} ${v}`).join(' · ')}</p>`:''}
+    ${gyGrafik()}
     <h4 style="margin:18px 0 8px">Eski yıllar <span class="dim" style="font-weight:400">· toplam ${Y.reduce((a,x)=>a+x[1],0)}</span></h4>
-    <div class="gy-y">${Y.map(([v,c])=>`<button type="button" class="gy-d${v===y?' sec':''}" data-gy="${v}" aria-pressed="${v===y}"><small>${v||'Tarihsiz'}</small><b>${c}</b></button>`).join('')}</div>`);
+    <div class="gy-y">${Y.map(([v,c])=>`<button type="button" class="gy-d${v===y?' sec':''}" data-gy="${v}" aria-pressed="${v===y}"><small>${v||'Tarihsiz'}</small><b>${c}</b></button>`).join('')}</div>
+    ${n?`<button type="button" class="btn btnp mh-son" style="margin-top:16px" data-gyac="${y}">${y||'Tarihsiz'} kayıtlarını aç</button>`:''}`);
+  dl.scrollTop=kay;
 }
 function arAc(y){F.all.yil=y;clrF('all');switchTab('all');window.scrollTo(0,0);}
 function arDugmeler(){
