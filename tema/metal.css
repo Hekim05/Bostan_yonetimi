@@ -1,0 +1,65 @@
+/* METAL TEMA — 1950'ler askeri donanım: boyalı sac levha, perçin, köşelerde boya döküğü ve pas.
+   Doku ve dökükler bu klasörde, kendi üretimimiz. Dökükler köşede ve yazının altında kalır. */
+@font-face{font-family:'KB Sablon';font-weight:700;font-display:swap;src:url(sablon-ek.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1E9F}
+@font-face{font-family:'KB Sablon';font-weight:700;font-display:swap;src:url(sablon.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212}
+:root[data-tema=metal]{
+  --bg:#262d1d;--bg2:#2f3825;--surf:#434f35;--surf2:#4c593c;
+  --brd:#20271a;--brdl:#67744f;
+  --txt:#f3f1de;--txtm:#ced2b6;--txtd:#b1b898;
+  --ar:211,193,122;--ir:176,190,140;--zr:24,30,16;--sr:52,62,40;
+  --h1:#39452c;--h2:#2a3119;--h3:#5d6b2e;--h4:#23291b;--h5:#e6e3cd;--h6:#c4c6a8;
+  --acc:#d3c17a;--accb:#e6d794;--accd:#6d6a35;--info:#c3d398;
+  --m-b:170px;
+  --kb1:inset 0 1px 0 rgba(238,240,205,.3),inset 1px 0 0 rgba(238,240,205,.1),inset 0 -2px 0 rgba(0,0,0,.42),0 1px 2px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.4);
+  --kb2:inset 0 1px 0 rgba(238,240,205,.26),inset 1px 0 0 rgba(238,240,205,.12),inset -1px 0 0 rgba(0,0,0,.35),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.55),0 8px 16px rgba(0,0,0,.42);
+}
+[data-tema=metal] body{background:url(levha.webp) 0 0/320px,linear-gradient(160deg,#323b27,#20261a 900px)}
+[data-tema=metal] :is(h1,h2,h3,.title){font-family:'KB Sablon','Fraunces',serif;font-weight:700;letter-spacing:.035em;text-shadow:0 1px 0 rgba(0,0,0,.65)}
+[data-tema=metal] .hdr{padding-bottom:14px;border-bottom:2px solid #181d12;box-shadow:0 1px 0 rgba(238,240,205,.14),0 6px 14px rgba(0,0,0,.45);backdrop-filter:none;
+  background:url(percin.webp) 0 100%/128px 16px repeat-x,url(levha.webp) 0 0/320px,linear-gradient(180deg,#4b583b,#374229)}
+
+/* Kutular: iki çapraz köşede dökük; sırayla değişir ki hepsi aynı durmasın */
+[data-tema=metal] :is(.sc,.as,.fgrid:not(.dz-gr),.fbar,.csc,.hrt-yan,.hrt-alt,.hrt-kutu,.ar-serit,.twrap){border-radius:5px;
+  background:var(--m1,url(k-tl.webp) 0 0/92px no-repeat),var(--m2,url(k-br.webp) 100% 100%/92px no-repeat),url(levha.webp) 0 0/320px,linear-gradient(180deg,rgba(255,255,230,.09),rgba(0,0,0,.1)),var(--surf)!important}
+[data-tema=metal] :is(.sc,.as,.fgrid,.fbar,.csc):nth-child(even){--m1:url(k-tr.webp) 100% 0/92px no-repeat;--m2:url(k-bl.webp) 0 100%/92px no-repeat}
+[data-tema=metal] :is(.sc,.csc):nth-child(5n+3){--m1:url(k-tr.webp) 100% 0/78px no-repeat;--m2:url(k-br.webp) 100% 100%/110px no-repeat}
+/* küçük kutularda üst dökük ufak: başlığın altına girmesin */
+[data-tema=metal] .sc{--m1:url(k-tl.webp) 0 0/50px no-repeat;--m2:url(k-br.webp) 100% 100%/84px no-repeat}
+[data-tema=metal] .sc:nth-child(even){--m1:url(k-tr.webp) 100% 0/62px no-repeat;--m2:url(k-bl.webp) 0 100%/52px no-repeat}
+[data-tema=metal] .sc:nth-child(5n+3){--m1:url(k-tr.webp) 100% 0/54px no-repeat;--m2:url(k-br.webp) 100% 100%/92px no-repeat}
+[data-tema=metal] :is(.sc,.fbar,.as,.fgrid,.mh-dlg,.md,.twrap){text-shadow:0 1px 1px rgba(10,14,6,.75)}
+[data-tema=metal] :is(.btnp,input,select,textarea){text-shadow:none}
+[data-tema=metal] .ar-serit{--m1:url(k-tr.webp) 100% 0/60px no-repeat;--m2:linear-gradient(transparent,transparent)}
+[data-tema=metal] .twrap{--m1:url(k-tr.webp) 100% 0/70px no-repeat;--m2:url(k-bl.webp) 0 100%/70px no-repeat}
+[data-tema=metal] .sc::before{opacity:0}
+[data-tema=metal] .main :is([style*="background:var(--surf);border:1px solid var(--brd)"],[style*="background:var(--bg2);border:1px solid var(--brd)"]):not(span,[data-bi]){background-image:url(levha.webp)!important;background-size:320px!important;border-radius:5px!important}
+
+/* Açılır pencereler: dört köşede büyük dökük; üstte perçin sırası */
+[data-tema=metal] .mh-dlg,[data-tema=metal] .md{border:1px solid #181d12;border-radius:6px;
+  background:url(percin.webp) 50% 3px/128px 16px repeat-x,url(b-tl.webp) 0 0/calc(var(--m-b)*.62) no-repeat,url(b-tr.webp) 100% 0/var(--m-b) no-repeat,url(b-bl.webp) 0 100%/var(--m-b) no-repeat,url(b-br.webp) 100% 100%/var(--m-b) no-repeat,url(levha.webp) 0 0/320px,linear-gradient(170deg,#4d5b3d,#3a462d)}
+[data-tema=metal] .mh-dlg{padding-top:28px}
+[data-tema=metal] :is(.mh-dlg h2,.md h3,.md .mh h3,#editTitle,#mhDlgB){text-shadow:0 0 3px #1c2314,0 0 5px #1c2314,0 1px 2px #1c2314}
+[data-tema=metal] .mh-kpt{top:16px;color:var(--txt);background:radial-gradient(circle,#2b3320 48%,transparent 50%)}
+[data-tema=metal] .md{padding-top:14px}
+@media(max-width:480px){:root[data-tema=metal]{--m-b:128px}}
+[data-tema=metal] .toast{border-radius:4px;background:url(k-br.webp) 100% 100%/54px no-repeat,url(levha.webp) 0 0/320px,var(--surf2)}
+
+/* Düğmeler kenarı aşınmış sac; yazı kutuları koyu ve gömük */
+[data-tema=metal] :is(.btn,.stok-dg,.mh-cip,.gy-k,.gy-d,.ac-dg,.mh-mod button,.mh-is button,.ms-b button){border-color:#1b2115;border-radius:4px}
+[data-tema=metal] :is(.gy-k,.gy-d){background-color:#39442c}
+[data-tema=metal] :is(.btn,.mh-cip,.stok-dg,.gy-d,.mh-is button,.ms-b button):not(:disabled){
+  background-image:var(--m3,linear-gradient(transparent,transparent)),url(levha.webp),linear-gradient(180deg,rgba(255,255,230,.17),rgba(255,255,230,.02) 50%,rgba(0,0,0,.16));
+  background-size:30px,320px,auto;background-position:var(--m4,100% 100%),0 0,0 0;background-repeat:no-repeat,repeat,repeat}
+[data-tema=metal] :is(.btn,.mh-cip,.gy-d):nth-child(3n+1){--m3:url(k-br.webp)}
+[data-tema=metal] :is(.btn,.mh-cip,.gy-d):nth-child(4n+3){--m3:url(k-tl.webp);--m4:0 0}
+[data-tema=metal] :is(.gy-d.sec,.mh-cip.sec){background-color:var(--accd);border-color:var(--acc)}
+[data-tema=metal] .mh-tab .btn{background-image:none!important}
+[data-tema=metal] .main .btns[style*="color:"]{background-color:#2a3220}
+[data-tema=metal] :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){border-color:#1b2115}
+/* Bostan ve durum renkleri: zeytin yeşilinde okunsun diye açık tonları */
+[data-tema=metal] :is(.main,.hdr,.md) [style*="color:#e65100"]:not([style*="background:#e65100"]){color:#ffb27a!important}
+[data-tema=metal] :is(.main,.hdr,.md) :is([style*="color:#9c27b0"],[style*="color:#d08be0"]){color:#e6bdf2!important}
+[data-tema=metal] :is(.main,.md) :is([style*="color:#e53935"],[style*="color:#ff5252"]){color:#ffaaa0!important}
+[data-tema=metal] :is(.main,.md) :is([style*="color:#4caf50"],[style*="color:#388e3c"]){color:#b5e0a0!important}
+[data-tema=metal] :is(.main,.md) :is([style*="color:#2196f3"],[style*="color:#1565c0"]){color:#b3d6f2!important}
+@media print{[data-tema=metal] *{background-image:none!important}}

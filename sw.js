@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kbys-v41';
+const CACHE_NAME = 'kbys-v42';
 // Ata 3D modeli: dosya adı değişmedikçe yeniden inmez
 const MODEL = 'kbys3d-ata-2';
 const modelMi = u => /\/ata3d\/ata-\d+\.(glb|json)$/.test(u) || u.startsWith('https://cdn.jsdelivr.net/npm/three@0.180.0/');
@@ -10,7 +10,20 @@ const STATIC_ASSETS = [
   'leaflet.js',
   'leaflet.css',
   'mahalleler.json',
-  'harita3d.js'
+  'harita3d.js',
+  'tema/b-bl.webp',
+  'tema/b-br.webp',
+  'tema/b-tl.webp',
+  'tema/b-tr.webp',
+  'tema/k-bl.webp',
+  'tema/k-br.webp',
+  'tema/k-tl.webp',
+  'tema/k-tr.webp',
+  'tema/levha.webp',
+  'tema/metal.css',
+  'tema/percin.webp',
+  'tema/sablon-ek.woff2',
+  'tema/sablon.woff2'
 ];
 
 // Kurulum: statik dosyaları önbellekle
